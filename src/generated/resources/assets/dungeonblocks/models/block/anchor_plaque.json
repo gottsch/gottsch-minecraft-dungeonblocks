@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_square_plaque",
+  "textures": {
+    "plaque": "dungeonblocks:block/anchor_plaque"
+  }
+}

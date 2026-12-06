@@ -75,6 +75,7 @@ public class ModItems {
 			() -> new SkeletonRemainsItem(new Item.Properties()));
 	public static final RegistryObject<Item> GIANT_CHAIN = Registration.ITEMS.register("giant_chain", () -> new ChainItem(new Item.Properties(), ChainSize.GIANT));
 	public static final RegistryObject<Item> MEDIUM_CHAIN = Registration.ITEMS.register("medium_chain", () -> new ChainItem(new Item.Properties(), ChainSize.MEDIUM));
+	public static final RegistryObject<Item> GIANT_BONE_CHAIN = Registration.ITEMS.register("giant_bone_chain", () -> new ChainItem(new Item.Properties(), ChainSize.GIANT_BONE));
 
 	// entity-backed decorative props. The lambdas defer ModEntityTypes' class init so it isn't
 	// forced during ModItems' own static initialization.
@@ -122,6 +123,12 @@ public class ModItems {
 			() -> new PotItem(() -> ModEntityTypes.WOODEN_BUCKET.get(), new Item.Properties()));
 	public static final RegistryObject<Item> CINERARY_URN = Registration.ITEMS.register("cinerary_urn",
 			() -> new PotItem(() -> ModEntityTypes.CINERARY_URN.get(), new Item.Properties()));
+	public static final RegistryObject<Item> TERRACOTTA_CINERARY_URN = Registration.ITEMS.register("terracotta_cinerary_urn",
+			() -> new PotItem(() -> ModEntityTypes.TERRACOTTA_CINERARY_URN.get(), new Item.Properties()));
+	public static final RegistryObject<Item> BLACK_CINERARY_URN = Registration.ITEMS.register("black_cinerary_urn",
+			() -> new PotItem(() -> ModEntityTypes.BLACK_CINERARY_URN.get(), new Item.Properties()));
+	public static final RegistryObject<Item> AMPHORA = Registration.ITEMS.register("amphora",
+			() -> new PotItem(() -> ModEntityTypes.AMPHORA.get(), new Item.Properties()));
 
 	/** A tome item per cover, each laying down a TomeEntity with that cover. */
 	public static final Map<TomeVariant, RegistryObject<Item>> TOMES = tomes();
@@ -162,7 +169,7 @@ public class ModItems {
 			BIG_YELLOW_POTION, YELLOW_FLASK,
 			BIG_BLUE_POTION, BLUE_FLASK,
 			BIG_GREEN_POTION, GREEN_FLASK,
-			WOODEN_BUCKET, CINERARY_URN), Stream.concat(TOMES.values().stream(), SCROLLS.values().stream())).toList();
+			WOODEN_BUCKET, CINERARY_URN, TERRACOTTA_CINERARY_URN, BLACK_CINERARY_URN, AMPHORA), Stream.concat(TOMES.values().stream(), SCROLLS.values().stream())).toList();
 
 	public static void register() {
 		Registration.registerItems();

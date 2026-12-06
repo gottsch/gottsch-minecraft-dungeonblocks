@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_wide_plaque",
+  "textures": {
+    "plaque": "dungeonblocks:block/epitaph_plaque"
+  }
+}

@@ -23,7 +23,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 
 /**
- * A bone-white urn: a pot in every way, except that it lets out a cloud of ash when it breaks. The
+ * A lidded urn, bone-white, terracotta or black: a pot in every way, except that it lets out a cloud of ash when it breaks. The
  * vanilla ash particles drift down on their own, so the cloud settles rather than just vanishing.
  *
  * @author Mark Gottschling on 11/01/2026
@@ -34,7 +34,12 @@ public class CineraryUrnEntity extends PotEntity {
 	private static final int WHITE_ASH_COUNT = 20;
 
 	public CineraryUrnEntity(EntityType<? extends PotEntity> type, Level level) {
-		super(type, level, PotMaterial.BONE);
+		this(type, level, PotMaterial.BONE);
+	}
+
+	/** An urn of another ware; the material picks its shards. */
+	public CineraryUrnEntity(EntityType<? extends PotEntity> type, Level level, PotMaterial material) {
+		super(type, level, material);
 	}
 
 	@Override

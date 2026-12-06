@@ -17,6 +17,7 @@ import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SwingingChainRend
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.WeaponRackRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.ModEntityTypes;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.BigRedPotionModel;
+import mod.gottsch.forge.dungeonblocks.core.entity.client.AmphoraModel;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.CineraryUrnModel;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.PotItemRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.PotModel;
@@ -113,7 +114,14 @@ public class ClientSetup {
                     PotVariant.entityTexture("wooden_bucket"), 0.625F, 0.75F),
             // 12px tall, 8px across the shoulder
             new PotVariant(ModEntityTypes.CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
-                    PotVariant.entityTexture("cinerary_urn"), 0.75F, 0.5F));
+                    PotVariant.entityTexture("cinerary_urn"), 0.75F, 0.5F),
+            new PotVariant(ModEntityTypes.TERRACOTTA_CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
+                    PotVariant.entityTexture("terracotta_cinerary_urn"), 0.75F, 0.5F),
+            new PotVariant(ModEntityTypes.BLACK_CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
+                    PotVariant.entityTexture("black_cinerary_urn"), 0.75F, 0.5F),
+            // 13px tall, 8px across the belly
+            new PotVariant(ModEntityTypes.AMPHORA, AmphoraModel.LAYER_LOCATION, AmphoraModel::new,
+                    PotVariant.entityTexture("amphora"), 0.8125F, 0.5F));
 
     /**
      * Register the {@link IBlockColor} handlers.
@@ -151,6 +159,7 @@ public class ClientSetup {
         event.registerLayerDefinition(RedFlaskModel.LAYER_LOCATION, RedFlaskModel::createBodyLayer);
         event.registerLayerDefinition(WoodenBucketModel.LAYER_LOCATION, WoodenBucketModel::createBodyLayer);
         event.registerLayerDefinition(CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::createBodyLayer);
+        event.registerLayerDefinition(AmphoraModel.LAYER_LOCATION, AmphoraModel::createBodyLayer);
         event.registerLayerDefinition(ScrollModel.LAYER_LOCATION, ScrollModel::createBodyLayer);
         for (TomeVariant.Shape shape : TomeVariant.Shape.values()) {
             event.registerLayerDefinition(TomeModel.layer(shape), () -> TomeModel.createBodyLayer(shape));

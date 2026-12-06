@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 4,
+  "ingredient": {
+    "item": "minecraft:calcite"
+  },
+  "result": "dungeonblocks:chi_rho_plaque"
+}

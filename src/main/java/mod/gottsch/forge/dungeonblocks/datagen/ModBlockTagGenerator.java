@@ -195,6 +195,8 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         // Tapestries are cloth, and drop to anything: an axe only takes them down faster, as vanilla's
         // banners are tagged.
         ModBlocks.TAPESTRIES.forEach(b -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(b.get()));
+        // Frescoes are plaster, and drop to anything: a pickaxe only takes them down faster.
+        ModBlocks.FRESCOES.forEach(b -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(b.get()));
         // The rubble scatter is loose stone: pickaxe, no tier, and it drops to anything.
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.RUBBLE_SCATTER.get(), ModBlocks.BRICK_RUBBLE_SCATTER.get());
         // The bone pile, the chandelier and the chain fixtures drop to anything; a pickaxe only

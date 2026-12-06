@@ -461,6 +461,11 @@ public class Recipes extends RecipeProvider {
 					.requires(Items.COAL)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.CHAIN))
 					.save(recipe);
+			// giant bone chain: four bone blocks, as the giant chain takes four chains; same anchors
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GIANT_BONE_CHAIN.get())
+					.requires(Items.BONE_BLOCK, 4)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BONE_BLOCK))
+					.save(recipe);
 
 			// stained glass windows: red and blue panes leaded round an iron nugget, one window a pane;
 			// a stone through one breaks it
@@ -592,6 +597,7 @@ public class Recipes extends RecipeProvider {
 			cutBricks(recipe, ModBlocks.HEWN_TUFA.get(), ModBlocks.MOSSY_HEWN_TUFA.get(), Map.of(
 					ModBlocks.LEFT_LARGE_TUFA_BRICK, ModBlocks.MOSSY_LEFT_LARGE_TUFA_BRICK,
 					ModBlocks.RIGHT_LARGE_TUFA_BRICK, ModBlocks.MOSSY_RIGHT_LARGE_TUFA_BRICK));
+			cutPiece(recipe, ModBlocks.HEWN_TUFA, ModBlocks.SQUARE_TUFA_BRICK, 1);
 			slabTable(recipe, ModBlocks.OSSUARY_BRICKS_SLAB_TABLE, ModBlocks.OSSUARY_BRICKS.get(), ModBlocks.OSSUARY_BRICKS.get());
 			// hewn tufa is cut from tuff, and the grave slabs from that
 			SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.TUFF), RecipeCategory.BUILDING_BLOCKS, ModBlocks.HEWN_TUFA.get())
@@ -661,6 +667,16 @@ public class Recipes extends RecipeProvider {
 					.requires(Items.BONE)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BONE))
 					.save(recipe);
+			// opus reticulatum: cut from tuff or hewn tufa
+			SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.TUFF, ModBlocks.HEWN_TUFA.get()), RecipeCategory.BUILDING_BLOCKS, ModBlocks.OPUS_RETICULATUM.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.TUFF))
+					.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, "opus_reticulatum_from_stonecutting"));
+			// epitaph plaques: cut from calcite, four to the block
+			for (RegistryObject<Block> plaque : List.of(ModBlocks.EPITAPH_PLAQUE, ModBlocks.CHI_RHO_PLAQUE, ModBlocks.ANCHOR_PLAQUE)) {
+				SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.CALCITE), RecipeCategory.DECORATIONS, plaque.get(), 4)
+						.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CALCITE))
+						.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, plaque.getId().getPath() + "_from_calcite_stonecutting"));
+			}
 
 			// large candles, of vanilla's plain candles (their wax): two make a Large Candle, three of
 			// those a cluster, and two stacked a Huge Candle
@@ -791,6 +807,10 @@ public class Recipes extends RecipeProvider {
 			tapestry(recipe, ModBlocks.HUNT_TAPESTRY, ModBlocks.WORN_HUNT_TAPESTRY, Items.GREEN_DYE);
 			tapestry(recipe, ModBlocks.NECROMANCER_TAPESTRY, ModBlocks.WORN_NECROMANCER_TAPESTRY, Items.PURPLE_DYE);
 			tapestry(recipe, ModBlocks.SUMMONING_TAPESTRY, ModBlocks.WORN_SUMMONING_TAPESTRY, Items.BLACK_DYE);
+			fresco(recipe, ModBlocks.PEACOCK_FRESCO, ModBlocks.FADED_PEACOCK_FRESCO, Items.BLUE_DYE, Items.GREEN_DYE);
+			fresco(recipe, ModBlocks.LICH_FRESCO, ModBlocks.FADED_LICH_FRESCO, Items.PURPLE_DYE, Items.LIME_DYE);
+			fresco(recipe, ModBlocks.MUMMY_FRESCO, ModBlocks.FADED_MUMMY_FRESCO, Items.YELLOW_DYE, Items.BLUE_DYE);
+			fresco(recipe, ModBlocks.DEMON_FRESCO, ModBlocks.FADED_DEMON_FRESCO, Items.RED_DYE, Items.BLACK_DYE);
 			// crumbling floors: the stone laid over gravel
 			ModBlocks.CRUMBLING_FLOORS.forEach((floor, source) ->
 					ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, floor.get())
@@ -1094,6 +1114,25 @@ public class Recipes extends RecipeProvider {
 					.define('s', slab)
 					.define('c', carved)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(carved))
+					.save(recipe);
+		}
+
+		/** Calcite for the plaster, painted with the scene's two dyes; gravel fades it. */
+		private static void fresco(Consumer<FinishedRecipe> recipe, RegistryObject<Block> fresh,
+				RegistryObject<Block> faded, Item dye, Item otherDye) {
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, fresh.get())
+					.pattern("ccc")
+					.pattern("acb")
+					.pattern("ccc")
+					.define('c', Blocks.CALCITE)
+					.define('a', dye)
+					.define('b', otherDye)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CALCITE))
+					.save(recipe);
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, faded.get())
+					.requires(fresh.get())
+					.requires(Blocks.GRAVEL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(fresh.get()))
 					.save(recipe);
 		}
 

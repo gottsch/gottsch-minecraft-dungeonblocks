@@ -36,7 +36,8 @@ public enum PotMaterial {
 	RED("red_pot_shard"),
 	BLUE("blue_pot_shard"),
 	GLASS("glass_pot_shard"),
-	BONE("bone_pot_shard");
+	BONE("bone_pot_shard"),
+	BLACK("black_pot_shard");
 
 	private final String shardTexture;
 

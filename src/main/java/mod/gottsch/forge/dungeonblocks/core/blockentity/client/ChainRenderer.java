@@ -52,9 +52,9 @@ import java.util.Iterator;
 import java.util.Set;
 
 /**
- * Draws every giant and medium chain, straight and taut from the centre of one anchor to the centre
- * of another, as its size's link model ({@link ChainSize}) repeated along the line with every other
- * link turned a quarter about it so they interlock. Each link model lies along y through the
+ * Draws every chain, of every size, straight and taut from the centre of one anchor to the centre
+ * of another, as its size's link model ({@link ChainSize}) repeated along the line, with every other
+ * link turned a quarter about it so they interlock when the size's links do. Each link model lies along y through the
  * block's centre.
  *
  * <p><b>Not a block entity renderer.</b> A block entity renderer is culled by its block's bounding
@@ -171,7 +171,7 @@ public class ChainRenderer {
             poseStack.pushPose();
             poseStack.translate(centre.x - camera.x, centre.y - camera.y, centre.z - camera.z);
             poseStack.mulPose(along);
-            if (i % 2 == 1) {
+            if (size.isInterlocked() && i % 2 == 1) {
                 poseStack.mulPose(Axis.YP.rotationDegrees(90.0F));
             }
             poseStack.translate(-0.5, -0.5, -0.5);

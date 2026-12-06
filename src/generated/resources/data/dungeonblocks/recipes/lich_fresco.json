@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:purple_dye"
+    },
+    "b": {
+      "item": "minecraft:lime_dye"
+    },
+    "c": {
+      "item": "minecraft:calcite"
+    }
+  },
+  "pattern": [
+    "ccc",
+    "acb",
+    "ccc"
+  ],
+  "result": {
+    "item": "dungeonblocks:lich_fresco"
+  },
+  "show_notification": true
+}

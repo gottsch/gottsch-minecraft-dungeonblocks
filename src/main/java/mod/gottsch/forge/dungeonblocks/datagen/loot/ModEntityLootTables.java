@@ -61,15 +61,18 @@ public class ModEntityLootTables implements LootTableSubProvider {
 		noDrops(consumer, ModEntityTypes.BLUE_POT.get());
 		noDrops(consumer, ModEntityTypes.SQUAT_BLUE_POT.get());
 		noDrops(consumer, ModEntityTypes.THIN_BLUE_POT.get());
-		cineraryUrn(consumer);
+		cineraryUrn(consumer, ModEntityTypes.CINERARY_URN.get());
+		cineraryUrn(consumer, ModEntityTypes.TERRACOTTA_CINERARY_URN.get());
+		cineraryUrn(consumer, ModEntityTypes.BLACK_CINERARY_URN.get());
+		noDrops(consumer, ModEntityTypes.AMPHORA.get());
 	}
 
 	/**
-	 * The one prop with loot of its own: what was buried with the dead. Always some bone meal for the
+	 * The one prop with loot of its own (all three cinerary urns): what was buried with the dead. Always some bone meal for the
 	 * ashes, and usually a little gold. A structure can still override it per urn, as for any pot.
 	 */
-	private void cineraryUrn(BiConsumer<ResourceLocation, LootTable.Builder> consumer) {
-		consumer.accept(ModEntityTypes.CINERARY_URN.get().getDefaultLootTable(), LootTable.lootTable()
+	private void cineraryUrn(BiConsumer<ResourceLocation, LootTable.Builder> consumer, EntityType<?> urn) {
+		consumer.accept(urn.getDefaultLootTable(), LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 						.setRolls(ConstantValue.exactly(1.0F))
 						.add(LootItem.lootTableItem(Items.BONE_MEAL)

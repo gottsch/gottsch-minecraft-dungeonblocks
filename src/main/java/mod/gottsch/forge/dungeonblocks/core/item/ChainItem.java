@@ -45,7 +45,7 @@ import net.minecraft.world.level.gameevent.GameEvent;
  * <p>The first anchor is kept on the stack, with its dimension, and the stack glints while it is
  * held. An anchor can start only one chain, but any number may end at it.
  *
- * <p>One class for every {@link ChainSize}: the Giant Chain and the Medium Chain are two items of it,
+ * <p>One class for every {@link ChainSize}: the Giant Chain, the Medium Chain and the Giant Bone Chain are items of it,
  * and hang chains of their own size on the same anchors.
  *
  * @author Mark Gottschling on 11/03/2026

@@ -506,6 +506,10 @@ public class ModBlocks {
     public static final RegistryObject<Block> MOSSY_RIGHT_LARGE_TUFA_BRICK = stone("mossy_right_large_tufa_brick", () -> {
         return new FacingBlock(Properties.copy(Blocks.TUFF));
     });
+    // the square stone brick retoned to hewn tufa's palette, as the large tufa bricks are
+    public static final RegistryObject<Block> SQUARE_TUFA_BRICK = stone("square_tufa_brick", () -> {
+        return new Block(Properties.copy(Blocks.TUFF));
+    });
 
     // Packed Skulls: a wall of skulls crammed together on tufa, a pattern three blocks square.
     public static final RegistryObject<Block> PACKED_SKULLS = stone("packed_skulls",
@@ -559,6 +563,20 @@ public class ModBlocks {
     // three-block pattern. Cobblestone's properties.
     public static final RegistryObject<Block> KNUCKLEBONE_PAVING = stone("knucklebone_paving",
             () -> new StackedPatternTileBlock(Properties.copy(Blocks.COBBLESTONE)));
+
+    // Opus Reticulatum: small square tufa stones set on the diagonal, a net of joints, for the
+    // Roman walls of the Catacombs' first level (texture: tools/gen_opus_reticulatum_texture.py). Tuff's properties.
+    public static final RegistryObject<Block> OPUS_RETICULATUM = stone("opus_reticulatum",
+            () -> new Block(Properties.copy(Blocks.TUFF)));
+
+    // Epitaph plaques: small marble tablets on a wall over a grave, carved and painted red - a wide
+    // epitaph and two square signs (textures: tools/gen_epitaph_plaque_textures.py). Calcite's properties.
+    public static final RegistryObject<Block> EPITAPH_PLAQUE = stone("epitaph_plaque",
+            () -> new EpitaphPlaqueBlock(Properties.copy(Blocks.CALCITE).noOcclusion(), 12, 4, 12));
+    public static final RegistryObject<Block> CHI_RHO_PLAQUE = stone("chi_rho_plaque",
+            () -> new EpitaphPlaqueBlock(Properties.copy(Blocks.CALCITE).noOcclusion(), 10, 3, 13));
+    public static final RegistryObject<Block> ANCHOR_PLAQUE = stone("anchor_plaque",
+            () -> new EpitaphPlaqueBlock(Properties.copy(Blocks.CALCITE).noOcclusion(), 10, 3, 13));
 
     // Polished Andesite Bricks: the vanilla stone brick pattern re-toned onto polished andesite's
     // own palette, the way vanilla derives deepslate_bricks from polished_deepslate. Plural, because
@@ -1302,6 +1320,27 @@ public class ModBlocks {
     public static final RegistryObject<Block> WORN_NECROMANCER_TAPESTRY = tapestry("worn_necromancer_tapestry");
     public static final RegistryObject<Block> SUMMONING_TAPESTRY = tapestry("summoning_tapestry");
     public static final RegistryObject<Block> WORN_SUMMONING_TAPESTRY = tapestry("worn_summoning_tapestry");
+
+    // Frescoes: scenes painted on plaster flush with a wall, 4 wide and 3 tall, fresh and faded
+    // (textures: tools/gen_fresco_textures.py). Placed and dropped as the tapestries are. Plaster:
+    // calcite's sound, soft, drops to anything (a pickaxe only takes it down faster).
+    public static final List<RegistryObject<Block>> FRESCOES = new ArrayList<>();
+    public static final RegistryObject<Block> PEACOCK_FRESCO = fresco("peacock_fresco");
+    public static final RegistryObject<Block> FADED_PEACOCK_FRESCO = fresco("faded_peacock_fresco");
+    public static final RegistryObject<Block> LICH_FRESCO = fresco("lich_fresco");
+    public static final RegistryObject<Block> FADED_LICH_FRESCO = fresco("faded_lich_fresco");
+    public static final RegistryObject<Block> MUMMY_FRESCO = fresco("mummy_fresco");
+    public static final RegistryObject<Block> FADED_MUMMY_FRESCO = fresco("faded_mummy_fresco");
+    public static final RegistryObject<Block> DEMON_FRESCO = fresco("demon_fresco");
+    public static final RegistryObject<Block> FADED_DEMON_FRESCO = fresco("faded_demon_fresco");
+
+    private static RegistryObject<Block> fresco(String name) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(name,
+                () -> new FrescoBlock(Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).strength(0.8F).sound(SoundType.CALCITE)
+                        .noCollission().noOcclusion().pushReaction(PushReaction.DESTROY)));
+        FRESCOES.add(block);
+        return block;
+    }
 
     private static RegistryObject<Block> tapestry(String name) {
         RegistryObject<Block> block = Registration.BLOCKS.register(name,

@@ -139,6 +139,7 @@ COBBLE_BONE_PAIRS = [
 
 # As PAIRS, retoned with TUFA_SHADE.
 TUFA_PAIRS = [
+    ("square_stone_brick",             "square_tufa_brick",                  False),
     ("left_large_stone_brick",         "left_large_tufa_brick",              False),
     ("right_large_stone_brick",        "right_large_tufa_brick",             False),
     ("mossy_left_large_stone_brick",   "mossy_left_large_tufa_brick",        False),

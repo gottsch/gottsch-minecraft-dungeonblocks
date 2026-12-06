@@ -136,6 +136,10 @@ public class ItemModelsProvider extends ItemModelProvider {
 		wallInventory(ModBlocks.OSSUARY_COBBLESTONE_WALL.getId().getPath(), modLoc("block/ossuary_cobblestone"));
 		wallInventory(ModBlocks.MOSSY_OSSUARY_COBBLESTONE_WALL.getId().getPath(), modLoc("block/mossy_ossuary_cobblestone"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.KNUCKLEBONE_PAVING), modLoc("block/knucklebone_paving_4_1"));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.OPUS_RETICULATUM));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.EPITAPH_PLAQUE));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.CHI_RHO_PLAQUE));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.ANCHOR_PLAQUE));
 		// the circle's centre, the sun
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.DEEPSLATE_RITUAL_CIRCLE), modLoc("block/deepslate_ritual_circle_4"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.BLACKSTONE_RITUAL_CIRCLE), modLoc("block/blackstone_ritual_circle_4"));
@@ -182,6 +186,7 @@ public class ItemModelsProvider extends ItemModelProvider {
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.RIGHT_LARGE_TUFA_BRICK));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.MOSSY_LEFT_LARGE_TUFA_BRICK));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.MOSSY_RIGHT_LARGE_TUFA_BRICK));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.SQUARE_TUFA_BRICK));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.HEWN_TUFA));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.MOSSY_HEWN_TUFA));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.PACKED_SKULLS), modLoc("block/packed_skulls_1_1_1"));
@@ -311,6 +316,8 @@ public class ItemModelsProvider extends ItemModelProvider {
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.BLACKSTONE_PEDESTAL));
 		// a tapestry shows its whole scene, shrunk flat (tools/gen_tapestry_textures.py)
 		ModBlocks.TAPESTRIES.forEach(b -> basicItem(ModBlocks.MAP.get(b), modLoc("item/" + b.getId().getPath())));
+		// a fresco likewise shows its whole panel (tools/gen_fresco_textures.py)
+		ModBlocks.FRESCOES.forEach(b -> basicItem(ModBlocks.MAP.get(b), modLoc("item/" + b.getId().getPath())));
 		ModBlocks.CRUMBLING_FLOORS.keySet().forEach(b -> blockItemParent(ModBlocks.MAP.get(b)));
 		// the full scatter, though a placed one starts at a few chips
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.RUBBLE_SCATTER), modLoc("block/rubble_scatter_4"));
@@ -379,6 +386,9 @@ public class ItemModelsProvider extends ItemModelProvider {
 		potItem(ModItems.GREEN_FLASK);
 		potItem(ModItems.WOODEN_BUCKET);
 		potItem(ModItems.CINERARY_URN);
+		potItem(ModItems.TERRACOTTA_CINERARY_URN);
+		potItem(ModItems.BLACK_CINERARY_URN);
+		potItem(ModItems.AMPHORA);
 		// a tome's item is the icon its cover was taken from, as it is
 		ModItems.TOMES.values().forEach(tome -> basicItem(tome.get()));
 		// and a scroll's, likewise

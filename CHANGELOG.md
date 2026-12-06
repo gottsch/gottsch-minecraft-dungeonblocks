@@ -5,7 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.2.0] - Unreleased
+## [3.3.0] - Unreleased
+
+### Added
+
+- **Giant Bone Chain** — a giant chain strung from vertebrae: blocks of bone with a small wing on each side, set end to end on darker discs like a backbone. Hung, run and cut exactly as the Giant Chain is, between the same Chain Anchors and up to 32 blocks, for a necromancer's hall or a dragon's lair strung with the spine of something enormous. Made from four bone blocks.
+- **Square Tufa Brick** — the square brick in Hewn Tufa's stone, one large brick filling the block, to sit beside the Left and Right Large Tufa Bricks. Stonecut from Hewn Tufa.
+- **Opus Reticulatum** — a Roman wall of small square tufa stones set on the diagonal, their joints a net of diamonds across the face, for the walls and vaults of a catacomb or any Roman ruin; it sits beside Hewn Tufa and the Large Tufa Bricks. Cut from tuff or Hewn Tufa in a stonecutter.
+- **Epitaph Plaque**, **Chi-Rho Plaque** and **Anchor Plaque** — small marble tablets fixed to a wall over a grave, as the Romans sealed the graves in their catacombs: lines of lettering, the Chi-Rho, or an anchor, carved and painted red. They go on the side of a block and fall if the wall behind them goes. Four from a block of calcite in a stonecutter.
+- **Amphora** — a terracotta jar with a full body and a dark band painted round it, a tall neck and two handles, for a cellar, a tomb's grave goods or a Roman storeroom. It shatters like the other pots.
+- **Terracotta Cinerary Urn** and **Black Cinerary Urn** — the lidded Cinerary Urn in plain terracotta and in black glaze with a terracotta band. Like the bone-white one, they break in a cloud of ash and hold what was buried with the dead.
+- **Frescoes** — scenes painted on plaster, four blocks wide and three tall, flush with the wall, framed in painted bands as the catacombs were. Placed and taken down as a tapestry is, and each comes fresh or faded, the faded one with its colour gone, water stains, and patches where the paint has flaked to the plaster beneath:
+  - **Lich Fresco** — a crowned lich in a ragged robe raising its arms over green soul-fire, a skull-topped staff in its hand and the dead clawing up out of the floor around it, on a black ground.
+  - **Mummy Fresco** — a mummy lurching out of its painted sarcophagus with one eye burning, past two canopic jars, under a band of hieroglyphs, on an Egyptian ochre ground.
+  - **Demon Fresco** — a horned, bat-winged demon over a pit of fire with a trident in one hand and a soul in the other, while two more flee.
+  - **Peacock Fresco** — a peacock among vines on cream plaster, the gentler painting of a Roman tomb.
+  Calcite with the scene's two dyes; gravel fades it.
+
+## [3.2.0] - 2026-11-08
 
 ### Added
 

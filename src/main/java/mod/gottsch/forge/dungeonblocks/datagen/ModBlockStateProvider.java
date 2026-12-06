@@ -208,6 +208,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         stackedPatternTiles(ModBlocks.GRAVE_SLAB_PAVEMENT);
         stackedPatternTiles(ModBlocks.CRACKED_GRAVE_SLAB_PAVEMENT);
         stackedPatternTiles(ModBlocks.KNUCKLEBONE_PAVING);
+        // epitaph plaques: a tablet against the wall, its model facing north (the wall to the south)
+        plaque(ModBlocks.EPITAPH_PLAQUE, "template_wide_plaque");
+        plaque(ModBlocks.CHI_RHO_PLAQUE, "template_square_plaque");
+        plaque(ModBlocks.ANCHOR_PLAQUE, "template_square_plaque");
+        simpleBlock(ModBlocks.OPUS_RETICULATUM.get());
         // saw traps: the stone's own cube with the slot overlaid on top; the blade is SawTrapRenderer's
         sawTrap(ModBlocks.STONE_BRICK_SAW_TRAP, "stone_brick", mcLoc("block/stone_bricks"));
         patternSawTrap(ModBlocks.GRAVE_SLAB_SAW_TRAP, "grave_slab", "grave_slab_pavement");
@@ -294,6 +299,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         largeBrickPair(ModBlocks.LEFT_LARGE_OSSUARY_BRICK, ModBlocks.RIGHT_LARGE_OSSUARY_BRICK);
         largeBrickPair(ModBlocks.LEFT_LARGE_TUFA_BRICK, ModBlocks.RIGHT_LARGE_TUFA_BRICK);
         largeBrickPair(ModBlocks.MOSSY_LEFT_LARGE_TUFA_BRICK, ModBlocks.MOSSY_RIGHT_LARGE_TUFA_BRICK);
+        simpleBlock(ModBlocks.SQUARE_TUFA_BRICK.get());
         // four variants with matching edges, so its pick marks don't repeat block by block
         simpleBlock(ModBlocks.HEWN_TUFA.get(),
                 new ConfiguredModel(cubeAll(ModBlocks.HEWN_TUFA.get())),
@@ -680,6 +686,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     .rotationY(yaw(state.getValue(TapestryBlock.FACING))).build());
         });
 
+        // frescoes: a part per block as the tapestries have, but a flat painted panel 1px thick, flush
+        // with the wall, each part its 16x16 window of the one 64x48 texture. Authored facing north,
+        // the wall to the south; column 0 is the east end, the viewer's left. The panel's edges take
+        // the frame's red from the sprite's corner.
+        ModBlocks.FRESCOES.forEach(block -> {
+            String name = block.getId().getPath();
+            ModelFile[][] parts = new ModelFile[TapestryBlock.WIDTH][TapestryBlock.HEIGHT];
+            float rowV = 16F / TapestryBlock.HEIGHT;
+            float colU = 16F / TapestryBlock.WIDTH;
+            for (int c = 0; c < TapestryBlock.WIDTH; c++) {
+                for (int r = 0; r < TapestryBlock.HEIGHT; r++) {
+                    float v0 = (TapestryBlock.HEIGHT - 1 - r) * rowV;
+                    float u0 = c * colU;
+                    parts[c][r] = models().withExistingParent(name + "_" + c + "_" + r, mcLoc("block/block"))
+                            .texture("paint", modLoc("block/" + name)).texture("particle", modLoc("block/" + name))
+                            .element().from(0, 0, 15).to(16, 16, 16)
+                            .face(Direction.NORTH).uvs(u0, v0, u0 + colU, v0 + rowV).texture("#paint").end()
+                            .face(Direction.SOUTH).uvs(0, 0, 0.25F, 0.25F).texture("#paint").cullface(Direction.SOUTH).end()
+                            .face(Direction.EAST).uvs(0, 0, 0.25F, 0.25F).texture("#paint").end()
+                            .face(Direction.WEST).uvs(0, 0, 0.25F, 0.25F).texture("#paint").end()
+                            .face(Direction.UP).uvs(0, 0, 0.25F, 0.25F).texture("#paint").end()
+                            .face(Direction.DOWN).uvs(0, 0, 0.25F, 0.25F).texture("#paint").end()
+                            .end();
+                }
+            }
+            getVariantBuilder(block.get()).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(parts[state.getValue(TapestryBlock.COLUMN)][state.getValue(TapestryBlock.ROW)])
+                    .rotationY(yaw(state.getValue(TapestryBlock.FACING))).build());
+        });
+
         // crumbling floors: the stone with faint cracks, and the cracks opened while it shakes
         ModBlocks.CRUMBLING_FLOORS.keySet().forEach(block -> {
             String name = block.getId().getPath();
@@ -904,6 +940,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
      * A StackedPatternTileBlock: a cube per TILE and LAYER, TILE's slice on top and bottom. The sides
      * take their slices as {@link #wallPattern} does, from TILE's col and row as x and z.
      */
+    private void plaque(RegistryObject<Block> block, String template) {
+        String name = block.getId().getPath();
+        horizontalBlock(block.get(), models().withExistingParent(name, modLoc("block/" + template))
+                .texture("plaque", modLoc("block/" + name)));
+    }
+
     private void stackedPatternTiles(RegistryObject<Block> block) {
         String name = block.getId().getPath();
         int span = PatternTileBlock.SPAN;
