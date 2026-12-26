@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Tomes can be crafted** — each is a book and two things that suit its cover: brown dye and string for the Old Binder, red dye and glowstone dust for the Crimson Magic Book, a gold ingot and a bone for the Golden Skull Tome, black dye and a candle for the Occult Bible, an ink sac and rotten flesh for the Ominous Manuscript, and leather and a gold nugget for the Tall Leather Tome.
+- **Scrolls can be crafted** — each is paper, red dye for its ribbon and seal, and one thing for its design: blaze powder for Fire, soul sand for Haunted, a glistering melon slice for Health, a poppy for Hearts, an ender pearl for Orb, an ink sac for Plain, a water bucket (you keep the bucket) for Rain, a bone for Skull, glowstone dust for Star and a feather for Wind.
 - **Tomes say how they stand** — a tome's tooltip now mentions that sneaking while placing it stands it upright.
 - **Less memory** — the Catacomb Niches and Wall Shelves share one copy of the bones and skulls lying in them, where every stone used to load its own. Waxed copper blocks now share their unwaxed twins' models, dungeon doors of a wood share theirs, and the heavy grates lost faces buried inside their bars. They look the same, and those already placed are unaffected.
 

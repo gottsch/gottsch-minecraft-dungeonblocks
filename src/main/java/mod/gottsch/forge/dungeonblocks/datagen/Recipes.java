@@ -32,6 +32,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import mod.gottsch.forge.dungeonblocks.core.entity.ScrollVariant;
+import mod.gottsch.forge.dungeonblocks.core.entity.TomeVariant;
 import mod.gottsch.forge.dungeonblocks.core.item.ModItems;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -714,6 +716,24 @@ public class Recipes extends RecipeProvider {
 					.define('p', chair.planks()).define('l', Items.LEATHER).define('t', Items.STICK)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(chair.planks()))
 					.save(recipe));
+			// tomes: a book rebound, each with two things that suit its cover
+			tome(recipe, TomeVariant.OLD_BINDER, Items.BROWN_DYE, Items.STRING);
+			tome(recipe, TomeVariant.CRIMSON_MAGIC_BOOK, Items.RED_DYE, Items.GLOWSTONE_DUST);
+			tome(recipe, TomeVariant.GOLDEN_SKULL_TOME, Items.GOLD_INGOT, Items.BONE);
+			tome(recipe, TomeVariant.OCCULT_BIBLE, Items.BLACK_DYE, Items.CANDLE);
+			tome(recipe, TomeVariant.OMINOUS_MANUSCRIPT, Items.INK_SAC, Items.ROTTEN_FLESH);
+			tome(recipe, TomeVariant.TALL_LEATHER_TOME, Items.LEATHER, Items.GOLD_NUGGET);
+			// scrolls: paper, red dye for the ribbon and the seal, and a thing for what is written on it
+			scroll(recipe, ScrollVariant.FIRE, Items.BLAZE_POWDER);
+			scroll(recipe, ScrollVariant.HAUNTED, Items.SOUL_SAND);
+			scroll(recipe, ScrollVariant.HEALTH, Items.GLISTERING_MELON_SLICE);
+			scroll(recipe, ScrollVariant.HEARTS, Items.POPPY);
+			scroll(recipe, ScrollVariant.ORB, Items.ENDER_PEARL);
+			scroll(recipe, ScrollVariant.PLAIN, Items.INK_SAC);
+			scroll(recipe, ScrollVariant.RAIN, Items.WATER_BUCKET);
+			scroll(recipe, ScrollVariant.SKULL, Items.BONE);
+			scroll(recipe, ScrollVariant.STAR, Items.GLOWSTONE_DUST);
+			scroll(recipe, ScrollVariant.WIND, Items.FEATHER);
 			// scroll rack: an X of sticks in dark oak, empty as the block is
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SCROLL_RACK.get(), 2)
 					.pattern("tst").pattern("sts").pattern("tst")
@@ -1206,6 +1226,26 @@ public class Recipes extends RecipeProvider {
 					.requires(fresh.get())
 					.requires(Blocks.GRAVEL)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(fresh.get()))
+					.save(recipe);
+		}
+
+		/** A tome is a book and the two things that make its cover. */
+		private static void tome(Consumer<FinishedRecipe> recipe, TomeVariant variant, Item first, Item second) {
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.TOMES.get(variant).get())
+					.requires(Items.BOOK)
+					.requires(first)
+					.requires(second)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BOOK))
+					.save(recipe);
+		}
+
+		/** A scroll is paper sealed in red, and the one thing its design is of. */
+		private static void scroll(Consumer<FinishedRecipe> recipe, ScrollVariant variant, Item design) {
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.SCROLLS.get(variant).get())
+					.requires(Items.PAPER)
+					.requires(Items.RED_DYE)
+					.requires(design)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.PAPER))
 					.save(recipe);
 		}
 
