@@ -89,6 +89,13 @@ public class ModBlockEntityTypes {
 							.of(WeaponRackBlockEntity::new, ModBlocks.WEAPON_RACK.get())
 							.build(null));
 
+	/** The scrolls in a scroll rack, for ScrollRackModel to draw. */
+	public static final RegistryObject<BlockEntityType<ScrollRackBlockEntity>> SCROLL_RACK =
+			Registration.BLOCK_ENTITY_TYPES.register("scroll_rack",
+					() -> BlockEntityType.Builder
+							.of(ScrollRackBlockEntity::new, ModBlocks.SCROLL_RACK.get())
+							.build(null));
+
 	/** What stands on a pedestal, for PedestalRenderer to draw. */
 	public static final RegistryObject<BlockEntityType<PedestalBlockEntity>> PEDESTAL =
 			Registration.BLOCK_ENTITY_TYPES.register("pedestal",

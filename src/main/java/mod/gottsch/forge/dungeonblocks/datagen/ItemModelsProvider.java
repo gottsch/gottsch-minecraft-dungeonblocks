@@ -32,6 +32,7 @@ import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -137,6 +138,18 @@ public class ItemModelsProvider extends ItemModelProvider {
 		wallInventory(ModBlocks.MOSSY_OSSUARY_COBBLESTONE_WALL.getId().getPath(), modLoc("block/mossy_ossuary_cobblestone"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.KNUCKLEBONE_PAVING), modLoc("block/knucklebone_paving_4_1"));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.OPUS_RETICULATUM));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.THICK_ROOT));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.GNARLED_ROOT), modLoc("block/gnarled_root_inventory"));
+		ModBlocks.CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
+		ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.GRAND_BOOKCASE), modLoc("block/grand_bookcase_inventory"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.SCROLL_RACK), modLoc("block/scroll_rack_item"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.DARK_OAK_PANELLING), modLoc("block/dark_oak_panelling_single"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.SPRUCE_PARQUET), modLoc("block/spruce_parquet_4"));
+		ModBlocks.DESKS.forEach(desk -> withExistingParent(desk.block().getId().getPath(), modLoc("block/" + desk.block().getId().getPath() + "_single")));
+		// taller than a block, so drawn a little smaller and lower to fit its slot
+		ModBlocks.CHAIRS.forEach(chair -> withExistingParent(chair.block().getId().getPath(), modLoc("block/" + chair.block().getId().getPath()))
+				.transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, -1, 0).scale(0.55F).end().end());
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.EPITAPH_PLAQUE));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.CHI_RHO_PLAQUE));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.ANCHOR_PLAQUE));
@@ -242,6 +255,9 @@ public class ItemModelsProvider extends ItemModelProvider {
 		ModBlocks.DARK_IRON_BARS.forEach((age, b) -> basicItem(ModBlocks.MAP.get(b), modLoc("block/" + age.id("dark_iron_bars"))));
 		// drawn flat, as vanilla's ladder is: see tools/gen_prop_item_icons.py
 		basicItem(ModBlocks.MAP.get(ModBlocks.DARK_IRON_LADDER), modLoc("item/dark_iron_ladder"));
+		// and the library ladder: tools/gen_library_prop_textures.py
+		basicItem(ModBlocks.MAP.get(ModBlocks.LIBRARY_LADDER), modLoc("item/library_ladder"));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.GLOBE));
 		ModBlocks.SHARPENED_LOGS.forEach(b -> blockItemParent(ModBlocks.MAP.get(b)));
 		ModBlocks.CAPSTONES.keySet().forEach(b -> blockItemParent(ModBlocks.MAP.get(b)));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.IRON_SPIKES));
@@ -274,8 +290,13 @@ public class ItemModelsProvider extends ItemModelProvider {
 		// the whole coffin, closed, at half size: half a coffin does not say "coffin"
 		ModBlocks.COFFINS.forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_item")));
 		// a niche shows the skull and bones every niche had before there was a choice of remains
-		ModBlocks.CATACOMB_NICHES.keySet().forEach(b ->
-				withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_skull_and_bones")));
+		// (whole, from the template: the block itself is put together from pieces)
+		ModBlocks.CATACOMB_NICHES.forEach((block, source) -> {
+			ResourceLocation id = ForgeRegistries.BLOCKS.getKey(source.get());
+			ResourceLocation stone = new ResourceLocation(id.getNamespace(), "block/" + id.getPath());
+			withExistingParent(block.getId().getPath(), modLoc("block/template_catacomb_niche_skull_and_bones"))
+					.texture("stone", stone).texture("particle", stone);
+		});
 		// the pike's top half, the skull on its pole, is the part that says what it is
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.SKULL_PIKE), modLoc("block/skull_pike_upper"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.ZOMBIE_HEAD_PIKE), modLoc("block/zombie_head_pike_upper"));
@@ -444,17 +465,22 @@ public class ItemModelsProvider extends ItemModelProvider {
 
 	/** An item parented to its block's own model, block/<id>. */
 	private void ownBlockModel(RegistryObject<Block> block) {
-		withExistingParent(ModBlocks.MAP.get(block), modLoc("block/" + block.getId().getPath()));
+		withExistingParent(ModBlocks.MAP.get(block), modLoc("block/" + unwaxed(block.getId().getPath())));
+	}
+
+	/** A waxed copper block shares its unwaxed twin's models (ModBlockStateProvider#modelName). */
+	private static String unwaxed(String name) {
+		return name.startsWith("waxed_") ? name.substring("waxed_".length()) : name;
 	}
 
 	/** Trapdoor item model parents to the block's generated "_bottom" model. */
 	public ItemModelBuilder copperTrapdoorItem(RegistryObject<Block> block) {
 		String name = block.getId().getPath();
-		return withExistingParent(name, modLoc("block/" + name + "_bottom"));
+		return withExistingParent(name, modLoc("block/" + unwaxed(name) + "_bottom"));
 	}
 
 	public ItemModelBuilder blockItemParent(RegistryObject<Item> item) {
-		return withExistingParent(item.getId().getPath(), modLoc("block/" + item.getId().getPath()));
+		return withExistingParent(item.getId().getPath(), modLoc("block/" + unwaxed(item.getId().getPath())));
 	}
 
 	public ItemModelBuilder withExistingParent(RegistryObject<Item> item, ResourceLocation parent) {

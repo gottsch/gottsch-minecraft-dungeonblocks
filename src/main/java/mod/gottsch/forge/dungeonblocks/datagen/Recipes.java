@@ -671,6 +671,79 @@ public class Recipes extends RecipeProvider {
 			SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.TUFF, ModBlocks.HEWN_TUFA.get()), RecipeCategory.BUILDING_BLOCKS, ModBlocks.OPUS_RETICULATUM.get())
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.TUFF))
 					.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, "opus_reticulatum_from_stonecutting"));
+			// roots: a thick root from four mangrove roots, and split into four gnarled roots and back
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.THICK_ROOT.get())
+					.pattern("rr").pattern("rr").define('r', Blocks.MANGROVE_ROOTS)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.MANGROVE_ROOTS))
+					.save(recipe);
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModBlocks.GNARLED_ROOT.get(), 4)
+					.requires(ModBlocks.THICK_ROOT.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.THICK_ROOT.get()))
+					.save(recipe);
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.THICK_ROOT.get())
+					.pattern("rr").pattern("rr").define('r', ModBlocks.GNARLED_ROOT.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.GNARLED_ROOT.get()))
+					.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, "thick_root_from_gnarled_root"));
+			// carpets: eight wool round a gold nugget, for the thread
+			ModBlocks.CARPETS.forEach((carpet, wool) -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, carpet.get(), 8)
+					.pattern("www").pattern("wgw").pattern("www")
+					.define('w', wool).define('g', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(wool))
+					.save(recipe));
+			// grand bookcase: bookshelves cased in dark oak. Slabs, since planks are the bookshelf's own recipe
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.GRAND_BOOKCASE.get(), 3)
+					.pattern("sss").pattern("bbb").pattern("sss")
+					.define('s', Blocks.DARK_OAK_SLAB).define('b', Blocks.BOOKSHELF)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.BOOKSHELF))
+					.save(recipe);
+			// desks: a leather top let into slabs, on plank pedestals; two, for a desk with both its ends
+			ModBlocks.DESKS.forEach(desk -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, desk.block().get(), 2)
+					.pattern("sls").pattern("p p").pattern("p p")
+					.define('s', desk.slab()).define('l', Items.LEATHER).define('p', desk.planks())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(desk.planks()))
+					.save(recipe));
+			// gravel wears a carpet threadbare, as it fades a fresco
+			ModBlocks.THREADBARE_CARPETS.forEach((worn, carpet) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, worn.get())
+					.requires(carpet.get())
+					.requires(Blocks.GRAVEL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(carpet.get()))
+					.save(recipe));
+			// chairs: planks for the back and seat, a leather and two stick legs
+			ModBlocks.CHAIRS.forEach(chair -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, chair.block().get(), 2)
+					.pattern("p  ").pattern("plp").pattern("t t")
+					.define('p', chair.planks()).define('l', Items.LEATHER).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(chair.planks()))
+					.save(recipe));
+			// scroll rack: an X of sticks in dark oak, empty as the block is
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SCROLL_RACK.get(), 2)
+					.pattern("tst").pattern("sts").pattern("tst")
+					.define('s', Blocks.DARK_OAK_SLAB).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_SLAB))
+					.save(recipe);
+			// panelling: four planks and two slabs' worth of wood, so five blocks of it
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DARK_OAK_PANELLING.get(), 5)
+					.pattern("psp").pattern("psp")
+					.define('p', Blocks.DARK_OAK_PLANKS).define('s', Blocks.DARK_OAK_SLAB)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_PLANKS))
+					.save(recipe);
+			// parquet: two planks and two slabs' worth of wood, so three blocks of it
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.SPRUCE_PARQUET.get(), 3)
+					.pattern("ps").pattern("sp")
+					.define('p', Blocks.SPRUCE_PLANKS).define('s', Blocks.SPRUCE_SLAB)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.SPRUCE_PLANKS))
+					.save(recipe);
+			// a globe is a map in a gilt ring on a wooden foot
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.GLOBE.get())
+					.pattern(" n ").pattern("nmn").pattern(" s ")
+					.define('n', Items.GOLD_NUGGET).define('m', Items.MAP).define('s', Blocks.DARK_OAK_SLAB)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.MAP))
+					.save(recipe);
+			// the library ladder is vanilla's, in better wood and with a brass rail
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.LIBRARY_LADDER.get(), 6)
+					.pattern("tnt").pattern("tst").pattern("tst")
+					.define('t', Items.STICK).define('n', Items.GOLD_NUGGET).define('s', Blocks.DARK_OAK_SLAB)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_SLAB))
+					.save(recipe);
 			// epitaph plaques: cut from calcite, four to the block
 			for (RegistryObject<Block> plaque : List.of(ModBlocks.EPITAPH_PLAQUE, ModBlocks.CHI_RHO_PLAQUE, ModBlocks.ANCHOR_PLAQUE)) {
 				SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.CALCITE), RecipeCategory.DECORATIONS, plaque.get(), 4)

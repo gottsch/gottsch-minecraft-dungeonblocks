@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "s": {
+      "item": "minecraft:dark_oak_slab"
+    },
+    "t": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "tnt",
+    "tst",
+    "tst"
+  ],
+  "result": {
+    "count": 6,
+    "item": "dungeonblocks:library_ladder"
+  },
+  "show_notification": true
+}

@@ -10,6 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Giant Bone Chain** — a giant chain strung from vertebrae: blocks of bone with a small wing on each side, set end to end on darker discs like a backbone. Hung, run and cut exactly as the Giant Chain is, between the same Chain Anchors and up to 32 blocks, for a necromancer's hall or a dragon's lair strung with the spine of something enormous. Made from four bone blocks.
+- **Thick Root** — a root grown as thick as a log, in the hanging roots' brown, with twisted bark and a ringed cut end; it sits on any axis, so roots can come down through a catacomb ceiling or run along a wall. Crafted from four mangrove roots.
+- **Gnarled Root** — a 6px root that joins up with other gnarled roots and with Thick Roots in all six directions, for roots crossing a passage or bending round a corner. Placed against a block, it joins that block too. Four are split from a Thick Root, and four make one back.
+- **Crimson Carpet**, **Deep Blue Carpet** and **Forest Green Carpet** — full blocks of deep red, blue or green carpet woven with a gold lattice, for a library, a study or a throne room; each fills its block, so it lies level with the floor around it. The pattern runs on across three blocks, and a gold-stitched border draws itself wherever the carpet ends: lay any rectangle and it is one rug, or a strip one block wide and it is a runner. Quiet underfoot, like wool, and it burns like it too. Different colours do not join, so each keeps its own border where they meet. Eight from eight red, blue or green wool round a gold nugget.
+- **Threadbare Crimson, Deep Blue and Forest Green Carpets** — the three carpets after centuries of boots: dulled and browned with grime, with gold stitches missing from its lines, medallions and border and worn off its corners, but the pattern still there, for a ruined library or an abandoned hall. Each joins the clean carpet of its colour as part of the same rug, so a path can be worn down the middle or a corner left ragged. One from a carpet and gravel.
+- **Grand Bookcase** — a full block of tall, dark wood bookcase, its shelves crowded with leather spines, stacked books and leaning folios. Set side by side and stacked, bookcases facing the same way become one piece of furniture: the rows of books run on from block to block, with a cornice along the top, a plinth along the bottom and an upright at each end. The back and ends are panelled. It powers an enchanting table as a bookshelf does. Three from three bookshelves and six dark oak slabs.
+- **Scroll Rack** — an open dark oak rack with an X of boards across it, for a library, an archive or a wizard's study. Each of its four slots holds three rolled scrolls, laid in for real: use a scroll on a slot to add it, and an empty hand to take the last one back. The rack keeps each scroll as it was and drops them all when broken. Two from four dark oak slabs and five sticks.
+- **Dark Oak Panelling** — a full block of wood panelling for the walls of a library, study or great hall. Stack it and it becomes one wall from floor to ceiling: a plinth, a square panel and a dado rail at the bottom, raised panels stacked in a tall frame above, and a cornice along the top. The cornice and plinth line up with a Grand Bookcase of the same height. Five from four dark oak planks and two slabs.
+- **Spruce Parquet** — a floor of short spruce boards laid in a herringbone, for a library, a study or a ballroom, and a lighter wood to set off dark oak furniture and show round a Crimson Carpet. Its boards run across block edges, and each block picks its part of the pattern from where it is placed, so a floor laid by hand lines up on its own. Three from two spruce planks and two slabs.
+- **Dark Oak Desk** and **Spruce Desk** — a writing desk with a green leather top edged in gilt, and drawers with brass pulls. One alone is a small desk; two side by side make a full one, a pedestal of drawers at each end and room for your knees between; more make a long reading table. The drawers are for show, but the top is flat and level for tomes, candles and lamps. It faces you when placed, and placing one against the end of another carries that desk on. Two from two slabs, a leather and four planks.
+- **Dark Oak Chair** and **Spruce Chair** — a high-backed chair with a green leather seat and back, to match the desks. It faces the way you look when you place it, so one set down at a desk faces the desk. Use it with an empty hand to sit down, and sneak to stand up. Two from three planks, a leather and two sticks.
+- **Globe** — an old map of the world on a ball, tilted in a brass ring on a wooden foot, for a desk or a study floor. Crafted from an empty map, three gold nuggets and a dark oak slab.
+- **Library Ladder** — a dark oak ladder for tall bookcases. It climbs exactly as a vanilla ladder does, and a run of it reads as one ladder, hung from a brass rail at the top and standing on brass castors at the foot. Six from six sticks, two dark oak slabs and a gold nugget.
 - **Square Tufa Brick** — the square brick in Hewn Tufa's stone, one large brick filling the block, to sit beside the Left and Right Large Tufa Bricks. Stonecut from Hewn Tufa.
 - **Opus Reticulatum** — a Roman wall of small square tufa stones set on the diagonal, their joints a net of diamonds across the face, for the walls and vaults of a catacomb or any Roman ruin; it sits beside Hewn Tufa and the Large Tufa Bricks. Cut from tuff or Hewn Tufa in a stonecutter.
 - **Epitaph Plaque**, **Chi-Rho Plaque** and **Anchor Plaque** — small marble tablets fixed to a wall over a grave, as the Romans sealed the graves in their catacombs: lines of lettering, the Chi-Rho, or an anchor, carved and painted red. They go on the side of a block and fall if the wall behind them goes. Four from a block of calcite in a stonecutter.
@@ -21,6 +33,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Demon Fresco** — a horned, bat-winged demon over a pit of fire with a trident in one hand and a soul in the other, while two more flee.
   - **Peacock Fresco** — a peacock among vines on cream plaster, the gentler painting of a Roman tomb.
   Calcite with the scene's two dyes; gravel fades it.
+
+### Changed
+
+- **Tomes say how they stand** — a tome's tooltip now mentions that sneaking while placing it stands it upright.
+- **Less memory** — the Catacomb Niches and Wall Shelves share one copy of the bones and skulls lying in them, where every stone used to load its own. Waxed copper blocks now share their unwaxed twins' models, dungeon doors of a wood share theirs, and the heavy grates lost faces buried inside their bars. They look the same, and those already placed are unaffected.
+
+### Fixed
+
+- **Dungeon doors** — an axe now breaks the wooden dungeon doors faster than a bare hand, as it does vanilla's doors.
 
 ## [3.2.0] - 2026-11-08
 

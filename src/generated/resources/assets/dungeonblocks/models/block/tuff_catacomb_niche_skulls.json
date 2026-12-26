@@ -1,7 +1,0 @@
-{
-  "parent": "dungeonblocks:block/template_catacomb_niche_skulls",
-  "textures": {
-    "particle": "minecraft:block/tuff",
-    "stone": "minecraft:block/tuff"
-  }
-}

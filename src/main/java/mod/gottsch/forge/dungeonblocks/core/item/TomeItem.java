@@ -20,19 +20,23 @@ package mod.gottsch.forge.dungeonblocks.core.item;
 import mod.gottsch.forge.dungeonblocks.core.entity.ModEntityTypes;
 import mod.gottsch.forge.dungeonblocks.core.entity.TomeEntity;
 import mod.gottsch.forge.dungeonblocks.core.entity.TomeVariant;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
 /**
  * Lays a {@link TomeEntity} down where it is used, its foot toward the player. On top of a block it
@@ -45,6 +49,12 @@ public class TomeItem extends Item {
 	public TomeItem(TomeVariant variant, Properties properties) {
 		super(properties);
 		this.variant = variant;
+	}
+
+	/** The one thing about placing a tome that nobody would guess. */
+	@Override
+	public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+		tooltip.add(Component.translatable("tooltip.dungeonblocks.tome").withStyle(ChatFormatting.GRAY));
 	}
 
 	/** Laid down while sneaking, on the top of a block, it stands upright. */

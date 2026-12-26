@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "dungeonblocks:block/spruce_chair",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "dungeonblocks:block/spruce_chair"
+    },
+    "facing=south": {
+      "model": "dungeonblocks:block/spruce_chair",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dungeonblocks:block/spruce_chair",
+      "y": 270
+    }
+  }
+}

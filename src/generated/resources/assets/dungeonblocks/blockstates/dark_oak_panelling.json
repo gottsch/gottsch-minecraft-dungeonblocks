@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "dungeonblocks:block/dark_oak_panelling_single"
+    },
+    "down=false,up=true": {
+      "model": "dungeonblocks:block/dark_oak_panelling_bottom"
+    },
+    "down=true,up=false": {
+      "model": "dungeonblocks:block/dark_oak_panelling_top"
+    },
+    "down=true,up=true": {
+      "model": "dungeonblocks:block/dark_oak_panelling_middle"
+    }
+  }
+}

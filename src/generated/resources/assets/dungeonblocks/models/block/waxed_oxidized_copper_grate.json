@@ -1,6 +1,0 @@
-{
-  "parent": "dungeonblocks:block/template_cube_cutout",
-  "textures": {
-    "0": "dungeonblocks:block/oxidized_copper_grate"
-  }
-}

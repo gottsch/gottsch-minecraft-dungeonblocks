@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "g": {
+      "item": "minecraft:gold_nugget"
+    },
+    "w": {
+      "item": "minecraft:red_wool"
+    }
+  },
+  "pattern": [
+    "www",
+    "wgw",
+    "www"
+  ],
+  "result": {
+    "count": 8,
+    "item": "dungeonblocks:crimson_carpet"
+  },
+  "show_notification": true
+}

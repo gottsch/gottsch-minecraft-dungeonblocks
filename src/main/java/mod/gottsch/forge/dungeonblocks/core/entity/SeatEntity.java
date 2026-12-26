@@ -19,24 +19,28 @@
  */
 package mod.gottsch.forge.dungeonblocks.core.entity;
 
+import mod.gottsch.forge.dungeonblocks.core.block.ChairBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.StoneBenchBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * What a player sits on on a stone bench: an invisible entity they ride, one per block of bench.
+ * What a player sits on on a stone bench or a chair: an invisible entity they ride, one per block.
  * {@link #sit} makes one and seats the player; it removes itself as soon as no one is on it or its
- * block is no longer a bench, and it is never saved, so no empty seats are left about the world.
- * Standing up puts the player on top of the bench, or beside it if there is no room.
+ * block is no longer a seat, and it is never saved, so no empty seats are left about the world.
+ * Standing up puts the player on top of the seat, or beside it if there is no room.
  *
  * @author Mark Gottschling on 11/04/2026
  */
@@ -44,7 +48,7 @@ public class SeatEntity extends Entity {
     /**
      * How far above the block the seat is. A rider's own offset (-0.35 for a player) puts their feet
      * below it, and a sitting player's seat is about 0.6 above their feet, so this sits them on the
-     * bench's top at 9px. Tune in game if they float or sink.
+     * bench's or chair's top at 9px. Tune in game if they float or sink.
      */
     private static final double SEAT_Y = 0.29;
 
@@ -53,7 +57,20 @@ public class SeatEntity extends Entity {
         this.noPhysics = true;
     }
 
-    /** Seats the player on the bench at `pos`, unless someone already sits there. */
+    /** A block's `use`: an empty main hand sits the player down on it, if no one is sitting there. */
+    public static InteractionResult use(Level level, BlockPos pos, Player player, InteractionHand hand) {
+        // main hand only: otherwise an item in the main hand passes, and the empty off hand sits
+        if (hand != InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty() || player.isShiftKeyDown()
+                || player.isPassenger()) {
+            return InteractionResult.PASS;
+        }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+        return sit(level, pos, player) ? InteractionResult.CONSUME : InteractionResult.PASS;
+    }
+
+    /** Seats the player on the seat at `pos`, unless someone already sits there. */
     public static boolean sit(Level level, BlockPos pos, Player player) {
         if (!level.getEntitiesOfClass(SeatEntity.class, new AABB(pos)).isEmpty()) {
             return false;
@@ -74,10 +91,14 @@ public class SeatEntity extends Entity {
     public void tick() {
         super.tick();
         if (!level().isClientSide && (getPassengers().isEmpty()
-                || !(level().getBlockState(blockPosition()).getBlock() instanceof StoneBenchBlock))) {
+                || !isSeat(level().getBlockState(blockPosition()).getBlock()))) {
             ejectPassengers();
             discard();
         }
+    }
+
+    private static boolean isSeat(Block block) {
+        return block instanceof StoneBenchBlock || block instanceof ChairBlock;
     }
 
     @Override
@@ -85,7 +106,7 @@ public class SeatEntity extends Entity {
         return 0;
     }
 
-    /** Stand up on the bench where there is headroom, else on a free spot beside it. */
+    /** Stand up on the seat where there is headroom, else on a free spot beside it. */
     @Override
     public Vec3 getDismountLocationForPassenger(LivingEntity passenger) {
         BlockPos pos = blockPosition();

@@ -98,6 +98,21 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         // same reason as the skeleton above: "rubble" matches nothing in stone_blocks, so
         // the loop skips it, but it copies requiresCorrectToolForDrops from cobblestone.
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.RUBBLE.get(), ModBlocks.MOSSY_RUBBLE.get());
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.THICK_ROOT.get(), ModBlocks.GNARLED_ROOT.get());
+
+        // footsteps on carpet do not set off a sculk sensor, as on vanilla's carpets. Not the wool tag:
+        // that would make it an ingredient for beds and banners.
+        ModBlocks.CARPETS.keySet().forEach(b -> this.tag(BlockTags.DAMPENS_VIBRATIONS).add(b.get()));
+        ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> this.tag(BlockTags.DAMPENS_VIBRATIONS).add(b.get()));
+
+        // powers an enchanting table, as vanilla's bookshelf does
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.GRAND_BOOKCASE.get(), ModBlocks.SCROLL_RACK.get(), ModBlocks.DARK_OAK_PANELLING.get(),
+                ModBlocks.SPRUCE_PARQUET.get(), ModBlocks.GLOBE.get(), ModBlocks.LIBRARY_LADDER.get());
+        this.tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(ModBlocks.GRAND_BOOKCASE.get());
+
+        ModBlocks.DUNGEON_DOORS.forEach(door -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(door.block().get()));
+        ModBlocks.CHAIRS.forEach(chair -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(chair.block().get()));
+        ModBlocks.DESKS.forEach(desk -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(desk.block().get()));
 
         // Same reason again: of the three mossy deepslate full blocks, only "mossy_deepslate_bricks"
         // matches stone_blocks (on "brick"). "tiles" and "cobbled" match nothing there, and both
@@ -142,7 +157,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         ModBlocks.DARK_IRON_BARS_DOORS.forEach((age, b) -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(b.get()));
         // a ladder climbs only by this tag, not by being a LadderBlock
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.DARK_IRON_LADDER.get());
-        this.tag(BlockTags.CLIMBABLE).add(ModBlocks.DARK_IRON_LADDER.get());
+        this.tag(BlockTags.CLIMBABLE).add(ModBlocks.DARK_IRON_LADDER.get(), ModBlocks.LIBRARY_LADDER.get());
         ModBlocks.DARK_IRON_BARS_DOORS.forEach((age, b) -> this.tag(BlockTags.DOORS).add(b.get()));
 
         // Sharpened logs are wood: axe, no tier, like vanilla logs. Their ids match nothing in

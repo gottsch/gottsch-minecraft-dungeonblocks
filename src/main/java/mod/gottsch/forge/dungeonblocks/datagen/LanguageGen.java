@@ -114,6 +114,7 @@ public class LanguageGen extends LanguageProvider {
                 .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                 .collect(Collectors.joining(" "))));
         add("entity." + DungeonBlocks.MOD_ID + ".tome", "Tome");
+        add("tooltip." + DungeonBlocks.MOD_ID + ".tome", "Sneak while placing to stand it upright");
         ModItems.SCROLLS.forEach((variant, item) -> add(item.get(), Arrays.stream(variant.id().split("_"))
                 .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                 .collect(Collectors.joining(" "))));

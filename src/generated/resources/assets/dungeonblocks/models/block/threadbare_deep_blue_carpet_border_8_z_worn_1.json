@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_carpet_border_8_z",
+  "textures": {
+    "border": "dungeonblocks:block/threadbare_deep_blue_carpet_border_2"
+  }
+}

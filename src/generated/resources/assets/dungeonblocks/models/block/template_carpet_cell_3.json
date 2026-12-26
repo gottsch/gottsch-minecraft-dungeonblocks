@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "up": {
+          "cullface": "up",
+          "texture": "#field"
+        }
+      },
+      "from": [
+        0,
+        16,
+        4
+      ],
+      "to": [
+        4,
+        16,
+        12
+      ]
+    }
+  ]
+}

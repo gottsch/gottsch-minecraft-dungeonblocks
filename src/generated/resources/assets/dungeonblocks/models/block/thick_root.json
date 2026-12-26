@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dungeonblocks:block/thick_root_top",
+    "side": "dungeonblocks:block/thick_root"
+  }
+}

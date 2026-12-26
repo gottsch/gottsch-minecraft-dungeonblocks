@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "g": {
+      "item": "minecraft:gold_nugget"
+    },
+    "w": {
+      "item": "minecraft:blue_wool"
+    }
+  },
+  "pattern": [
+    "www",
+    "wgw",
+    "www"
+  ],
+  "result": {
+    "count": 8,
+    "item": "dungeonblocks:deep_blue_carpet"
+  },
+  "show_notification": true
+}

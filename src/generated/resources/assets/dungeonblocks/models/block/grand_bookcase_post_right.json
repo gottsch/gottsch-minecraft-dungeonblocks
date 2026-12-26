@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        3,
+        13,
+        0
+      ]
+    }
+  ],
+  "textures": {
+    "frame": "dungeonblocks:block/grand_bookcase_frame",
+    "particle": "#top",
+    "side": "dungeonblocks:block/grand_bookcase_side",
+    "top": "dungeonblocks:block/grand_bookcase_top"
+  }
+}

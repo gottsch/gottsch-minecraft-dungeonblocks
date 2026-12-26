@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.entity.NoopRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.SkeletonRemainsRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.TombDoorRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SawTrapRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.ScrollRackModel;
 import mod.gottsch.forge.dungeonblocks.DungeonBlocks;
 import mod.gottsch.forge.dungeonblocks.core.block.BubblingCauldronBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.ModBlocks;
@@ -205,6 +206,11 @@ public class ClientSetup {
      * blockstate bakes its models under the block's own locations, not these.
      */
     @OnlyIn(Dist.CLIENT)
+    @SubscribeEvent
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register("scroll_rack", ScrollRackModel.LOADER);
+    }
+
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(TombDoorRenderer.SLAB);

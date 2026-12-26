@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "m": {
+      "item": "minecraft:map"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "s": {
+      "item": "minecraft:dark_oak_slab"
+    }
+  },
+  "pattern": [
+    " n ",
+    "nmn",
+    " s "
+  ],
+  "result": {
+    "item": "dungeonblocks:globe"
+  },
+  "show_notification": true
+}

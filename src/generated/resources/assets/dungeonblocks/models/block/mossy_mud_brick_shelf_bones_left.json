@@ -1,7 +1,0 @@
-{
-  "parent": "dungeonblocks:block/template_shelf_bones",
-  "textures": {
-    "brick": "dungeonblocks:block/mossy_left_large_mud_brick",
-    "particle": "dungeonblocks:block/mossy_left_large_mud_brick"
-  }
-}

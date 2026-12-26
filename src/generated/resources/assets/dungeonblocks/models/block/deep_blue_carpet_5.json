@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_carpet_top",
+  "textures": {
+    "field": "dungeonblocks:block/deep_blue_carpet_5"
+  }
+}

@@ -29,6 +29,7 @@ import com.google.common.collect.Maps;
 
 import mod.gottsch.forge.dungeonblocks.core.setup.Registration;
 import mod.gottsch.forge.gottschcore.block.FacingBlock;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
@@ -63,6 +64,11 @@ public class ModBlocks {
      * tables. Datagen tags them for a pickaxe. Register one with {@link #stone}, and it is tagged.
      */
     public static final List<RegistryObject<? extends Block>> STONE_BLOCKS = new ArrayList<>();
+
+    private static Properties rootProperties() {
+        return Properties.of().mapColor(MapColor.DIRT).instrument(NoteBlockInstrument.BASS)
+                .strength(2.0F).sound(SoundType.MANGROVE_ROOTS);
+    }
 
     private static <B extends Block> RegistryObject<B> stone(String id, Supplier<B> block) {
         RegistryObject<B> registered = Registration.BLOCKS.register(id, block);
@@ -568,6 +574,100 @@ public class ModBlocks {
     // Roman walls of the Catacombs' first level (texture: tools/gen_opus_reticulatum_texture.py). Tuff's properties.
     public static final RegistryObject<Block> OPUS_RETICULATUM = stone("opus_reticulatum",
             () -> new Block(Properties.copy(Blocks.TUFF)));
+
+    // Roots grown large, where the catacombs run close under the surface (textures:
+    // tools/gen_root_textures.py): a full log-like root on any axis, and a 6px root that joins its
+    // neighbours. Properties spelled out, not copied from a log - a log's map colour reads AXIS.
+    public static final RegistryObject<Block> THICK_ROOT = Registration.BLOCKS.register("thick_root",
+            () -> new RotatedPillarBlock(rootProperties()));
+    public static final RegistryObject<Block> GNARLED_ROOT = Registration.BLOCKS.register("gnarled_root",
+            () -> new GnarledRootBlock(rootProperties().noOcclusion()));
+
+    // Carpet as a full block, for a library or a great hall: a three-block pattern with a border that
+    // draws itself wherever the carpet ends (textures: tools/gen_carpet_textures.py). Wool's properties.
+    // Each carpet, and the wool it is woven from. A colour is a line here and a row in the script.
+    public static final Map<RegistryObject<Block>, Block> CARPETS = new LinkedHashMap<>();
+    public static final RegistryObject<Block> CRIMSON_CARPET = carpet("crimson_carpet", DyeColor.RED, Blocks.RED_WOOL);
+    public static final RegistryObject<Block> DEEP_BLUE_CARPET = carpet("deep_blue_carpet", DyeColor.BLUE, Blocks.BLUE_WOOL);
+    public static final RegistryObject<Block> FOREST_GREEN_CARPET = carpet("forest_green_carpet", DyeColor.GREEN, Blocks.GREEN_WOOL);
+
+    // Each threadbare carpet, and the carpet it is worn down from and joins into one rug with.
+    public static final Map<RegistryObject<Block>, RegistryObject<Block>> THREADBARE_CARPETS = new LinkedHashMap<>();
+    public static final RegistryObject<Block> THREADBARE_CRIMSON_CARPET = threadbare(CRIMSON_CARPET, DyeColor.RED);
+    public static final RegistryObject<Block> THREADBARE_DEEP_BLUE_CARPET = threadbare(DEEP_BLUE_CARPET, DyeColor.BLUE);
+    public static final RegistryObject<Block> THREADBARE_FOREST_GREEN_CARPET = threadbare(FOREST_GREEN_CARPET, DyeColor.GREEN);
+
+    private static RegistryObject<Block> carpet(String name, DyeColor weave, Block wool) {
+        RegistryObject<Block> block = carpet(name, weave);
+        CARPETS.put(block, wool);
+        return block;
+    }
+
+    private static RegistryObject<Block> threadbare(RegistryObject<Block> carpet, DyeColor weave) {
+        RegistryObject<Block> block = carpet("threadbare_" + carpet.getId().getPath(), weave);
+        THREADBARE_CARPETS.put(block, carpet);
+        return block;
+    }
+
+    private static RegistryObject<Block> carpet(String name, DyeColor weave) {
+        return Registration.BLOCKS.register(name,
+                () -> new DungeonCarpetBlock(weave, Properties.of().mapColor(weave).instrument(NoteBlockInstrument.GUITAR)
+                        .strength(0.8F).sound(SoundType.WOOL).ignitedByLava()));
+    }
+
+    // A tall bookcase as a full block, for a library: books and frame run across every bookcase facing
+    // the same way (textures: tools/gen_bookcase_textures.py). The bookshelf's properties.
+    public static final RegistryObject<Block> GRAND_BOOKCASE = Registration.BLOCKS.register("grand_bookcase",
+            () -> new GrandBookcaseBlock(Properties.copy(Blocks.BOOKSHELF)));
+
+    // An open rack that holds twelve of the mod's scrolls (model: blockbench/scroll_rack.bbmodel;
+    // the scrolls' texture: tools/gen_scroll_rack_textures.py). The bookshelf's properties.
+    public static final RegistryObject<Block> SCROLL_RACK = Registration.BLOCKS.register("scroll_rack",
+            () -> new ScrollRackBlock(Properties.copy(Blocks.BOOKSHELF)));
+
+    // Panelling for the walls between the bookcases, with their cornice and plinth
+    // (textures: tools/gen_panelling_textures.py)
+    public static final RegistryObject<Block> DARK_OAK_PANELLING = Registration.BLOCKS.register("dark_oak_panelling",
+            () -> new PanellingBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
+
+    // A herringbone floor in spruce, to show round the carpet and set off the dark oak furniture
+    // (textures: tools/gen_parquet_textures.py)
+    public static final RegistryObject<Block> SPRUCE_PARQUET = Registration.BLOCKS.register("spruce_parquet",
+            () -> new ParquetBlock(Properties.copy(Blocks.SPRUCE_PLANKS)));
+
+    /** A desk or chair and the wood it is made of, named as vanilla names it. */
+    public record WoodFurniture(RegistryObject<Block> block, String wood, Block planks, Block slab) {}
+
+    // Writing desks with leather tops that join side by side (DeskBlock). Their planks' properties.
+    public static final List<WoodFurniture> DESKS = new ArrayList<>();
+    public static final RegistryObject<Block> DARK_OAK_DESK = desk("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+    public static final RegistryObject<Block> SPRUCE_DESK = desk("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+
+    private static RegistryObject<Block> desk(String wood, Block planks, Block slab) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_desk",
+                () -> new DeskBlock(Properties.copy(planks).noOcclusion()));
+        DESKS.add(new WoodFurniture(block, wood, planks, slab));
+        return block;
+    }
+
+    // High-backed chairs to go with the desks, which can be sat on (ChairBlock).
+    public static final List<WoodFurniture> CHAIRS = new ArrayList<>();
+    public static final RegistryObject<Block> DARK_OAK_CHAIR = chair("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+    public static final RegistryObject<Block> SPRUCE_CHAIR = chair("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+
+    private static RegistryObject<Block> chair(String wood, Block planks, Block slab) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_chair",
+                () -> new ChairBlock(Properties.copy(planks).noOcclusion()));
+        CHAIRS.add(new WoodFurniture(block, wood, planks, slab));
+        return block;
+    }
+
+    // The library's props (textures: tools/gen_library_prop_textures.py)
+    public static final RegistryObject<Block> GLOBE = Registration.BLOCKS.register("globe",
+            () -> new LibraryPropBlock(Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion(),
+                    new double[] {3, 0, 3, 13, 2, 13}, new double[] {2, 3, 3, 14, 15, 13}));
+    public static final RegistryObject<Block> LIBRARY_LADDER = Registration.BLOCKS.register("library_ladder",
+            () -> new LibraryLadderBlock(Properties.copy(Blocks.LADDER)));
 
     // Epitaph plaques: small marble tablets on a wall over a grave, carved and painted red - a wide
     // epitaph and two square signs (textures: tools/gen_epitaph_plaque_textures.py). Calcite's properties.
