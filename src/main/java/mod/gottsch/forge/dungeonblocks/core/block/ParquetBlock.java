@@ -25,14 +25,14 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * A wooden {@link PatternTileBlock} floor, which burns as vanilla's planks do. Only the top shows the
- * pattern; the sides and underside are plain planks, as nothing lines the pattern up there.
+ * A wooden {@link StackedPatternTileBlock}, which burns as vanilla's planks do. All six sides show the
+ * pattern, and it lines up on a wall as it does on a floor.
  *
- * <p>Textures from tools/gen_parquet_textures.py; models from ModBlockStateProvider#parquet.
+ * <p>Textures from tools/gen_parquet_textures.py; models from ModBlockStateProvider#stackedPatternTiles.
  *
  * @author Mark Gottschling on 12/26/2026
  */
-public class ParquetBlock extends PatternTileBlock {
+public class ParquetBlock extends StackedPatternTileBlock {
     public ParquetBlock(Properties properties) {
         super(properties);
     }

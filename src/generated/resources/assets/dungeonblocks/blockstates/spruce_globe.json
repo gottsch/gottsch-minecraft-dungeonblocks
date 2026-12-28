@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "dungeonblocks:block/spruce_globe",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "dungeonblocks:block/spruce_globe"
+    },
+    "facing=south": {
+      "model": "dungeonblocks:block/spruce_globe",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dungeonblocks:block/spruce_globe",
+      "y": 270
+    }
+  }
+}

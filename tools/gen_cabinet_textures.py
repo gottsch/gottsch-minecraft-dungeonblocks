@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the Library Cabinet's front: library_cabinet.png, the shelves inside, and
-library_cabinet_doors.png, the doors over them. The rest of it is the Grand Bookcase's.
+library_cabinet_doors.png, the doors over them, and both in spruce. The rest of it is the Grand Bookcase's.
 
 Run from the repo root. Every PNG is overwritten on every run, so change this script rather
 than the images. The dark oak comes from gen_bookcase_textures.py; run this again if it changes.
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from gen_bookcase_textures import FRAME, GAP, VOID, W0, W1, W2, W3, W4, grain
+from gen_bookcase_textures import FRAME, GAP, VOID, W0, W1, W2, W3, W4, grain, in_spruce
 
 OUT = Path("src/main/resources/assets/dungeonblocks/textures/block")
 LAST = 15 - FRAME
@@ -72,6 +72,7 @@ def main():
         img = surround(random.Random("cabinet"))  # alike in both
         draw(img, random.Random(name))
         img.save(OUT / f"{name}.png")
+        in_spruce(img).save(OUT / f"spruce_{name}.png")
         for y in range(16):  # to read in a terminal
             print("".join(keys[img.getpixel((x, y))] for x in range(16)))
         print()

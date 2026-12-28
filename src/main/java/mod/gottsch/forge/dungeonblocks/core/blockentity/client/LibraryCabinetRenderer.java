@@ -29,6 +29,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Swings a library cabinet's two doors on their outer edges. The light is that of the block in
@@ -37,14 +38,17 @@ import net.minecraft.world.level.block.Rotation;
  * @author Mark Gottschling on 12/27/2026
  */
 public class LibraryCabinetRenderer extends FurnitureRenderer<LibraryCabinetBlockEntity> {
-    public static final ResourceLocation LEFT_DOOR = new ResourceLocation(DungeonBlocks.MOD_ID, "block/library_cabinet_door_left");
-    public static final ResourceLocation RIGHT_DOOR = new ResourceLocation(DungeonBlocks.MOD_ID, "block/library_cabinet_door_right");
     /** A little past square, so the shelves are clear. */
     private static final float OPEN_ANGLE = 100F;
     /** The hinges in the model, the outer edges of ModBlockStateProvider#cabinetDoor's doors. */
     private static final float LEFT_HINGE = 13F / 16F, RIGHT_HINGE = 3F / 16F;
 
     public LibraryCabinetRenderer(BlockEntityRendererProvider.Context context) {
+    }
+
+    /** The additional model holding one door, for ClientSetup to register. */
+    public static ResourceLocation doorModel(ResourceLocation blockId, boolean left) {
+        return new ResourceLocation(DungeonBlocks.MOD_ID, "block/" + blockId.getPath() + "_door_" + (left ? "left" : "right"));
     }
 
     @Override
@@ -58,7 +62,7 @@ public class LibraryCabinetRenderer extends FurnitureRenderer<LibraryCabinetBloc
             pose.translate(hinge, 0, 0);
             pose.mulPose(Axis.YP.rotationDegrees((left ? -OPEN_ANGLE : OPEN_ANGLE) * open));
             pose.translate(-hinge, 0, 0);
-            draw(be, left ? LEFT_DOOR : RIGHT_DOOR, shut,
+            draw(be, doorModel(ForgeRegistries.BLOCKS.getKey(be.getBlockState().getBlock()), left), shut,
                     shut.getRotated(left ? Rotation.CLOCKWISE_90 : Rotation.COUNTERCLOCKWISE_90), open, pose, buffers, lit, overlay);
             pose.popPose();
         }

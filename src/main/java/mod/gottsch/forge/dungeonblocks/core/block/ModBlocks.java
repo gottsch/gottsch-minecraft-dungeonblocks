@@ -37,6 +37,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -618,40 +619,56 @@ public class ModBlocks {
     // A tall bookcase as a full block, for a library: books and frame run across every bookcase facing
     // the same way (textures: tools/gen_bookcase_textures.py). The bookshelf's properties.
     public static final RegistryObject<Block> GRAND_BOOKCASE = Registration.BLOCKS.register("grand_bookcase",
-            () -> new GrandBookcaseBlock(Properties.copy(Blocks.BOOKSHELF)));
+            () -> new GrandBookcaseBlock(WoodType.DARK_OAK, Properties.copy(Blocks.BOOKSHELF)));
+    public static final RegistryObject<Block> SPRUCE_GRAND_BOOKCASE = Registration.BLOCKS.register("spruce_grand_bookcase",
+            () -> new GrandBookcaseBlock(WoodType.SPRUCE, Properties.copy(Blocks.BOOKSHELF)));
 
     // A cupboard that joins into a wall of Grand Bookcases and holds what a chest does
     // (textures: tools/gen_cabinet_textures.py). The barrel's properties.
     public static final RegistryObject<Block> LIBRARY_CABINET = Registration.BLOCKS.register("library_cabinet",
-            () -> new LibraryCabinetBlock(Properties.copy(Blocks.BARREL)));
+            () -> new LibraryCabinetBlock(WoodType.DARK_OAK, Properties.copy(Blocks.BARREL)));
+    public static final RegistryObject<Block> SPRUCE_LIBRARY_CABINET = Registration.BLOCKS.register("spruce_library_cabinet",
+            () -> new LibraryCabinetBlock(WoodType.SPRUCE, Properties.copy(Blocks.BARREL)));
 
     // A low iron-bound chest for books, with the cabinet's strength (model: blockbench/book_coffer.bbmodel).
     public static final RegistryObject<Block> BOOK_COFFER = Registration.BLOCKS.register("book_coffer",
             () -> new BookCofferBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
+    public static final RegistryObject<Block> SPRUCE_BOOK_COFFER = Registration.BLOCKS.register("spruce_book_coffer",
+            () -> new BookCofferBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
 
     // A glass-topped case that shows one thing, as a pedestal does (model: blockbench/display_case.bbmodel).
     public static final RegistryObject<Block> DISPLAY_CASE = Registration.BLOCKS.register("display_case",
+            () -> new DisplayCaseBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
+    public static final RegistryObject<Block> SPRUCE_DISPLAY_CASE = Registration.BLOCKS.register("spruce_display_case",
             () -> new DisplayCaseBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
 
     // An open rack that holds twelve of the mod's scrolls (model: blockbench/scroll_rack.bbmodel;
     // the scrolls' texture: tools/gen_scroll_rack_textures.py). The bookshelf's properties.
     public static final RegistryObject<Block> SCROLL_RACK = Registration.BLOCKS.register("scroll_rack",
             () -> new ScrollRackBlock(Properties.copy(Blocks.BOOKSHELF)));
+    public static final RegistryObject<Block> SPRUCE_SCROLL_RACK = Registration.BLOCKS.register("spruce_scroll_rack",
+            () -> new ScrollRackBlock(Properties.copy(Blocks.BOOKSHELF)));
 
     // Panelling for the walls between the bookcases, with their cornice and plinth
     // (textures: tools/gen_panelling_textures.py)
     public static final RegistryObject<Block> DARK_OAK_PANELLING = Registration.BLOCKS.register("dark_oak_panelling",
             () -> new PanellingBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
+    public static final RegistryObject<Block> SPRUCE_PANELLING = Registration.BLOCKS.register("spruce_panelling",
+            () -> new PanellingBlock(Properties.copy(Blocks.SPRUCE_PLANKS)));
 
     // A ceiling of sunk panels, one to a block, between beams that run on from block to block
     // (texture: tools/gen_ceiling_textures.py)
     public static final RegistryObject<Block> DARK_OAK_COFFERED_CEILING = Registration.BLOCKS.register("dark_oak_coffered_ceiling",
             () -> new Block(Properties.copy(Blocks.DARK_OAK_PLANKS)));
+    public static final RegistryObject<Block> SPRUCE_COFFERED_CEILING = Registration.BLOCKS.register("spruce_coffered_ceiling",
+            () -> new Block(Properties.copy(Blocks.SPRUCE_PLANKS)));
 
-    // A herringbone floor in spruce, to show round the carpet and set off the dark oak furniture
+    // Herringbone floors, each to set off furniture in the other wood
     // (textures: tools/gen_parquet_textures.py)
     public static final RegistryObject<Block> SPRUCE_PARQUET = Registration.BLOCKS.register("spruce_parquet",
             () -> new ParquetBlock(Properties.copy(Blocks.SPRUCE_PLANKS)));
+    public static final RegistryObject<Block> DARK_OAK_PARQUET = Registration.BLOCKS.register("dark_oak_parquet",
+            () -> new ParquetBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
 
     /** A desk or chair and the wood it is made of, named as vanilla names it. */
     public record WoodFurniture(RegistryObject<Block> block, String wood, Block planks, Block slab) {}
@@ -705,11 +722,34 @@ public class ModBlocks {
     }
 
     // The library's props (textures: tools/gen_library_prop_textures.py)
-    public static final RegistryObject<Block> GLOBE = Registration.BLOCKS.register("globe",
-            () -> new LibraryPropBlock(Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion(),
-                    new double[] {3, 0, 3, 13, 2, 13}, new double[] {2, 3, 3, 14, 15, 13}));
+    public static final RegistryObject<Block> GLOBE = globe("globe");
+    public static final RegistryObject<Block> SPRUCE_GLOBE = globe("spruce_globe");
     public static final RegistryObject<Block> LIBRARY_LADDER = Registration.BLOCKS.register("library_ladder",
             () -> new LibraryLadderBlock(Properties.copy(Blocks.LADDER)));
+    public static final RegistryObject<Block> DARK_OAK_LIBRARY_LADDER = Registration.BLOCKS.register("dark_oak_library_ladder",
+            () -> new LibraryLadderBlock(Properties.copy(Blocks.LADDER)));
+
+    private static RegistryObject<Block> globe(String name) {
+        return Registration.BLOCKS.register(name,
+                () -> new LibraryPropBlock(Properties.of().mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noOcclusion(),
+                        new double[] {3, 0, 3, 13, 2, 13}, new double[] {2, 3, 3, 14, 15, 13}));
+    }
+
+    /** The library's blocks in one wood, named as vanilla names it. The blocks made first keep ids with no wood in them. */
+    public record LibrarySet(String wood, Block planks, Block slab, RegistryObject<Block> bookcase, RegistryObject<Block> cabinet,
+                             RegistryObject<Block> coffer, RegistryObject<Block> displayCase, RegistryObject<Block> scrollRack,
+                             RegistryObject<Block> panelling, RegistryObject<Block> ceiling, RegistryObject<Block> parquet,
+                             RegistryObject<Block> globe, RegistryObject<Block> ladder) {
+        public List<RegistryObject<Block>> all() {
+            return List.of(bookcase, cabinet, coffer, displayCase, scrollRack, panelling, ceiling, parquet, globe, ladder);
+        }
+    }
+
+    public static final List<LibrarySet> LIBRARY_SETS = List.of(
+            new LibrarySet("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB, GRAND_BOOKCASE, LIBRARY_CABINET, BOOK_COFFER,
+                    DISPLAY_CASE, SCROLL_RACK, DARK_OAK_PANELLING, DARK_OAK_COFFERED_CEILING, DARK_OAK_PARQUET, GLOBE, DARK_OAK_LIBRARY_LADDER),
+            new LibrarySet("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB, SPRUCE_GRAND_BOOKCASE, SPRUCE_LIBRARY_CABINET, SPRUCE_BOOK_COFFER,
+                    SPRUCE_DISPLAY_CASE, SPRUCE_SCROLL_RACK, SPRUCE_PANELLING, SPRUCE_COFFERED_CEILING, SPRUCE_PARQUET, SPRUCE_GLOBE, LIBRARY_LADDER));
 
     // Epitaph plaques: small marble tablets on a wall over a grave, carved and painted red - a wide
     // epitaph and two square signs (textures: tools/gen_epitaph_plaque_textures.py). Calcite's properties.

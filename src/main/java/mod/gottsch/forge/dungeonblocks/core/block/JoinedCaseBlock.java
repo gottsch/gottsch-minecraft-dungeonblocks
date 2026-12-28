@@ -32,10 +32,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.WoodType;
 
 /**
  * A full block of a tall wooden case, as the {@link GrandBookcaseBlock} and {@link LibraryCabinetBlock}
- * are. Cases of any kind facing the same way join into one piece of furniture: the frame is drawn only
+ * are. Cases of any kind in the same wood and facing the same way join into one piece of furniture: the frame is drawn only
  * round the outside, with a cornice along the top, a plinth along the bottom and an upright at each
  * end. The kinds share the frame's models.
  *
@@ -52,8 +53,11 @@ public abstract class JoinedCaseBlock extends Block {
     public static final BooleanProperty UP = BooleanProperty.create("up");
     public static final BooleanProperty DOWN = BooleanProperty.create("down");
 
-    protected JoinedCaseBlock(Properties properties) {
+    private final WoodType wood;
+
+    protected JoinedCaseBlock(WoodType wood, Properties properties) {
         super(properties);
+        this.wood = wood;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH)
                 .setValue(LEFT, false).setValue(RIGHT, false).setValue(UP, false).setValue(DOWN, false));
     }
@@ -93,7 +97,8 @@ public abstract class JoinedCaseBlock extends Block {
         }
         BooleanProperty property = side == Direction.UP ? UP : side == Direction.DOWN ? DOWN
                 : side == facing.getClockWise() ? LEFT : RIGHT;
-        return state.setValue(property, neighbour.getBlock() instanceof JoinedCaseBlock && neighbour.getValue(FACING) == facing);
+        return state.setValue(property, neighbour.getBlock() instanceof JoinedCaseBlock other && other.wood == wood
+                && neighbour.getValue(FACING) == facing);
     }
 
     @Override

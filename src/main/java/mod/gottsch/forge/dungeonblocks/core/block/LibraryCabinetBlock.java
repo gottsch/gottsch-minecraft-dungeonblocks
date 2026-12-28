@@ -33,6 +33,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -53,8 +54,8 @@ import javax.annotation.Nullable;
  * @author Mark Gottschling on 12/27/2026
  */
 public class LibraryCabinetBlock extends JoinedCaseBlock implements EntityBlock {
-    public LibraryCabinetBlock(Properties properties) {
-        super(properties);
+    public LibraryCabinetBlock(WoodType wood, Properties properties) {
+        super(wood, properties);
     }
 
     @Override

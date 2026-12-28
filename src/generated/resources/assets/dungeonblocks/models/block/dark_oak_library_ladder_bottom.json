@@ -1,0 +1,7 @@
+{
+  "parent": "dungeonblocks:block/library_ladder_bottom",
+  "textures": {
+    "particle": "minecraft:block/dark_oak_planks",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

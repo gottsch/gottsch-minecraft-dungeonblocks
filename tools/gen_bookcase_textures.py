@@ -15,6 +15,9 @@ where an upright runs on into the block above, its end is cut 8px along, from th
 
 Side (grand_bookcase_side.png) is a sunk panel between stiles, for the ends and back. It has
 no rails, so it runs on up a tall case. Top (grand_bookcase_top.png) is plain boards.
+
+Each is written again in spruce (spruce_grand_bookcase_*.png): the same drawing, its dark oak
+swapped shade for shade (in_spruce). The panelling, ceiling and cabinet scripts do the same.
 """
 import random
 from pathlib import Path
@@ -29,6 +32,9 @@ FRAME = 3  # GrandBookcaseBlock's models use the same width
 VOID = (22, 14, 9)
 GAP = (33, 21, 12)
 W0, W1, W2, W3, W4 = (46, 29, 14), (59, 37, 18), (71, 46, 23), (86, 57, 30), (108, 74, 41)
+# the same seven in spruce, near its vanilla planks
+SPRUCE = dict(zip((VOID, GAP, W0, W1, W2, W3, W4), (
+    (44, 30, 17), (60, 42, 24), (88, 63, 34), (100, 76, 45), (120, 89, 52), (136, 103, 60), (162, 126, 78))))
 GILT = (190, 146, 64)
 GILT_DIM = (142, 104, 46)
 PAPER = (196, 178, 138)
@@ -45,6 +51,16 @@ COVERS = [
     ((50, 26, 48), (74, 40, 70), (98, 60, 92)),      # plum
     ((34, 34, 38), (52, 52, 58), (74, 74, 80)),      # black
 ]
+
+
+def in_spruce(img):
+    """The image with its dark oak turned to spruce, and everything else left as it is."""
+    out = img.copy()
+    for y in range(img.height):
+        for x in range(img.width):
+            c = img.getpixel((x, y))
+            out.putpixel((x, y), SPRUCE.get(c[:3], c[:3]) + c[3:])
+    return out
 
 
 class Shelf:
@@ -194,7 +210,9 @@ def main():
     for layer, rows in enumerate(((6, 6), (14,), (6, 6))):
         sheet = books(rnd, rows)
         for column in range(WIDTH // 16):
-            sheet.crop((16 * column, 0, 16 * column + 16, 16)).save(BLOCK / f"grand_bookcase_{layer}_{column}.png")
+            part = sheet.crop((16 * column, 0, 16 * column + 16, 16))
+            part.save(BLOCK / f"grand_bookcase_{layer}_{column}.png")
+            in_spruce(part).save(BLOCK / f"spruce_grand_bookcase_{layer}_{column}.png")
         data = [sheet.getpixel((x, y))[:3] for y in range(16) for x in range(WIDTH)]
         print(f"layer {layer}: mean luma {sum(0.299 * r + 0.587 * g + 0.114 * b for r, g, b in data) / len(data):.1f}")
         keys = {VOID: " ", GAP: " ", GILT: "$", GILT_DIM: "s", PAPER: "=", PAPER_DIM: "-", W3: "_", W4: "_", W0: "~", W1: "~"}
@@ -203,7 +221,9 @@ def main():
         for y in range(16):  # to read in a terminal
             print("".join(keys.get(c, "?") for c in data[y * WIDTH:(y + 1) * WIDTH]))
     for name, fn in (("frame", frame), ("side", side), ("top", top)):
-        fn(random.Random(name)).save(BLOCK / f"grand_bookcase_{name}.png")
+        img = fn(random.Random(name))
+        img.save(BLOCK / f"grand_bookcase_{name}.png")
+        in_spruce(img).save(BLOCK / f"spruce_grand_bookcase_{name}.png")
 
 
 if __name__ == "__main__":

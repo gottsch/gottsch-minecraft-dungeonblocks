@@ -28,6 +28,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Lifts a book coffer's lid on its back edge.
@@ -35,13 +36,17 @@ import net.minecraft.world.level.block.Rotation;
  * @author Mark Gottschling on 12/27/2026
  */
 public class BookCofferRenderer extends FurnitureRenderer<BookCofferBlockEntity> {
-    public static final ResourceLocation LID = new ResourceLocation(DungeonBlocks.MOD_ID, "block/book_coffer_lid");
     /** Short of upright, so that all but the straps' corners stay out of a wall behind the coffer. */
     private static final float OPEN_ANGLE = 70F;
     /** The hinge in the model: the lid's lower back edge. */
     private static final float HINGE_Y = 7F / 16F, HINGE_Z = 12F / 16F;
 
     public BookCofferRenderer(BlockEntityRendererProvider.Context context) {
+    }
+
+    /** The additional model holding the lid, for ClientSetup to register. */
+    public static ResourceLocation lidModel(ResourceLocation blockId) {
+        return new ResourceLocation(DungeonBlocks.MOD_ID, "block/" + blockId.getPath() + "_lid");
     }
 
     @Override
@@ -51,7 +56,7 @@ public class BookCofferRenderer extends FurnitureRenderer<BookCofferBlockEntity>
         pose.translate(0, HINGE_Y, HINGE_Z);
         pose.mulPose(Axis.XP.rotationDegrees(OPEN_ANGLE * open));
         pose.translate(0, -HINGE_Y, -HINGE_Z);
-        draw(be, LID, turn::rotate, side -> turn.rotate(lifted(side)), OPEN_ANGLE / 90F * open, pose, buffers, light, overlay);
+        draw(be, lidModel(ForgeRegistries.BLOCKS.getKey(be.getBlockState().getBlock())), turn::rotate, side -> turn.rotate(lifted(side)), OPEN_ANGLE / 90F * open, pose, buffers, light, overlay);
     }
 
     /** The way a face of the shut lid looks once the lid is upright, facing north. */

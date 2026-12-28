@@ -1,6 +1,7 @@
 {
   "values": [
-    "dungeonblocks:dark_iron_ladder",
-    "dungeonblocks:library_ladder"
+    "dungeonblocks:dark_oak_library_ladder",
+    "dungeonblocks:library_ladder",
+    "dungeonblocks:dark_iron_ladder"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "dungeonblocks:block/display_case",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

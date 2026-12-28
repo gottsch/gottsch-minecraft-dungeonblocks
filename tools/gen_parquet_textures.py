@@ -16,8 +16,9 @@ from PIL import Image
 OUT = Path("src/main/resources/assets/dungeonblocks/textures/block")
 SIZE, W, K = 48, 4, 3  # the pattern, a board's width, and its length in widths
 N = SIZE // W
-# joint, then the board shades darkest to brightest, near the wood's vanilla planks
-WOODS = {"spruce_parquet": ((66, 47, 25), (90, 66, 37), (103, 77, 45), (115, 86, 50), (127, 96, 57), (139, 107, 66))}
+# joint, then the board shades darkest to brightest, near each wood's vanilla planks
+WOODS = {"spruce_parquet": ((66, 47, 25), (90, 66, 37), (103, 77, 45), (115, 86, 50), (127, 96, 57), (139, 107, 66)),
+         "dark_oak_parquet": ((26, 16, 8), (43, 27, 13), (53, 33, 16), (63, 41, 19), (74, 48, 24), (86, 58, 29))}
 
 
 def board(px, py):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the wood panelling's sides: dark_oak_panelling_<part>.png, a part per PanellingBlock UP
-and DOWN. Its top and underside are the Grand Bookcase's.
+"""Generate the wood panelling's sides: dark_oak_panelling_<part>.png and the same in spruce, a part
+per PanellingBlock UP and DOWN. Its top and underside are the Grand Bookcase's.
 
 Run from the repo root. Every PNG is overwritten on every run, so change this script rather
 than the images. The dark oak, the cornice and the plinth come from gen_bookcase_textures.py,
@@ -21,7 +21,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from gen_bookcase_textures import W0, W1, W2, W3, W4, frame, grain
+from gen_bookcase_textures import W0, W1, W2, W3, W4, frame, grain, in_spruce
 
 OUT = Path("src/main/resources/assets/dungeonblocks/textures/block")
 PARTS = {"bottom": (True, False), "middle": (True, True), "top": (False, True), "single": (False, False)}  # up, down
@@ -70,6 +70,7 @@ def main():
     for part, (up, down) in PARTS.items():
         images[part] = img = side(up, down)
         img.save(OUT / f"dark_oak_panelling_{part}.png")
+        in_spruce(img).save(OUT / f"spruce_panelling_{part}.png")
         data = [img.getpixel((x, y)) for x in range(16) for y in range(16)]
         print(f"{part}: mean luma {sum(0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] for p in data) / 256:.1f}")
     for part in ("top", "middle", "bottom"):  # a wall three high and two wide, to read in a terminal

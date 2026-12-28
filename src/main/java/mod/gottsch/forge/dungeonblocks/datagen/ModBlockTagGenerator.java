@@ -105,10 +105,12 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         ModBlocks.CARPETS.keySet().forEach(b -> this.tag(BlockTags.DAMPENS_VIBRATIONS).add(b.get()));
         ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> this.tag(BlockTags.DAMPENS_VIBRATIONS).add(b.get()));
 
-        // powers an enchanting table, as vanilla's bookshelf does
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.GRAND_BOOKCASE.get(), ModBlocks.BOOK_COFFER.get(), ModBlocks.DISPLAY_CASE.get(), ModBlocks.LIBRARY_CABINET.get(), ModBlocks.SCROLL_RACK.get(), ModBlocks.DARK_OAK_PANELLING.get(),
-                ModBlocks.SPRUCE_PARQUET.get(), ModBlocks.DARK_OAK_COFFERED_CEILING.get(), ModBlocks.GLOBE.get(), ModBlocks.LIBRARY_LADDER.get());
-        this.tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(ModBlocks.GRAND_BOOKCASE.get());
+        ModBlocks.LIBRARY_SETS.forEach(set -> {
+            set.all().forEach(b -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(b.get()));
+            this.tag(BlockTags.CLIMBABLE).add(set.ladder().get());
+            // powers an enchanting table, as vanilla's bookshelf does
+            this.tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(set.bookcase().get());
+        });
 
         ModBlocks.DUNGEON_DOORS.forEach(door -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(door.block().get()));
         ModBlocks.SIDE_TABLES.forEach(table -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(table.block().get()));
@@ -159,7 +161,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         ModBlocks.DARK_IRON_BARS_DOORS.forEach((age, b) -> this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(b.get()));
         // a ladder climbs only by this tag, not by being a LadderBlock
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.DARK_IRON_LADDER.get());
-        this.tag(BlockTags.CLIMBABLE).add(ModBlocks.DARK_IRON_LADDER.get(), ModBlocks.LIBRARY_LADDER.get());
+        this.tag(BlockTags.CLIMBABLE).add(ModBlocks.DARK_IRON_LADDER.get());
         ModBlocks.DARK_IRON_BARS_DOORS.forEach((age, b) -> this.tag(BlockTags.DOORS).add(b.get()));
 
         // Sharpened logs are wood: axe, no tier, like vanilla logs. Their ids match nothing in

@@ -118,16 +118,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.DARK_IRON_LADDER.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
                 .modelFile(models().getExistingFile(modLoc("block/dark_iron_ladder")))
                 .rotationY(yaw(state.getValue(LadderBlock.FACING))).build(), LadderBlock.WATERLOGGED);
-        // and the library ladder's do, one for each place in a run
-        getVariantBuilder(ModBlocks.LIBRARY_LADDER.get()).forAllStatesExcept(state -> {
-            boolean up = state.getValue(LibraryLadderBlock.UP), down = state.getValue(LibraryLadderBlock.DOWN);
-            String place = up ? down ? "middle" : "bottom" : down ? "top" : "single";
-            return ConfiguredModel.builder().modelFile(models().getExistingFile(modLoc("block/library_ladder_" + place)))
-                    .rotationY(yaw(state.getValue(LadderBlock.FACING))).build();
-        }, LadderBlock.WATERLOGGED);
-        getVariantBuilder(ModBlocks.GLOBE.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
-                .modelFile(models().getExistingFile(modLoc("block/globe")))
-                .rotationY(yaw(state.getValue(LibraryPropBlock.FACING))).build(), LibraryPropBlock.WATERLOGGED);
         ModBlocks.SHARPENED_LOGS.forEach(this::sharpenedLog);
         ModBlocks.CAPSTONES.forEach((block, source) -> capstone(block, source.get()));
         directionalBlock(ModBlocks.IRON_SPIKES.get(), objModel("iron_spikes", "spikes",
@@ -232,15 +222,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         gnarledRoot();
         ModBlocks.CARPETS.keySet().forEach(block -> carpet(block, 1));
         ModBlocks.THREADBARE_CARPETS.keySet().forEach(block -> carpet(block, WORN_BORDERS));
-        bookcase(ModBlocks.GRAND_BOOKCASE);
-        cabinet(ModBlocks.LIBRARY_CABINET);
-        simpleBlock(ModBlocks.DARK_OAK_COFFERED_CEILING.get(), models().cubeBottomTop("dark_oak_coffered_ceiling",
-                mcLoc("block/dark_oak_planks"), modLoc("block/dark_oak_coffered_ceiling"), mcLoc("block/dark_oak_planks")));
-        horizontalBlock(ModBlocks.BOOK_COFFER.get(), models().getExistingFile(modLoc("block/book_coffer")));
-        horizontalBlock(ModBlocks.DISPLAY_CASE.get(), models().getExistingFile(modLoc("block/display_case")));
-        horizontalBlock(ModBlocks.SCROLL_RACK.get(), models().getExistingFile(modLoc("block/scroll_rack")));
-        panelling(ModBlocks.DARK_OAK_PANELLING);
-        parquet(ModBlocks.SPRUCE_PARQUET, mcLoc("block/spruce_planks"));
+        ModBlocks.LIBRARY_SETS.forEach(this::librarySet);
         // chairs: the one Blockbench shape in each wood, its sitter looking FACING
         ModBlocks.CHAIRS.forEach(chair -> {
             String name = chair.block().getId().getPath();
@@ -2040,6 +2022,52 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return facing == Direction.EAST ? new Direction[] {Direction.EAST, Direction.UP, Direction.DOWN} : new Direction[] {facing};
     }
 
+    /**
+     * The library in one wood. The Blockbench models (and the scroll rack's) are each drawn in the wood of
+     * the block that has their plain name, so the other wood's block is a child of it.
+     */
+    private void librarySet(ModBlocks.LibrarySet set) {
+        String wood = set.wood();
+        ResourceLocation planks = mcLoc("block/" + wood + "_planks");
+        String bookcase = set.bookcase().getId().getPath(), cabinet = set.cabinet().getId().getPath();
+        bookcase(set.bookcase());
+        cabinet(set.cabinet(), bookcase);
+        String ceiling = set.ceiling().getId().getPath();
+        simpleBlock(set.ceiling().get(), models().cubeBottomTop(ceiling, planks, modLoc("block/" + ceiling), planks));
+        panelling(set.panelling(), modLoc("block/" + bookcase + "_top"));
+        stackedPatternTiles(set.parquet());
+
+        ModelFile coffer = inWood(set.coffer(), "book_coffer", "", planks);
+        inWood(set.coffer(), "book_coffer", "_lid", planks);
+        inWood(set.coffer(), "book_coffer", "_inventory", planks);
+        horizontalBlock(set.coffer().get(), coffer);
+        horizontalBlock(set.displayCase().get(), inWood(set.displayCase(), "display_case", "", planks));
+        // the rack itself is hand-written in each wood, for ScrollRackModel's loader; its scrolls are shared
+        inWood(set.scrollRack(), "scroll_rack", "_frame", planks);
+        inWood(set.scrollRack(), "scroll_rack", "_item", planks);
+        horizontalBlock(set.scrollRack().get(), models().getExistingFile(modLoc("block/" + set.scrollRack().getId().getPath())));
+        ModelFile globe = inWood(set.globe(), "globe", "", planks);
+        getVariantBuilder(set.globe().get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(globe).rotationY(yaw(state.getValue(LibraryPropBlock.FACING))).build(), LibraryPropBlock.WATERLOGGED);
+        // the ladder's models face north, against a south wall, one for each place in a run
+        getVariantBuilder(set.ladder().get()).forAllStatesExcept(state -> {
+            boolean up = state.getValue(LibraryLadderBlock.UP), down = state.getValue(LibraryLadderBlock.DOWN);
+            String place = up ? down ? "_middle" : "_bottom" : down ? "_top" : "_single";
+            return ConfiguredModel.builder().modelFile(inWood(set.ladder(), "library_ladder", place, planks))
+                    .rotationY(yaw(state.getValue(LadderBlock.FACING))).build();
+        }, LadderBlock.WATERLOGGED);
+    }
+
+    /** The Blockbench model `original` + `part` for a block: that model itself, or a child of it in `planks`. */
+    private ModelFile inWood(RegistryObject<Block> block, String original, String part, ResourceLocation planks) {
+        String name = block.getId().getPath();
+        if (name.equals(original)) {
+            return models().getExistingFile(modLoc("block/" + original + part));
+        }
+        return models().withExistingParent(name + part, modLoc("block/" + original + part))
+                .texture("wood", planks).texture("particle", planks);
+    }
+
     /** The bookcase frame's width in pixels, as tools/gen_bookcase_textures.py draws it. */
     private static final int BOOKCASE_FRAME = 3;
     private static final int[] BOOKCASE_CUTS = {0, BOOKCASE_FRAME, 16 - BOOKCASE_FRAME, 16};
@@ -2052,37 +2080,37 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void bookcase(RegistryObject<Block> block) {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
         String name = block.getId().getPath();
-        caseFrame(builder);
+        caseFrame(builder, name);
         for (int layer = 0; layer < GrandBookcaseBlock.SPAN; layer++) {
             for (int column = 0; column < GrandBookcaseBlock.SPAN; column++) {
-                caseFront(builder, name + "_" + layer + "_" + column,
+                caseFront(builder, name, name + "_" + layer + "_" + column,
                         Map.of(GrandBookcaseBlock.LAYER, layer, GrandBookcaseBlock.COLUMN, column));
             }
         }
-        caseInventory(name, name + "_0_0");
+        caseInventory(name, name, name + "_0_0");
     }
 
     /**
      * A LibraryCabinetBlock: the bookcase's frame round its shelves, and the doors LibraryCabinetRenderer
      * draws over them. The item has no renderer, so its model has the doors too, shut.
      */
-    private void cabinet(RegistryObject<Block> block) {
+    private void cabinet(RegistryObject<Block> block, String bookcase) {
         MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
         String name = block.getId().getPath();
-        caseFrame(builder);
-        caseFront(builder, name, Map.of());
-        caseInventory(name, name);
+        caseFrame(builder, bookcase);
+        caseFront(builder, bookcase, name, Map.of());
+        caseInventory(name, bookcase, name);
         BlockModelBuilder item = models().getBuilder(name + "_inventory");
         for (boolean left : new boolean[] {true, false}) {
-            cabinetDoor(models().withExistingParent(name + "_door_" + (left ? "left" : "right"), mcLoc("block/block")), left);
-            cabinetDoor(item, left);
+            cabinetDoor(models().withExistingParent(name + "_door_" + (left ? "left" : "right"), mcLoc("block/block")), name, bookcase, left);
+            cabinetDoor(item, name, bookcase, left);
         }
     }
 
     /** One door, shut, 1px proud of the front, with a brass pull; the renderer's hinge is its outer edge. */
-    private void cabinetDoor(BlockModelBuilder model, boolean left) {
-        model.texture("doors", modLoc("block/library_cabinet_doors")).texture("brass", modLoc("block/brass"));
-        model.texture("particle", modLoc("block/grand_bookcase_top"));
+    private void cabinetDoor(BlockModelBuilder model, String cabinet, String bookcase, boolean left) {
+        model.texture("doors", modLoc("block/" + cabinet + "_doors")).texture("brass", modLoc("block/brass"));
+        model.texture("particle", modLoc("block/" + bookcase + "_top"));
         int x = left ? 8 : 3, u = 11 - x; // the left door, seen from in front, is at the high end of x
         model.element().from(x, 3, -1).to(x + 5, 13, 0)
                 .face(Direction.NORTH).uvs(u, 3, u + 5, 13).texture("#doors").end()
@@ -2101,19 +2129,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         brass.end();
     }
 
-    /** A ParquetBlock: a cube per TILE, the pattern on top and `planks` on the rest. */
-    private void parquet(RegistryObject<Block> block, ResourceLocation planks) {
-        getVariantBuilder(block.get()).forAllStates(state -> {
-            String tile = block.getId().getPath() + "_" + state.getValue(PatternTileBlock.TILE);
-            return ConfiguredModel.builder()
-                    .modelFile(models().cubeBottomTop(tile, planks, planks, modLoc("block/" + tile))).build();
-        });
-    }
-
-    /** A PanellingBlock: a plain cube for each UP and DOWN, topped and bottomed with the bookcase's wood. */
-    private void panelling(RegistryObject<Block> block) {
+    /** A PanellingBlock: a plain cube for each UP and DOWN, topped and bottomed with `end`, the bookcase's wood. */
+    private void panelling(RegistryObject<Block> block, ResourceLocation end) {
         String name = block.getId().getPath();
-        ResourceLocation end = modLoc("block/grand_bookcase_top");
         getVariantBuilder(block.get()).forAllStates(state -> {
             boolean up = state.getValue(PanellingBlock.UP), down = state.getValue(PanellingBlock.DOWN);
             String part = name + (up ? down ? "_middle" : "_bottom" : down ? "_top" : "_single");
@@ -2122,16 +2140,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
         });
     }
 
-    /** The frame of a JoinedCaseBlock, and its ends and back: the same models for every kind of case. */
-    private void caseFrame(MultiPartBlockStateBuilder builder) {
+    /** The frame of a JoinedCaseBlock, and its ends and back: `bookcase`'s models, for every kind of case in its wood. */
+    private void caseFrame(MultiPartBlockStateBuilder builder, String bookcase) {
         // the carcass: a band of the ends and back per row, the outer two with the cornice or plinth, or
         // plain where the case carries on. The middle comes first: its particle is the block's.
-        casePart(builder, casePiece("body", m -> caseBody(m, 1, false)), Map.of());
+        casePart(builder, casePiece(bookcase, "body", m -> caseBody(m, 1, false)), Map.of());
         for (int row : new int[] {0, 2}) {
             BooleanProperty joined = row == 0 ? JoinedCaseBlock.UP : JoinedCaseBlock.DOWN;
             String end = row == 0 ? "top" : "bottom";
-            casePart(builder, casePiece("body_" + end, m -> caseBody(m, row, false)), Map.of(joined, true));
-            casePart(builder, casePiece("rail_" + end, m -> {
+            casePart(builder, casePiece(bookcase, "body_" + end, m -> caseBody(m, row, false)), Map.of(joined, true));
+            casePart(builder, casePiece(bookcase, "rail_" + end, m -> {
                 caseBody(m, row, true);
                 for (int col = 0; col < 3; col++) {
                     caseCell(m, row, col, "#frame", 0);
@@ -2142,16 +2160,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (int col : new int[] {0, 2}) {
             BooleanProperty joined = col == 0 ? JoinedCaseBlock.LEFT : JoinedCaseBlock.RIGHT;
             String post = col == 0 ? "post_left" : "post_right";
-            casePart(builder, casePiece(post, m -> caseCell(m, 1, col, "#frame", 0)), Map.of(joined, false));
-            casePart(builder, casePiece(post + "_top", m -> caseCell(m, 0, col, "#frame", 8)),
+            casePart(builder, casePiece(bookcase, post, m -> caseCell(m, 1, col, "#frame", 0)), Map.of(joined, false));
+            casePart(builder, casePiece(bookcase, post + "_top", m -> caseCell(m, 0, col, "#frame", 8)),
                     Map.of(joined, false, JoinedCaseBlock.UP, true));
-            casePart(builder, casePiece(post + "_bottom", m -> caseCell(m, 2, col, "#frame", -8)),
+            casePart(builder, casePiece(bookcase, post + "_bottom", m -> caseCell(m, 2, col, "#frame", -8)),
                     Map.of(joined, false, JoinedCaseBlock.DOWN, true));
         }
     }
 
     /** What a case holds, one texture of it, a cell at a time so the frame can take the cells it needs. */
-    private void caseFront(MultiPartBlockStateBuilder builder, String front, Map<? extends Property<?>, ? extends Comparable<?>> when) {
+    private void caseFront(MultiPartBlockStateBuilder builder, String bookcase, String front, Map<? extends Property<?>, ? extends Comparable<?>> when) {
         for (int cell = 0; cell < 9; cell++) {
             int row = cell / 3, col = cell % 3;
             Map<Property<?>, Comparable<?>> here = new HashMap<>(when);
@@ -2164,13 +2182,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
             casePart(builder, models().getBuilder(front + "_" + cell)
                     .parent(once("template_bookcase_books_" + cell, m -> caseCell(m, row, col, "#books", 0)))
                     .texture("books", modLoc("block/" + front))
-                    .texture("particle", modLoc("block/grand_bookcase_top")), here);
+                    .texture("particle", modLoc("block/" + bookcase + "_top")), here);
         }
     }
 
     /** The item has no blockstate to put it together, so one whole case, framed all round. */
-    private void caseInventory(String name, String front) {
-        BlockModelBuilder whole = caseTextures(models().withExistingParent(name + "_inventory", mcLoc("block/block")))
+    private void caseInventory(String name, String bookcase, String front) {
+        BlockModelBuilder whole = caseTextures(models().withExistingParent(name + "_inventory", mcLoc("block/block")), bookcase)
                 .texture("books", modLoc("block/" + front));
         for (int row = 0; row < 3; row++) {
             caseBody(whole, row, row != 1);
@@ -2180,8 +2198,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
-    private ModelFile casePiece(String piece, java.util.function.Consumer<BlockModelBuilder> draw) {
-        return once("grand_bookcase_" + piece, m -> draw.accept(caseTextures(m)));
+    private ModelFile casePiece(String bookcase, String piece, java.util.function.Consumer<BlockModelBuilder> draw) {
+        return once(bookcase + "_" + piece, m -> draw.accept(caseTextures(m, bookcase)));
     }
 
     /** The block model `name`, drawn the first time it is asked for and shared after that. */
@@ -2194,10 +2212,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         return built;
     }
 
-    private BlockModelBuilder caseTextures(BlockModelBuilder model) {
-        return model.texture("frame", modLoc("block/grand_bookcase_frame"))
-                .texture("side", modLoc("block/grand_bookcase_side"))
-                .texture("top", modLoc("block/grand_bookcase_top"))
+    private BlockModelBuilder caseTextures(BlockModelBuilder model, String bookcase) {
+        return model.texture("frame", modLoc("block/" + bookcase + "_frame"))
+                .texture("side", modLoc("block/" + bookcase + "_side"))
+                .texture("top", modLoc("block/" + bookcase + "_top"))
                 .texture("particle", "#top");
     }
 

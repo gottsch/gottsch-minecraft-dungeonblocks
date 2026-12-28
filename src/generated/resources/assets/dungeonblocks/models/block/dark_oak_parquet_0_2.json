@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "dungeonblocks:block/dark_oak_parquet_0",
+    "east": "dungeonblocks:block/dark_oak_parquet_0",
+    "north": "dungeonblocks:block/dark_oak_parquet_0",
+    "particle": "dungeonblocks:block/dark_oak_parquet_0",
+    "south": "dungeonblocks:block/dark_oak_parquet_0",
+    "up": "dungeonblocks:block/dark_oak_parquet_0",
+    "west": "dungeonblocks:block/dark_oak_parquet_0"
+  }
+}

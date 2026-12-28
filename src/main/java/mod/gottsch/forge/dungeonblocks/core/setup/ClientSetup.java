@@ -223,15 +223,17 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(TombDoorRenderer.SLAB);
-        event.register(LibraryCabinetRenderer.LEFT_DOOR);
-        event.register(LibraryCabinetRenderer.RIGHT_DOOR);
+        ModBlocks.LIBRARY_SETS.forEach(set -> {
+            event.register(LibraryCabinetRenderer.doorModel(set.cabinet().getId(), true));
+            event.register(LibraryCabinetRenderer.doorModel(set.cabinet().getId(), false));
+            event.register(BookCofferRenderer.lidModel(set.coffer().getId()));
+        });
         ModBlocks.SIDE_TABLES.forEach(table -> event.register(SideTableRenderer.drawerModel(table.block().getId())));
         for (BenchPart part : BenchPart.values()) {
             if (part != BenchPart.MIDDLE) {
                 ModBlocks.DESKS.forEach(desk -> event.register(DeskRenderer.drawerModel(desk.block().getId(), part)));
             }
         }
-        event.register(BookCofferRenderer.LID);
         event.register(SawTrapRenderer.BLADE);
         event.register(SkeletonRemainsRenderer.SHACKLES);
         // the large chandelier's nine parts, unlit and lit, per chandelier

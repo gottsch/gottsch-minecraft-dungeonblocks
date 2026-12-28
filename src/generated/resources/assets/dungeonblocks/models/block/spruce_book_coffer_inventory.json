@@ -1,0 +1,7 @@
+{
+  "parent": "dungeonblocks:block/book_coffer_inventory",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

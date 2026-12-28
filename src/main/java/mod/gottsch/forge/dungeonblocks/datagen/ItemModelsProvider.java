@@ -142,14 +142,18 @@ public class ItemModelsProvider extends ItemModelProvider {
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.GNARLED_ROOT), modLoc("block/gnarled_root_inventory"));
 		ModBlocks.CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
 		ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.GRAND_BOOKCASE), modLoc("block/grand_bookcase_inventory"));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.LIBRARY_CABINET), modLoc("block/library_cabinet_inventory"));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.BOOK_COFFER), modLoc("block/book_coffer_inventory"));
-		blockItemParent(ModBlocks.MAP.get(ModBlocks.DISPLAY_CASE));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.SCROLL_RACK), modLoc("block/scroll_rack_item"));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.DARK_OAK_PANELLING), modLoc("block/dark_oak_panelling_single"));
-		blockItemParent(ModBlocks.MAP.get(ModBlocks.DARK_OAK_COFFERED_CEILING));
-		withExistingParent(ModBlocks.MAP.get(ModBlocks.SPRUCE_PARQUET), modLoc("block/spruce_parquet_4"));
+		ModBlocks.LIBRARY_SETS.forEach(set -> {
+			for (RegistryObject<Block> cased : List.of(set.bookcase(), set.cabinet(), set.coffer())) {
+				withExistingParent(cased.getId().getPath(), modLoc("block/" + cased.getId().getPath() + "_inventory"));
+			}
+			withExistingParent(set.scrollRack().getId().getPath(), modLoc("block/" + set.scrollRack().getId().getPath() + "_item"));
+			withExistingParent(set.panelling().getId().getPath(), modLoc("block/" + set.panelling().getId().getPath() + "_single"));
+			withExistingParent(set.parquet().getId().getPath(), modLoc("block/" + set.parquet().getId().getPath() + "_4_1"));
+			blockItemParent(ModBlocks.MAP.get(set.displayCase()));
+			blockItemParent(ModBlocks.MAP.get(set.ceiling()));
+			blockItemParent(ModBlocks.MAP.get(set.globe()));
+			basicItem(ModBlocks.MAP.get(set.ladder()), modLoc("item/" + set.ladder().getId().getPath()));
+		});
 		ModBlocks.DESKS.forEach(desk -> withExistingParent(desk.block().getId().getPath(), modLoc("block/" + desk.block().getId().getPath() + "_inventory")));
 		// taller than a block, so drawn a little smaller and lower to fit its slot
 		ModBlocks.ARMCHAIRS.forEach(chair -> withExistingParent(chair.block().getId().getPath(), modLoc("block/" + chair.block().getId().getPath() + "_inventory")));
@@ -262,8 +266,6 @@ public class ItemModelsProvider extends ItemModelProvider {
 		// drawn flat, as vanilla's ladder is: see tools/gen_prop_item_icons.py
 		basicItem(ModBlocks.MAP.get(ModBlocks.DARK_IRON_LADDER), modLoc("item/dark_iron_ladder"));
 		// and the library ladder: tools/gen_library_prop_textures.py
-		basicItem(ModBlocks.MAP.get(ModBlocks.LIBRARY_LADDER), modLoc("item/library_ladder"));
-		blockItemParent(ModBlocks.MAP.get(ModBlocks.GLOBE));
 		ModBlocks.SHARPENED_LOGS.forEach(b -> blockItemParent(ModBlocks.MAP.get(b)));
 		ModBlocks.CAPSTONES.keySet().forEach(b -> blockItemParent(ModBlocks.MAP.get(b)));
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.IRON_SPIKES));

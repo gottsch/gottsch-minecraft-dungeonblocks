@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the coffered ceiling's underside: dark_oak_coffered_ceiling.png. Its sides and top are
-vanilla's dark oak planks.
+"""Generate the coffered ceiling's underside: dark_oak_coffered_ceiling.png, and the same in spruce.
+Its sides and top are vanilla's planks.
 
-Run from the repo root. The PNG is overwritten on every run, so change this script rather than the
-image. The dark oak comes from gen_bookcase_textures.py; run this again if it changes.
+Run from the repo root. Both PNGs are overwritten on every run, so change this script rather than the
+images. The dark oak comes from gen_bookcase_textures.py; run this again if it changes.
 
 One coffer to a block, so it fits a room of any size: half a beam round the edge, which the next
 block completes, then two steps up to the panel, shadowed left and above and lit right and below as
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from gen_bookcase_textures import GILT, GILT_DIM, W0, W1, W2, W3, W4, grain
+from gen_bookcase_textures import GILT, GILT_DIM, W0, W1, W2, W3, W4, grain, in_spruce
 
 OUT = Path("src/main/resources/assets/dungeonblocks/textures/block/dark_oak_coffered_ceiling.png")
 
@@ -43,6 +43,7 @@ def main():
                 c = grain(rnd, W2)
             img.putpixel((x, y), c)
     img.save(OUT)
+    in_spruce(img).save(OUT.with_name("spruce_coffered_ceiling.png"))
     keys = {W0: " ", W1: ".", W2: "-", W3: "o", W4: "#", GILT: "$", GILT_DIM: "s"}
     for y in range(32):  # two by two, to read in a terminal
         print("".join(keys[img.getpixel((x % 16, y % 16))] for x in range(32)))

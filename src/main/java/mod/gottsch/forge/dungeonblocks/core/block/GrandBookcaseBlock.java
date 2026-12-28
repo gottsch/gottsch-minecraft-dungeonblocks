@@ -21,6 +21,7 @@ package mod.gottsch.forge.dungeonblocks.core.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.state.BlockState;
@@ -45,8 +46,8 @@ public class GrandBookcaseBlock extends JoinedCaseBlock {
     public static final IntegerProperty COLUMN = IntegerProperty.create("column", 0, SPAN - 1);
     public static final IntegerProperty LAYER = IntegerProperty.create("layer", 0, SPAN - 1);
 
-    public GrandBookcaseBlock(Properties properties) {
-        super(properties);
+    public GrandBookcaseBlock(WoodType wood, Properties properties) {
+        super(wood, properties);
         registerDefaultState(defaultBlockState().setValue(COLUMN, 0).setValue(LAYER, 0));
     }
 

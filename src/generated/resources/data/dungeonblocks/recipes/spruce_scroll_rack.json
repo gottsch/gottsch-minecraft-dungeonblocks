@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "s": {
+      "item": "minecraft:spruce_slab"
+    },
+    "t": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "tst",
+    "sts",
+    "tst"
+  ],
+  "result": {
+    "count": 2,
+    "item": "dungeonblocks:spruce_scroll_rack"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,18 @@
+{
+  "loader": "dungeonblocks:scroll_rack",
+  "frame": "dungeonblocks:block/spruce_scroll_rack_frame",
+  "scrolls": [
+    "dungeonblocks:block/scroll_rack_scroll_0",
+    "dungeonblocks:block/scroll_rack_scroll_1",
+    "dungeonblocks:block/scroll_rack_scroll_2",
+    "dungeonblocks:block/scroll_rack_scroll_3",
+    "dungeonblocks:block/scroll_rack_scroll_4",
+    "dungeonblocks:block/scroll_rack_scroll_5",
+    "dungeonblocks:block/scroll_rack_scroll_6",
+    "dungeonblocks:block/scroll_rack_scroll_7",
+    "dungeonblocks:block/scroll_rack_scroll_8",
+    "dungeonblocks:block/scroll_rack_scroll_9",
+    "dungeonblocks:block/scroll_rack_scroll_10",
+    "dungeonblocks:block/scroll_rack_scroll_11"
+  ]
+}

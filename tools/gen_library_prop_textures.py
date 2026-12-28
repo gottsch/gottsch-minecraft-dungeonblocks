@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the library props' textures: brass, the globe's map, the library ladder's stiles, and its
-flat inventory icon.
+"""Generate the library props' textures: brass, the globe's map, the library ladder's stiles, and the
+flat inventory icons of the two ladders.
 
 Run from the repo root, before tools/gen_bbmodels.py, which embeds these. Every PNG is overwritten
 on every run, so change this script rather than the images. The wood is vanilla's planks.
@@ -16,6 +16,7 @@ from PIL import Image
 TEXTURES = Path("src/main/resources/assets/dungeonblocks/textures")
 GILT, GILT_MID, GILT_DIM = (190, 146, 64), (168, 126, 52), (142, 104, 46)
 SPRUCE = ((97, 75, 46), (114, 84, 48), (130, 97, 58))
+DARK_OAK = ((58, 36, 17), (62, 41, 18), (79, 50, 24))
 IRON = ((38, 40, 46), (58, 60, 68))
 SEA, SHALLOW = ((38, 72, 88), (43, 80, 96)), (62, 104, 114)
 LAND = ((168, 142, 88), (152, 126, 74), (124, 116, 66))
@@ -80,7 +81,7 @@ def brass_stile():
     return img
 
 
-def ladder_icon():
+def ladder_icon(wood):
     """The ladder from in front, as blockbench/library_ladder.bbmodel stands: rail, rungs, castors."""
     rnd = random.Random("ladder")
     img = Image.new("RGBA", (16, 16))
@@ -89,13 +90,14 @@ def ladder_icon():
         fill(img, x0, 0, x0 + 2, 14, lambda x, y: GILT if x == 0 else GILT_DIM)
         fill(img, x0, 14, x0 + 2, 16, lambda x, y: IRON[(x, y) == (0, 0)])
     for y0 in (1, 5, 9, 13):
-        fill(img, 3, y0, 13, y0 + 1, lambda x, y: noise(rnd, SPRUCE, (0, 1, 3)))
+        fill(img, 3, y0, 13, y0 + 1, lambda x, y: noise(rnd, wood, (0, 1, 3)))
     return img
 
 
 def main():
     for name, img in (("block/globe", globe()), ("block/brass", brass()), ("block/brass_stile", brass_stile()),
-                      ("item/library_ladder", ladder_icon())):
+                      ("item/library_ladder", ladder_icon(SPRUCE)),
+                      ("item/dark_oak_library_ladder", ladder_icon(DARK_OAK))):
         img.save(TEXTURES / f"{name}.png")
         print(f"{name}.png: written")
 
