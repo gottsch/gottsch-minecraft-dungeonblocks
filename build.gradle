@@ -24,6 +24,11 @@ minecraft {
     copyIdeResources = true
     
     runs {
+        // Development runs have no jar manifest to name the mixin config (see 'MixinConfigs' below).
+        configureEach {
+            args '--mixin.config=dungeonblocks.mixins.json'
+        }
+
         client {
             workingDirectory project.file('run')
 
@@ -126,7 +131,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : 'dungeonblocks.mixins.json'
         ])
     }
 

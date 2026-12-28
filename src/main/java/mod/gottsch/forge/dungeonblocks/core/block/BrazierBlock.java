@@ -35,7 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import javax.annotation.Nullable;
 import java.util.function.ToIntFunction;
 
-public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
+public class BrazierBlock extends Block implements SimpleWaterloggedBlock, SpawnNeutralLight {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     /**
      * What is burning in the bowl, and therefore how much light it gives off. One property rather
@@ -94,6 +94,16 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
                 });
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
+        } else if (player.getAbilities().mayBuild && player.getItemInHand(hand).is(Items.BLACK_DYE)
+                && state.getValue(FIRE) != BrazierFire.NONE && state.getValue(FIRE) != BrazierFire.BLACK) {
+            // black dye thrown on any fire, embers included, turns its flames black
+            setFire(level, state, pos, BrazierFire.BLACK);
+            level.playSound(player, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.7F, 0.6F);
+            level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
+            if (!player.getAbilities().instabuild) {
+                player.getItemInHand(hand).shrink(1);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
         } else {
             return InteractionResult.PASS;
         }
@@ -114,6 +124,11 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
             return;
         }
 
+        if (fire == BrazierFire.BLACK) {
+            blackFlameTick(level, pos, random);
+            return;
+        }
+
         if (random.nextInt(10) == 0) {
             level.playLocalSound((double)pos.getX() + 0.5D, (double)pos.getY() + 0.5D, (double)pos.getZ() + 0.5D, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat(), random.nextFloat() * 0.7F + 0.6F, false);
             level.addParticle(ParticleTypes.SMOKE, (double)pos.getX() + 0.5D + random.nextDouble() / 4.0D * (double)(random.nextBoolean() ? 1 : -1), (double)pos.getY() + 0.4D, (double)pos.getZ() + 0.5D + random.nextDouble() / 4.0D * (double)(random.nextBoolean() ? 1 : -1), 0.0D, 0.005D, 0.0D);
@@ -129,6 +144,28 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
                 }
             }
         }
+    }
+
+    /** Black flames: a low crackle, thick smoke, and violet motes drifting up out of the bowl. */
+    private static void blackFlameTick(Level level, BlockPos pos, RandomSource random) {
+        double x = pos.getX() + 0.5D + (random.nextDouble() - 0.5D) / 2.5D;
+        double y = pos.getY() + 0.6D + random.nextDouble() * 0.3D;
+        double z = pos.getZ() + 0.5D + (random.nextDouble() - 0.5D) / 2.5D;
+        if (random.nextInt(12) == 0) {
+            level.playLocalSound(x, y, z, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat() * 0.5F, random.nextFloat() * 0.2F + 0.4F, false);
+        }
+        if (random.nextInt(2) == 0) {
+            level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0D, 0.02D, 0.0D);
+        }
+        if (random.nextInt(6) == 0) {
+            level.addParticle(ParticleTypes.REVERSE_PORTAL, x, y, z, 0.0D, 0.03D, 0.0D);
+        }
+    }
+
+    /** Monsters spawn in the light of black flames as if it were dark. */
+    @Override
+    public boolean isSpawnNeutral(BlockState state) {
+        return state.getValue(FIRE) == BrazierFire.BLACK;
     }
 
     public VoxelShape getShape(BlockState p_153474_, BlockGetter p_153475_, BlockPos p_153476_, CollisionContext p_153477_) {
@@ -172,7 +209,7 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
             return false;
         }
         BrazierFire fire = state.getValue(FIRE);
-        return fire == BrazierFire.LIT || fire == BrazierFire.SOUL;
+        return fire == BrazierFire.LIT || fire == BrazierFire.SOUL || fire == BrazierFire.BLACK;
     }
 
     protected boolean canBeLit(BlockState state) {
@@ -196,11 +233,15 @@ public class BrazierBlock extends Block implements SimpleWaterloggedBlock {
      * spawn and block light falls off 1 per block, so a light-L brazier clears an L-block radius;
      * at 10 or 15 a single brazier sterilises a whole ordinary dungeon room. 3 is the highest level
      * that still reads as hot while leaving most of a room's floor spawnable.
+     *
+     * <p>{@link #BLACK} is the exception: it lights a room, and monsters still spawn in it (see
+     * {@link SpawnNeutralLight}). Its 12 is {@link SpawnNeutralLight#MAX_LEVEL}; don't raise it.
      */
     public enum BrazierFire implements StringRepresentable {
         NONE("none", 0),
         EMBERS("embers", 3),
         SOUL("soul", 10),
+        BLACK("black", SpawnNeutralLight.MAX_LEVEL),
         LIT("lit", 15);
 
         private final String name;

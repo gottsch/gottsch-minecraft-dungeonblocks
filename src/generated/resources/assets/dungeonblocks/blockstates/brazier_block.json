@@ -1,5 +1,8 @@
 {
   "variants": {
+    "fire=black": {
+      "model": "dungeonblocks:block/brazier_black_lit_block"
+    },
     "fire=embers": {
       "model": "dungeonblocks:block/brazier_embers_block"
     },

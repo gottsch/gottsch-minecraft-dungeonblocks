@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Demon Fresco** — a horned, bat-winged demon over a pit of fire with a trident in one hand and a soul in the other, while two more flee.
   - **Peacock Fresco** — a peacock among vines on cream plaster, the gentler painting of a Roman tomb.
   Calcite with the scene's two dyes; gravel fades it.
+- **Black flames** — a new fire for the Brazier, near-black at its heart with violet edges, that lights a room while monsters still spawn in it as if it were dark. For a boss room or a lair where the walls should be seen and the shadows should still come. Use black dye on a burning brazier, or on its embers, to turn its fire black; an empty hand puts it out. A torch, or any other ordinary light, still keeps monsters away from the places it lights more brightly than the flames do.
 
 ### Changed
 

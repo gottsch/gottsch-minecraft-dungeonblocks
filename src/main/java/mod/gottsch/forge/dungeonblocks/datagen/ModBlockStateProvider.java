@@ -915,6 +915,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     case EMBERS -> "_embers";
                     case LIT -> "_lit";
                     case SOUL -> "_soul";
+                    case BLACK -> throw new IllegalStateException("the fire basket has no black flames");
                 }))).build(), FireBasketBlock.WATERLOGGED);
 
         // bubbling cauldron: vanilla's full cauldron, its brew a greyscale boil tinted per colour
@@ -1559,17 +1560,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
     public void brazierBlock(RegistryObject<Block> block) {
         ModelFile brazier_lit = models().getExistingFile(modLoc(ModelProvider.BLOCK_FOLDER + "/brazier_lit_block"));
         ModelFile brazier_soul_lit = models().getExistingFile(modLoc(ModelProvider.BLOCK_FOLDER + "/brazier_soul_lit_block"));
+        ModelFile brazier_black_lit = models().getExistingFile(modLoc(ModelProvider.BLOCK_FOLDER + "/brazier_black_lit_block"));
         ModelFile brazier_embers = models().getExistingFile(modLoc(ModelProvider.BLOCK_FOLDER + "/brazier_embers_block"));
         ModelFile brazier = models().getExistingFile(modLoc(ModelProvider.BLOCK_FOLDER + "/brazier_block"));
-        brazierBlock(block.get(), brazier, brazier_embers, brazier_lit, brazier_soul_lit);
+        brazierBlock(block.get(), brazier, brazier_embers, brazier_lit, brazier_soul_lit, brazier_black_lit);
     }
 
-    public void brazierBlock(Block block, ModelFile brazier, ModelFile brazier_embers, ModelFile brazier_lit, ModelFile brazier_soul_lit) {
+    public void brazierBlock(Block block, ModelFile brazier, ModelFile brazier_embers, ModelFile brazier_lit, ModelFile brazier_soul_lit, ModelFile brazier_black_lit) {
         // one model per FIRE value; WATERLOGGED is left unspecified since it changes no geometry.
         getVariantBuilder(block)
                 .partialState().with(BrazierBlock.FIRE, BrazierBlock.BrazierFire.NONE).addModels(new ConfiguredModel(brazier))
                 .partialState().with(BrazierBlock.FIRE, BrazierBlock.BrazierFire.EMBERS).addModels(new ConfiguredModel(brazier_embers))
                 .partialState().with(BrazierBlock.FIRE, BrazierBlock.BrazierFire.SOUL).addModels(new ConfiguredModel(brazier_soul_lit))
+                .partialState().with(BrazierBlock.FIRE, BrazierBlock.BrazierFire.BLACK).addModels(new ConfiguredModel(brazier_black_lit))
                 .partialState().with(BrazierBlock.FIRE, BrazierBlock.BrazierFire.LIT).addModels(new ConfiguredModel(brazier_lit));
     }
 

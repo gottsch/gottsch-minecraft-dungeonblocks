@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "mod.gottsch.forge.dungeonblocks.core.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "MonsterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

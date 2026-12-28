@@ -1,0 +1,7 @@
+{
+	"parent": "dungeonblocks:block/brazier_soul_lit_block",
+	"textures": {
+		"4": "dungeonblocks:block/black_campfire_fire"
+	},
+	"render_type": "cutout"
+}
