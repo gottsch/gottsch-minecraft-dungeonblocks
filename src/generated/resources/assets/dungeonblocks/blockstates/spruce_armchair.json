@@ -1,0 +1,199 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_seat"
+      },
+      "when": {
+        "facing": "north",
+        "part": "single|start|middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_seat",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "part": "single|start|middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_seat",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "part": "single|start|middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_seat",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "part": "single|start|middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_arm"
+      },
+      "when": {
+        "facing": "north",
+        "part": "single|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_arm",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "part": "single|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_arm",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "part": "single|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_arm",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "part": "single|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_arm"
+      },
+      "when": {
+        "facing": "north",
+        "part": "single|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_arm",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "part": "single|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_arm",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "part": "single|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_arm",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "part": "single|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_join"
+      },
+      "when": {
+        "facing": "north",
+        "part": "middle|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_join",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "part": "middle|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_join",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "part": "middle|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_west_join",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "part": "middle|start"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_join"
+      },
+      "when": {
+        "facing": "north",
+        "part": "middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_join",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "part": "middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_join",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "part": "middle|end"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/spruce_armchair_east_join",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "part": "middle|end"
+      }
+    }
+  ]
+}

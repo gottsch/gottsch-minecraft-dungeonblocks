@@ -19,6 +19,7 @@
  */
 package mod.gottsch.forge.dungeonblocks.datagen.loot;
 
+import mod.gottsch.forge.dungeonblocks.core.block.DeskBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.TallPropBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.HugeCandleBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.LargeCandleBlock;
@@ -26,6 +27,8 @@ import mod.gottsch.forge.dungeonblocks.core.block.DungeonBannerBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.GibbetBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.TortureRackBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.IronMaidenBlock;
+import mod.gottsch.forge.dungeonblocks.core.block.LibraryCabinetBlock;
+import mod.gottsch.forge.dungeonblocks.core.block.StorageFurnitureBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.ModBlocks;
 import mod.gottsch.forge.dungeonblocks.core.block.RubbleScatterBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.SkeletonBlock;
@@ -109,6 +112,9 @@ public class ModBlockLootTables extends BlockLootSubProvider {
             } else if (b instanceof RubbleScatterBlock) {
                 // one for each stage laid, as vanilla's pink petals give back one per petal
                 add(b, createStagedDrops(b, RubbleScatterBlock.CHIPS));
+            } else if (b instanceof LibraryCabinetBlock || b instanceof StorageFurnitureBlock || b instanceof DeskBlock) {
+                // a chest's own table: the item keeps a name given on an anvil
+                add(b, createNameableBlockEntityTable(b));
             } else if (b instanceof SlabBlock) {
                 // vanilla slab table: one item, or two when broken as a double slab. The blanket
                 // dropSelf below would give one either way, losing an item on every double slab.

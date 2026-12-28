@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /**
  * A ladder for tall bookcases: vanilla's in every way but its look. The highest block of a run hangs from
- * a brass rail and the lowest stands on brass castors. UP and DOWN are true where the run carries on, a
+ * a brass rail and the lowest stands on iron castors. UP and DOWN are true where the run carries on, a
  * ladder of this kind facing the same way; they follow the neighbours in {@code updateShape}, which looks
  * only at the neighbour it is handed.
  *

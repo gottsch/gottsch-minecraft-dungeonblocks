@@ -378,6 +378,12 @@ public class Recipes extends RecipeProvider {
 					.save(recipe);
 
 			// chandelier: a row of candles on a row of iron, hung from a chain
+			// standing candelabra: its five candles on a gold stem
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.STANDING_CANDELABRA.get())
+					.pattern("kkk").pattern("kgk").pattern(" g ")
+					.define('k', ItemTags.CANDLES).define('g', Items.GOLD_INGOT)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_INGOT))
+					.save(recipe);
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.CHANDELIER.get())
 					.pattern(" c ")
 					.pattern("kkk")
@@ -716,6 +722,11 @@ public class Recipes extends RecipeProvider {
 					.define('p', chair.planks()).define('l', Items.LEATHER).define('t', Items.STICK)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(chair.planks()))
 					.save(recipe));
+			ModBlocks.ARMCHAIRS.forEach(chair -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, chair.block().get())
+					.pattern("l l").pattern("lwl").pattern("p p")
+					.define('p', chair.planks()).define('l', Items.LEATHER).define('w', ItemTags.WOOL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.LEATHER))
+					.save(recipe));
 			// tomes: a book rebound, each with two things that suit its cover
 			tome(recipe, TomeVariant.OLD_BINDER, Items.BROWN_DYE, Items.STRING);
 			tome(recipe, TomeVariant.CRIMSON_MAGIC_BOOK, Items.RED_DYE, Items.GLOWSTONE_DUST);
@@ -734,11 +745,41 @@ public class Recipes extends RecipeProvider {
 			scroll(recipe, ScrollVariant.SKULL, Items.BONE);
 			scroll(recipe, ScrollVariant.STAR, Items.GLOWSTONE_DUST);
 			scroll(recipe, ScrollVariant.WIND, Items.FEATHER);
+			// library cabinet: a chest cased in dark oak, with a brass pull for each door
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.LIBRARY_CABINET.get())
+					.pattern("sss").pattern("gcg").pattern("sss")
+					.define('s', Blocks.DARK_OAK_SLAB).define('g', Items.GOLD_NUGGET).define('c', Blocks.CHEST)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CHEST))
+					.save(recipe);
+			// book coffer: a chest cased in dark oak and bound in iron
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.BOOK_COFFER.get())
+					.pattern("sss").pattern("ici").pattern("sss")
+					.define('s', Blocks.DARK_OAK_SLAB).define('i', Items.IRON_INGOT).define('c', Blocks.CHEST)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CHEST))
+					.save(recipe);
+			// display case: glass over leather in a brass-edged dark oak case
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.DISPLAY_CASE.get())
+					.pattern("ggg").pattern("nln").pattern("ppp")
+					.define('g', Blocks.GLASS).define('n', Items.GOLD_NUGGET).define('l', Items.LEATHER).define('p', Blocks.DARK_OAK_PLANKS)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.GLASS))
+					.save(recipe);
+			// side tables: a slab top on sticks, with a brass pull for the drawer
+			ModBlocks.SIDE_TABLES.forEach(table -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, table.block().get())
+					.pattern("sss").pattern("pgp").pattern("t t")
+					.define('s', table.slab()).define('p', table.planks()).define('g', Items.GOLD_NUGGET).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(table.planks()))
+					.save(recipe));
 			// scroll rack: an X of sticks in dark oak, empty as the block is
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.SCROLL_RACK.get(), 2)
 					.pattern("tst").pattern("sts").pattern("tst")
 					.define('s', Blocks.DARK_OAK_SLAB).define('t', Items.STICK)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_SLAB))
+					.save(recipe);
+			// coffered ceiling: planks framed in slabs round a gilt boss, six planks' worth of wood for six
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DARK_OAK_COFFERED_CEILING.get(), 6)
+					.pattern("sps").pattern("pgp").pattern("sps")
+					.define('s', Blocks.DARK_OAK_SLAB).define('p', Blocks.DARK_OAK_PLANKS).define('g', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_PLANKS))
 					.save(recipe);
 			// panelling: four planks and two slabs' worth of wood, so five blocks of it
 			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.DARK_OAK_PANELLING.get(), 5)
@@ -758,11 +799,11 @@ public class Recipes extends RecipeProvider {
 					.define('n', Items.GOLD_NUGGET).define('m', Items.MAP).define('s', Blocks.DARK_OAK_SLAB)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.MAP))
 					.save(recipe);
-			// the library ladder is vanilla's, in better wood and with a brass rail
+			// the library ladder: rungs between two stiles of brass, for which gold stands in
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.LIBRARY_LADDER.get(), 6)
-					.pattern("tnt").pattern("tst").pattern("tst")
-					.define('t', Items.STICK).define('n', Items.GOLD_NUGGET).define('s', Blocks.DARK_OAK_SLAB)
-					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.DARK_OAK_SLAB))
+					.pattern("ntn").pattern("ntn").pattern("ntn")
+					.define('t', Items.STICK).define('n', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_NUGGET))
 					.save(recipe);
 			// epitaph plaques: cut from calcite, four to the block
 			for (RegistryObject<Block> plaque : List.of(ModBlocks.EPITAPH_PLAQUE, ModBlocks.CHI_RHO_PLAQUE, ModBlocks.ANCHOR_PLAQUE)) {

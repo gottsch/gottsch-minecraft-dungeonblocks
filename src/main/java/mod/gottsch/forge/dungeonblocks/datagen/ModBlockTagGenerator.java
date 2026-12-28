@@ -106,12 +106,14 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> this.tag(BlockTags.DAMPENS_VIBRATIONS).add(b.get()));
 
         // powers an enchanting table, as vanilla's bookshelf does
-        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.GRAND_BOOKCASE.get(), ModBlocks.SCROLL_RACK.get(), ModBlocks.DARK_OAK_PANELLING.get(),
-                ModBlocks.SPRUCE_PARQUET.get(), ModBlocks.GLOBE.get(), ModBlocks.LIBRARY_LADDER.get());
+        this.tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.GRAND_BOOKCASE.get(), ModBlocks.BOOK_COFFER.get(), ModBlocks.DISPLAY_CASE.get(), ModBlocks.LIBRARY_CABINET.get(), ModBlocks.SCROLL_RACK.get(), ModBlocks.DARK_OAK_PANELLING.get(),
+                ModBlocks.SPRUCE_PARQUET.get(), ModBlocks.DARK_OAK_COFFERED_CEILING.get(), ModBlocks.GLOBE.get(), ModBlocks.LIBRARY_LADDER.get());
         this.tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(ModBlocks.GRAND_BOOKCASE.get());
 
         ModBlocks.DUNGEON_DOORS.forEach(door -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(door.block().get()));
+        ModBlocks.SIDE_TABLES.forEach(table -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(table.block().get()));
         ModBlocks.CHAIRS.forEach(chair -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(chair.block().get()));
+        ModBlocks.ARMCHAIRS.forEach(chair -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(chair.block().get()));
         ModBlocks.DESKS.forEach(desk -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(desk.block().get()));
 
         // Same reason again: of the three mossy deepslate full blocks, only "mossy_deepslate_bricks"
@@ -216,7 +218,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.RUBBLE_SCATTER.get(), ModBlocks.BRICK_RUBBLE_SCATTER.get());
         // The bone pile, the chandelier and the chain fixtures drop to anything; a pickaxe only
         // takes them down faster.
-        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BONE_PILE.get(), ModBlocks.SKULL_PILE.get(), ModBlocks.CHANDELIER.get(), ModBlocks.BONE_CHANDELIER.get(), ModBlocks.MEDIUM_BONE_CHANDELIER.get(),
+        this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BONE_PILE.get(), ModBlocks.SKULL_PILE.get(), ModBlocks.STANDING_CANDELABRA.get(), ModBlocks.CHANDELIER.get(), ModBlocks.BONE_CHANDELIER.get(), ModBlocks.MEDIUM_BONE_CHANDELIER.get(),
                 ModBlocks.MEDIUM_CHANDELIER.get(), ModBlocks.LARGE_CHANDELIER.get(), ModBlocks.LARGE_BONE_CHANDELIER.get(), ModBlocks.SKULL_CANDLE.get(), ModBlocks.BLACK_SKULL_CANDLE.get(),
                 ModBlocks.MANACLES.get(), ModBlocks.MEAT_HOOK.get(), ModBlocks.CENSER.get(), ModBlocks.SOUL_VENT.get(),
                 ModBlocks.FIRE_BASKET.get(), ModBlocks.HANGING_OIL_LAMP.get(), ModBlocks.TOMB_DOOR.get());
@@ -224,7 +226,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CHAIN_ANCHOR.get());
         // The large candles are lit by vanilla's flint and steel and fire charge, which light only
         // what is in #candles (CandlePropBlock). Like vanilla's candles they need no tool.
-        this.tag(BlockTags.CANDLES).add(ModBlocks.LARGE_CANDLE.get(), ModBlocks.HUGE_CANDLE.get(),
+        this.tag(BlockTags.CANDLES).add(ModBlocks.STANDING_CANDELABRA.get(), ModBlocks.LARGE_CANDLE.get(), ModBlocks.HUGE_CANDLE.get(),
                 ModBlocks.CANDLE_CLUSTER.get(), ModBlocks.SKULL_CANDLE.get(), ModBlocks.BLACK_SKULL_CANDLE.get());
         // "bubbling_cauldron" matches nothing in stone_blocks, and it copies vanilla cauldron's
         // requiresCorrectToolForDrops: untagged it could never drop. Pickaxe, no tier, as vanilla's.

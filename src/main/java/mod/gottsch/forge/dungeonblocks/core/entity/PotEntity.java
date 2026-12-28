@@ -215,6 +215,12 @@ public class PotEntity extends Entity {
 	// would draw it vanishing in mid-air short of the floor. Snapping loses nothing: the renderer
 	// still interpolates xOld -> x across partial ticks, so movement stays smooth.
 
+	/** It stands on tomes, which are solid only to props. */
+	@Override
+	public boolean canCollideWith(Entity other) {
+		return other instanceof TomeEntity || super.canCollideWith(other);
+	}
+
 	@Override
 	public boolean isPushable() {
 		return true;

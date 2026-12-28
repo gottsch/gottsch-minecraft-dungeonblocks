@@ -82,7 +82,7 @@ public class TomeItem extends Item {
 			tome.setUpright(upright);
 			tome.setPos(at);
 			tome.setYRot(yaw);
-			if (!level.noCollision(tome.getBoundingBox().deflate(1.0E-4D))) {
+			if (!level.noCollision(tome, tome.getBoundingBox().deflate(1.0E-4D))) {
 				return InteractionResult.FAIL;
 			}
 			level.addFreshEntity(tome);

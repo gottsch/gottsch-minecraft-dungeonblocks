@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "k": {
+      "tag": "minecraft:candles"
+    }
+  },
+  "pattern": [
+    "kkk",
+    "kgk",
+    " g "
+  ],
+  "result": {
+    "item": "dungeonblocks:standing_candelabra"
+  },
+  "show_notification": true
+}

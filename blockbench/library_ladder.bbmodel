@@ -57,7 +57,7 @@
       15.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "east": {
      "uv": [
@@ -66,7 +66,7 @@
       3.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "south": {
      "uv": [
@@ -75,7 +75,7 @@
       3.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "west": {
      "uv": [
@@ -84,7 +84,7 @@
       15.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "up": {
      "uv": [
@@ -93,7 +93,7 @@
       3.0,
       15.0
      ],
-     "texture": 0
+     "texture": 2
     }
    },
    "type": "cube",
@@ -135,7 +135,7 @@
       3.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "east": {
      "uv": [
@@ -144,7 +144,7 @@
       3.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "south": {
      "uv": [
@@ -153,7 +153,7 @@
       15.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "west": {
      "uv": [
@@ -162,7 +162,7 @@
       15.0,
       14.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "up": {
      "uv": [
@@ -171,7 +171,7 @@
       15.0,
       15.0
      ],
-     "texture": 0
+     "texture": 2
     }
    },
    "type": "cube",
@@ -489,7 +489,7 @@
       15.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "east": {
      "uv": [
@@ -498,7 +498,7 @@
       3.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "south": {
      "uv": [
@@ -507,7 +507,7 @@
       3.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "west": {
      "uv": [
@@ -516,7 +516,7 @@
       15.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "down": {
      "uv": [
@@ -525,7 +525,7 @@
       3.0,
       3.0
      ],
-     "texture": 0
+     "texture": 2
     }
    },
    "type": "cube",
@@ -567,7 +567,7 @@
       3.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "east": {
      "uv": [
@@ -576,7 +576,7 @@
       3.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "south": {
      "uv": [
@@ -585,7 +585,7 @@
       15.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "west": {
      "uv": [
@@ -594,7 +594,7 @@
       15.0,
       16.0
      ],
-     "texture": 0
+     "texture": 2
     },
     "down": {
      "uv": [
@@ -603,7 +603,7 @@
       15.0,
       3.0
      ],
-     "texture": 0
+     "texture": 2
     }
    },
    "type": "cube",
@@ -645,7 +645,7 @@
       15.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "east": {
      "uv": [
@@ -654,7 +654,7 @@
       3.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "south": {
      "uv": [
@@ -663,7 +663,7 @@
       3.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "west": {
      "uv": [
@@ -672,7 +672,7 @@
       15.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "down": {
      "uv": [
@@ -681,7 +681,7 @@
       3.0,
       3.0
      ],
-     "texture": 1
+     "texture": 3
     }
    },
    "type": "cube",
@@ -723,7 +723,7 @@
       3.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "east": {
      "uv": [
@@ -732,7 +732,7 @@
       3.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "south": {
      "uv": [
@@ -741,7 +741,7 @@
       15.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "west": {
      "uv": [
@@ -750,7 +750,7 @@
       15.0,
       16.0
      ],
-     "texture": 1
+     "texture": 3
     },
     "down": {
      "uv": [
@@ -759,7 +759,7 @@
       15.0,
       3.0
      ],
-     "texture": 1
+     "texture": 3
     }
    },
    "type": "cube",
@@ -1114,7 +1114,7 @@
    "internal": true,
    "saved": false,
    "uuid": "7ec710e2-650f-5d8b-913e-93f86048750d",
-   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVQ4y31TMQ4CMQzzAxDSsYBuuInlJhATYmBnYuD/bylyJVfGBAZf2iRqYieH5+XQHqd9o31d5y/889+OUwMPeoSg877uxqMZ1505BKpEWSUJ+UjvgJ/zsu3gWfd13nQoprP7aSGOrJA80+dUGOP9g4ICsq5HUlU+nJ9XkKCVkK4LkmtqkPHMgc/Zq1SzTz16Bz66bDdH6FYaoVK3mn3GRwfOsdoDj/lOCNC8UwtVqPbCc/Frx7PdXHMBnpj/ge9Bpc/QILm5Hq5JtR9v52uBCq4zbNAAAAAASUVORK5CYII="
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVQ4y31TMQ7CQAzzT1iYO7HQma0bEku3DuzMjEz8+iqf5JMxgcHNXRJdYifFa5vbcz012vf9/IV//m2ZGnjQIwSdj+s0Hs247swhUCXKKknIR3oH/KyXYwfPut/mQ4diOrufFuLICskzfU6FMd4/KCgg63okVeXD+XkFCVoJ6boguaYGGc8c+Jy9SjX71KN34KPLdnOEbqURKnWr2Wd8dOAcqz3wmO+EAM07tVCFai88F792PNvNNRfgifkf+B5U+gwNkpvr4ZpU+7ED0hH3Ykvad7AAAAAASUVORK5CYII="
   },
   {
    "path": "",
@@ -1134,6 +1134,44 @@
    "saved": false,
    "uuid": "ce1c0473-1fb5-570b-91e1-06b8e12a0990",
    "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nHWTMQ7CMAxFUytiYkKoA0dg4gickQNxhk49AkOFOjGxgD7RCz+Raqly6tj+9o893G/XT0opLc+XVBqP+zTNa7qcD42NM4Jf6EKfDDgS/Fje1cbZRX6hiy2RA3IadxVZMVQUXHgbKg1kzqD3bWV+Wl0cS2BJKCAhS3tl4Zn5nCQvn0Aq+yWY5rWiQRQ2R3Jx3sKdYF/aifIXkvaYjNEJkqZnceDSz0P0zDrjSuJJfRaoIhyd3r1X+pX26aTy7OUIsX3Sv7MHedvhiBh5Ik8m9H6UFTtomVieLaF/n9pKIoxvsUy5tNdPbe5XtRDXrjMVwImfv5gR6/GuUNPfAAAAAElFTkSuQmCC"
+  },
+  {
+   "path": "",
+   "name": "stile",
+   "folder": "block",
+   "namespace": "dungeonblocks",
+   "id": "2",
+   "width": 16,
+   "height": 16,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "render_sides": "auto",
+   "visible": true,
+   "internal": true,
+   "saved": false,
+   "uuid": "e7614b3d-6168-57da-a8d8-cfe9e9468967",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4klEQVR4nIVTMQ7CMAw8ooiJCaEKVX0BA+qzeA1vY0I8oGKoIqZOLKBLajBOQm852bHT88VdnU/HV3/YYgwTiPv4BOPL9QHJN7tNMW6bNTyT+64DMERuhsQ98JOvxT7eDMwKhozjl8IUlZETUp59DgYs1ExQMuWSdZ7wKED8INj4vTDPe+uBzCZeLOW9zFJimb12XvSgnaXJzLVzgVsy0TZkJvazBzKjZeuBZf/Pg9p+jOH28cYtPSMLbay9caVGWZyamVJHzjyw72zZ1kUP9K7rd9ex/jeyPRCJWqqVbp9P8AbJydRP3dGjNQAAAABJRU5ErkJggg=="
+  },
+  {
+   "path": "",
+   "name": "iron",
+   "folder": "block",
+   "namespace": "dungeonblocks",
+   "id": "3",
+   "width": 16,
+   "height": 16,
+   "uv_width": 16,
+   "uv_height": 16,
+   "particle": false,
+   "render_mode": "default",
+   "render_sides": "auto",
+   "visible": true,
+   "internal": true,
+   "saved": false,
+   "uuid": "d74beec1-bc24-514f-9a09-2def562aa02c",
+   "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAA20lEQVQ4jWVRMQ7EMAijVVBZKuVD/f9julSKVCF5ucE9l8sxJECMDWQ5jsPM3N3MIsLMeu/2tczkmZkAzKwRHRFE8xSUpiSAxisiKmKCXtdFB8BKBaLFRJ9hZpIuM929CSeFKVRNRJzn2QCMMTgG35Zl2bat1mTmGOOZwd0rGgAAZVTm7vd9m9lasxGx7ztXXIfpvUcE8yuFpqYrhdZNrsYG6oq4E7Ko1Z+Pk0j1OYZ+WoCngCKCVu6J6/lpNaaaf+irwM3WN9VL0N3fGWon004lO8+gWGrMVCjtAyjww9ft0a5NAAAAAElFTkSuQmCC"
   }
  ]
 }

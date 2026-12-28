@@ -185,10 +185,12 @@ for contents in ("bones", "skulls", "skull_and_bones"):
     JOBS.append(("shelf", f"shelf_contents_{contents}", {"brick": "minecraft:block/stone_bricks", **BONES},
                  {f"contents_{contents}": (0, 0, 0)}))
 # the desk: a template per DeskBlock PART; datagen makes one child of each per wood, filling all three
-for part in ("single", "start", "middle", "end"):
+# DeskRenderer slides the top drawer of each pedestal, so it is a model apart; the item has both
+for part, groups in (*((part, (part,)) for part in ("single", "start", "middle", "end", "single_drawer", "start_drawer", "end_drawer")),
+                     ("inventory", ("single", "single_drawer"))):
     JOBS.append(("desk", f"template_desk_{part}",
                  {"wood": "minecraft:block/dark_oak_planks", "front": "minecraft:block/stripped_dark_oak_log",
-                  "top": "dungeonblocks:block/dark_oak_desk_top"}, {part: (0, 0, 0)}))
+                  "top": "dungeonblocks:block/dark_oak_desk_top"}, {g: (0, 0, 0) for g in groups}))
 # the scroll rack: the empty rack, a scroll for each place (ScrollRackModel puts them together), and the
 # item, with one scroll in each slot
 SCROLL_RACK = {"wood": "minecraft:block/dark_oak_planks", "scroll": "dungeonblocks:block/scroll_rack_scroll"}
@@ -198,15 +200,41 @@ for place in range(12):
 JOBS.append(("scroll_rack", "scroll_rack_item", SCROLL_RACK,
              {"frame": (0, 0, 0), **{f"scroll_{place}": (0, 0, 0) for place in (0, 3, 6, 9)}}))
 # the chair: one shape, which datagen fills with each wood
+for part, groups in {**{g: (g,) for g in ("seat", "west_arm", "east_arm", "west_join", "east_join")},
+                     "inventory": ("seat", "west_arm", "east_arm")}.items():
+    JOBS.append(("armchair", f"template_armchair_{part}",
+                 {"wood": "minecraft:block/dark_oak_planks", "leather": "dungeonblocks:block/armchair_leather",
+                  "tufted": "dungeonblocks:block/armchair_leather_tufted"}, {g: (0, 0, 0) for g in groups}))
 JOBS.append(("chair", "template_chair", {"wood": "minecraft:block/dark_oak_planks",
                                           "leather": "dungeonblocks:block/dark_oak_desk_top"}, {"chair": (0, 0, 0)}))
+# the side table: the table, its drawer for SideTableRenderer, and both for the item
+for suffix, groups in (("", ("table",)), ("_drawer", ("drawer",)), ("_inventory", ("table", "drawer"))):
+    JOBS.append(("side_table", f"template_side_table{suffix}",
+                 {"wood": "minecraft:block/dark_oak_planks", "front": "minecraft:block/stripped_dark_oak_log",
+                  "brass": "dungeonblocks:block/brass"}, {g: (0, 0, 0) for g in groups}))
 # the library's props. The ladder is a model per place in the run: LibraryLadderBlock UP and DOWN
 PLANKS, BRASS = "minecraft:block/dark_oak_planks", "dungeonblocks:block/brass"
 JOBS.append(("globe", "globe", {"wood": PLANKS, "map": "dungeonblocks:block/globe", "brass": BRASS}, {"globe": (0, 0, 0)}))
 for place, ends in (("single", ("rail", "castors")), ("top", ("rail", "stile_foot")), ("middle", ("stile_foot",)),
                     ("bottom", ("castors",))):
-    JOBS.append(("library_ladder", f"library_ladder_{place}", {"wood": PLANKS, "brass": BRASS},
+    JOBS.append(("library_ladder", f"library_ladder_{place}",
+                 {"wood": "minecraft:block/spruce_planks", "brass": BRASS,
+                  "stile": "dungeonblocks:block/brass_stile", "iron": "dungeonblocks:block/dark_iron"},
                  {g: (0, 0, 0) for g in ("ladder", *ends)}))
+# the book coffer: the body, its lid for BookCofferRenderer, and both for the item
+for suffix, groups in (("", ("coffer",)), ("_lid", ("lid",)), ("_inventory", ("coffer", "lid"))):
+    JOBS.append(("book_coffer", f"book_coffer{suffix}", {"wood": PLANKS, "iron": "dungeonblocks:block/dark_iron", "brass": BRASS},
+                 {g: (0, 0, 0) for g in groups}))
+JOBS.append(("display_case", "display_case", {"wood": PLANKS, "brass": BRASS, "glass": "minecraft:block/glass",
+                                              "leather": "dungeonblocks:block/armchair_leather"}, {"case": (0, 0, 0)}))
+# the standing candelabra: its lower half has no candles, so only the upper has a lit twin
+JOBS.append(("standing_candelabra_lower", "standing_candelabra_lower", {"brass": BRASS}, {"frame": (0, 0, 0)}))
+for lit in ("", "_lit"):
+    JOBS.append(("standing_candelabra_upper", f"standing_candelabra_upper{lit}",
+                 {"brass": BRASS, "candle": f"minecraft:block/candle{lit}"}, {"frame": (0, 0, 0), "candles": (0, 0, 0)}))
+STACKS.append(("standing_candelabra_item", {"brass": BRASS, "candle": "minecraft:block/candle"},
+               [("standing_candelabra_lower", {"frame": (0, -8, 0)}),
+                ("standing_candelabra_upper", {"frame": (0, 8, 0), "candles": (0, 8, 0)})], two_block_display(0.45)))
 # the large candles: a model per size (and per half, for the huge one), lit and unlit, which differ
 # only in the wax textures - the flame's glow on the wax near the wick
 for lit in ("", "_lit"):
@@ -332,7 +360,7 @@ SCALED = [
 # cutout those pixels draw black.
 CUTOUT = ("skeleton_remains_shackles", "gibbet", "chandelier", "bone_chandelier", "medium_bone_chandelier", "medium_chandelier",
           "large_chandelier", "large_bone_chandelier", "skull_candle", "black_skull_candle", "chain_fixture_", "occupied_", "fire_basket", "hanging_oil_lamp",
-          "niche_remains_soul_lamp")
+          "niche_remains_soul_lamp", "display_case")
 
 BOUNDARY = {"north": (2, 0, "from"), "south": (2, 16, "to"), "west": (0, 0, "from"),
             "east": (0, 16, "to"), "down": (1, 0, "from"), "up": (1, 16, "to")}
@@ -468,7 +496,9 @@ def main():
         print(f"{source}.bbmodel -> {name}.json ({len(model['elements'])} elements)")
     for name, textures, parts, display in STACKS:
         models = [convert(json.load(open(SRC + source + ".bbmodel")), groups, textures) for source, groups in parts]
-        model = {**models[0], "elements": [e for m in models for e in m["elements"]], "display": display}
+        # every part's textures, not only the first's: the candelabra's foot has no candles
+        merged = {k: v for m in reversed(models) for k, v in m["textures"].items()}
+        model = {**models[0], "textures": merged, "elements": [e for m in models for e in m["elements"]], "display": display}
         if render_type(name):
             model = {"parent": model["parent"], "render_type": render_type(name), **{k: v for k, v in model.items() if k != "parent"}}
         json.dump(model, open(OUT + name + ".json", "w", newline="\n"), indent=2)

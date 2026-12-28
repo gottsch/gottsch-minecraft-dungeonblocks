@@ -5,17 +5,14 @@
     "n": {
       "item": "minecraft:gold_nugget"
     },
-    "s": {
-      "item": "minecraft:dark_oak_slab"
-    },
     "t": {
       "item": "minecraft:stick"
     }
   },
   "pattern": [
-    "tnt",
-    "tst",
-    "tst"
+    "ntn",
+    "ntn",
+    "ntn"
   ],
   "result": {
     "count": 6,

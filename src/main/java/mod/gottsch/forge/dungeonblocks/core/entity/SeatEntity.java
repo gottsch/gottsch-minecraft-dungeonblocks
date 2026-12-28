@@ -19,6 +19,7 @@
  */
 package mod.gottsch.forge.dungeonblocks.core.entity;
 
+import mod.gottsch.forge.dungeonblocks.core.block.ArmchairBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.ChairBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.StoneBenchBlock;
 import net.minecraft.core.BlockPos;
@@ -98,7 +99,8 @@ public class SeatEntity extends Entity {
     }
 
     private static boolean isSeat(Block block) {
-        return block instanceof StoneBenchBlock || block instanceof ChairBlock;
+        return block instanceof StoneBenchBlock || block instanceof ChairBlock
+                || block instanceof ArmchairBlock;
     }
 
     @Override

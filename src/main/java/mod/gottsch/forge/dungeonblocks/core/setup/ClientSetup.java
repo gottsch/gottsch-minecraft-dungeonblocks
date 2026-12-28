@@ -1,8 +1,13 @@
 package mod.gottsch.forge.dungeonblocks.core.setup;
 
+import mod.gottsch.forge.dungeonblocks.core.state.properties.BenchPart;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.BookCofferRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.DeskRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.LargeChandelierRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.SkeletonRemainsRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.LibraryCabinetRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SideTableRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.TombDoorRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SawTrapRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.ScrollRackModel;
@@ -192,6 +197,10 @@ public class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntityTypes.DUNGEON_BANNER.get(), DungeonBannerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SARCOPHAGUS.get(), SarcophagusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.TOMB_DOOR.get(), TombDoorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.LIBRARY_CABINET.get(), LibraryCabinetRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SIDE_TABLE.get(), SideTableRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.DESK.get(), DeskRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.BOOK_COFFER.get(), BookCofferRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SAW_TRAP.get(), SawTrapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.LARGE_CHANDELIER.get(), LargeChandelierRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.WEAPON_RACK.get(), WeaponRackRenderer::new);
@@ -214,6 +223,15 @@ public class ClientSetup {
     @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(TombDoorRenderer.SLAB);
+        event.register(LibraryCabinetRenderer.LEFT_DOOR);
+        event.register(LibraryCabinetRenderer.RIGHT_DOOR);
+        ModBlocks.SIDE_TABLES.forEach(table -> event.register(SideTableRenderer.drawerModel(table.block().getId())));
+        for (BenchPart part : BenchPart.values()) {
+            if (part != BenchPart.MIDDLE) {
+                ModBlocks.DESKS.forEach(desk -> event.register(DeskRenderer.drawerModel(desk.block().getId(), part)));
+            }
+        }
+        event.register(BookCofferRenderer.LID);
         event.register(SawTrapRenderer.BLADE);
         event.register(SkeletonRemainsRenderer.SHACKLES);
         // the large chandelier's nine parts, unlit and lit, per chandelier

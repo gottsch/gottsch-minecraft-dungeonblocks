@@ -1,5 +1,6 @@
 package mod.gottsch.forge.dungeonblocks.datagen;
 
+import mod.gottsch.forge.dungeonblocks.core.state.properties.BenchPart;
 import mod.gottsch.forge.dungeonblocks.core.block.*;
 import mod.gottsch.forge.dungeonblocks.DungeonBlocks;
 import mod.gottsch.forge.dungeonblocks.core.setup.Registration;
@@ -232,6 +233,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.CARPETS.keySet().forEach(block -> carpet(block, 1));
         ModBlocks.THREADBARE_CARPETS.keySet().forEach(block -> carpet(block, WORN_BORDERS));
         bookcase(ModBlocks.GRAND_BOOKCASE);
+        cabinet(ModBlocks.LIBRARY_CABINET);
+        simpleBlock(ModBlocks.DARK_OAK_COFFERED_CEILING.get(), models().cubeBottomTop("dark_oak_coffered_ceiling",
+                mcLoc("block/dark_oak_planks"), modLoc("block/dark_oak_coffered_ceiling"), mcLoc("block/dark_oak_planks")));
+        horizontalBlock(ModBlocks.BOOK_COFFER.get(), models().getExistingFile(modLoc("block/book_coffer")));
+        horizontalBlock(ModBlocks.DISPLAY_CASE.get(), models().getExistingFile(modLoc("block/display_case")));
         horizontalBlock(ModBlocks.SCROLL_RACK.get(), models().getExistingFile(modLoc("block/scroll_rack")));
         panelling(ModBlocks.DARK_OAK_PANELLING);
         parquet(ModBlocks.SPRUCE_PARQUET, mcLoc("block/spruce_planks"));
@@ -245,9 +251,52 @@ public class ModBlockStateProvider extends BlockStateProvider {
             getVariantBuilder(chair.block().get()).forAllStatesExcept(state -> ConfiguredModel.builder().modelFile(model)
                     .rotationY(yaw(state.getValue(ChairBlock.FACING))).build(), ChairBlock.WATERLOGGED);
         });
+        // armchairs: the seat, and at each end an arm or, where another joins on, a little more seat
+        ModBlocks.ARMCHAIRS.forEach(chair -> {
+            var parts = getMultipartBuilder(chair.block().get());
+            for (String piece : List.of("seat", "west_arm", "east_arm", "west_join", "east_join", "inventory")) {
+                ResourceLocation planks = mcLoc("block/" + chair.wood() + "_planks");
+                ModelFile model = models().withExistingParent(chair.block().getId().getPath() + "_" + piece,
+                        modLoc("block/template_armchair_" + piece)).texture("wood", planks).texture("particle", planks);
+                // the negative side is the sitter's right, which facing north is the east
+                BenchPart[] on = switch (piece) {
+                    case "west_arm" -> new BenchPart[] {BenchPart.SINGLE, BenchPart.END};
+                    case "east_arm" -> new BenchPart[] {BenchPart.SINGLE, BenchPart.START};
+                    case "west_join" -> new BenchPart[] {BenchPart.MIDDLE, BenchPart.START};
+                    case "east_join" -> new BenchPart[] {BenchPart.MIDDLE, BenchPart.END};
+                    case "seat" -> BenchPart.values();
+                    default -> new BenchPart[0];
+                };
+                if (on.length > 0) {
+                    for (Direction facing : Direction.Plane.HORIZONTAL) {
+                        parts.part().modelFile(model).rotationY(yaw(facing)).addModel()
+                                .condition(ArmchairBlock.FACING, facing).condition(ArmchairBlock.PART, on).end();
+                    }
+                }
+            }
+        });
+        // side tables: the table, the drawer SideTableRenderer draws, and both for the item
+        ModBlocks.SIDE_TABLES.forEach(table -> {
+            String name = table.block().getId().getPath();
+            ResourceLocation planks = mcLoc("block/" + table.wood() + "_planks");
+            for (String part : new String[] {"", "_drawer", "_inventory"}) {
+                models().withExistingParent(name + part, modLoc("block/template_side_table" + part))
+                        .texture("wood", planks).texture("particle", planks)
+                        .texture("front", mcLoc("block/stripped_" + table.wood() + "_log"));
+            }
+            getVariantBuilder(table.block().get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                    .modelFile(models().getBuilder(name)).rotationY(yaw(state.getValue(SideTableBlock.FACING))).build(),
+                    SideTableBlock.WATERLOGGED);
+        });
         // desks: a child of the Blockbench template for each PART, facing north and turned
         ModBlocks.DESKS.forEach(desk -> {
             String name = desk.block().getId().getPath();
+            // the top drawers, for DeskRenderer, and a small desk with its drawer in for the item
+            for (String part : List.of("_single_drawer", "_start_drawer", "_end_drawer", "_inventory")) {
+                models().withExistingParent(name + part, modLoc("block/template_desk" + part))
+                        .texture("wood", mcLoc("block/" + desk.wood() + "_planks")).texture("particle", mcLoc("block/" + desk.wood() + "_planks"))
+                        .texture("front", mcLoc("block/stripped_" + desk.wood() + "_log")).texture("top", modLoc("block/" + name + "_top"));
+            }
             getVariantBuilder(desk.block().get()).forAllStatesExcept(state -> {
                 String part = "_" + state.getValue(DeskBlock.PART).getSerializedName();
                 ResourceLocation planks = mcLoc("block/" + desk.wood() + "_planks");
@@ -977,6 +1026,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // large candles: a model per size or half, lit and unlit, which differ only in the wax's glow
         getVariantBuilder(ModBlocks.LARGE_CANDLE.get()).forAllStatesExcept(state -> candle(state,
                 "large_candle_" + state.getValue(LargeCandleBlock.SIZE).getSerializedName()), CandlePropBlock.WATERLOGGED);
+        // the candelabra: only its upper half has candles to light
+        getVariantBuilder(ModBlocks.STANDING_CANDELABRA.get()).forAllStatesExcept(state -> ConfiguredModel.builder()
+                .modelFile(models().getExistingFile(modLoc("block/standing_candelabra_"
+                        + (state.getValue(HugeCandleBlock.HALF) == DoubleBlockHalf.LOWER ? "lower"
+                        : state.getValue(CandlePropBlock.LIT) ? "upper_lit" : "upper")))).build(), CandlePropBlock.WATERLOGGED);
         getVariantBuilder(ModBlocks.HUGE_CANDLE.get()).forAllStatesExcept(state -> candle(state,
                 "huge_candle_" + state.getValue(HugeCandleBlock.HALF).getSerializedName()), CandlePropBlock.WATERLOGGED);
         // the cluster turned to its FACING: the model is authored with its short candles to the north
@@ -2003,6 +2057,45 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
         }
         caseInventory(name, name + "_0_0");
+    }
+
+    /**
+     * A LibraryCabinetBlock: the bookcase's frame round its shelves, and the doors LibraryCabinetRenderer
+     * draws over them. The item has no renderer, so its model has the doors too, shut.
+     */
+    private void cabinet(RegistryObject<Block> block) {
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(block.get());
+        String name = block.getId().getPath();
+        caseFrame(builder);
+        caseFront(builder, name, Map.of());
+        caseInventory(name, name);
+        BlockModelBuilder item = models().getBuilder(name + "_inventory");
+        for (boolean left : new boolean[] {true, false}) {
+            cabinetDoor(models().withExistingParent(name + "_door_" + (left ? "left" : "right"), mcLoc("block/block")), left);
+            cabinetDoor(item, left);
+        }
+    }
+
+    /** One door, shut, 1px proud of the front, with a brass pull; the renderer's hinge is its outer edge. */
+    private void cabinetDoor(BlockModelBuilder model, boolean left) {
+        model.texture("doors", modLoc("block/library_cabinet_doors")).texture("brass", modLoc("block/brass"));
+        model.texture("particle", modLoc("block/grand_bookcase_top"));
+        int x = left ? 8 : 3, u = 11 - x; // the left door, seen from in front, is at the high end of x
+        model.element().from(x, 3, -1).to(x + 5, 13, 0)
+                .face(Direction.NORTH).uvs(u, 3, u + 5, 13).texture("#doors").end()
+                .face(Direction.SOUTH).uvs(u + 5, 3, u, 13).texture("#doors").end()
+                .face(Direction.EAST).uvs(7, 3, 8, 13).texture("#doors").end()
+                .face(Direction.WEST).uvs(7, 3, 8, 13).texture("#doors").end()
+                .face(Direction.UP).uvs(u, 3, u + 5, 4).texture("#doors").end()
+                .face(Direction.DOWN).uvs(u, 12, u + 5, 13).texture("#doors").end().end();
+        int pull = left ? 9 : 6;
+        var brass = model.element().from(pull, 7, -2).to(pull + 1, 9, -1);
+        for (Direction face : Direction.values()) {
+            if (face != Direction.SOUTH) {
+                brass.face(face).uvs(pull, 7, pull + 1, face.getAxis().isVertical() ? 8 : 9).texture("#brass").end();
+            }
+        }
+        brass.end();
     }
 
     /** A ParquetBlock: a cube per TILE, the pattern on top and `planks` on the rest. */

@@ -19,6 +19,8 @@
  */
 package mod.gottsch.forge.dungeonblocks.core.blockentity.client;
 
+import net.minecraft.core.Direction;
+import mod.gottsch.forge.dungeonblocks.core.block.DisplayCaseBlock;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.PedestalBlockEntity;
@@ -35,13 +37,18 @@ import net.minecraft.world.item.ItemStack;
  * Draws what stands on a pedestal: the item itself, as a dropped one is drawn - so glint and modded
  * models come for free - hovering over the top, turning slowly and bobbing a little. The motion is
  * a function of the clock alone, so nothing ticks, and each pedestal starts at its own point in
- * the turn so a row of them does not move in step.
+ * the turn so a row of them does not move in step. In a display case, which is a pedestal too, it
+ * lies still.
  */
 public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity> {
     /** Degrees a tick: a full turn in about eight seconds. */
     private static final float SPIN = 2.2F;
     private static final float HOVER = 17.5F / 16F;
     private static final float BOB = 0.04F;
+    /** The display case's leather, and how big things are drawn to fit under its glass. */
+    private static final float CASE_FLOOR = 10F / 16F;
+    private static final float CASE_ITEM_SCALE = 0.7F;
+    private static final float CASE_BLOCK_SCALE = 0.6F;
 
     private final ItemRenderer itemRenderer;
 
@@ -49,11 +56,33 @@ public class PedestalRenderer implements BlockEntityRenderer<PedestalBlockEntity
         this.itemRenderer = context.getItemRenderer();
     }
 
+    /** Lying still on the case's leather, its top away from the front; a block stands, as it has no flat side. */
+    private void renderInCase(PedestalBlockEntity display, ItemStack stack, PoseStack pose, MultiBufferSource buffers,
+                              int light, int overlay) {
+        int seed = (int) display.getBlockPos().asLong();
+        boolean standing = itemRenderer.getModel(stack, display.getLevel(), null, seed).isGui3d();
+        Direction facing = display.getBlockState().getValue(DisplayCaseBlock.FACING);
+        pose.pushPose();
+        pose.translate(0.5F, CASE_FLOOR + (standing ? CASE_BLOCK_SCALE / 4F : CASE_ITEM_SCALE / 32F + 0.002F), 0.5F);
+        pose.mulPose(Axis.YP.rotationDegrees(-((facing.toYRot() + 180F) % 360F)));
+        if (!standing) {
+            pose.mulPose(Axis.XP.rotationDegrees(90F));
+        }
+        float scale = standing ? CASE_BLOCK_SCALE : CASE_ITEM_SCALE;
+        pose.scale(scale, scale, scale);
+        itemRenderer.renderStatic(stack, ItemDisplayContext.FIXED, light, overlay, pose, buffers, display.getLevel(), seed);
+        pose.popPose();
+    }
+
     @Override
     public void render(PedestalBlockEntity pedestal, float partialTick, PoseStack pose, MultiBufferSource buffers,
                        int light, int overlay) {
         ItemStack stack = pedestal.getItem();
         if (stack.isEmpty() || pedestal.getLevel() == null) {
+            return;
+        }
+        if (pedestal.getBlockState().getBlock() instanceof DisplayCaseBlock) {
+            renderInCase(pedestal, stack, pose, buffers, light, overlay);
             return;
         }
         long seed = pedestal.getBlockPos().asLong();

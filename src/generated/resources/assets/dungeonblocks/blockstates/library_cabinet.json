@@ -1,0 +1,808 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_top"
+      },
+      "when": {
+        "facing": "north",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_top",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_top",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_top",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_top"
+      },
+      "when": {
+        "facing": "north",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_top",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_top",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_top",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_bottom"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_bottom",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_bottom",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_body_bottom",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_bottom"
+      },
+      "when": {
+        "down": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_bottom",
+        "y": 90
+      },
+      "when": {
+        "down": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_bottom",
+        "y": 180
+      },
+      "when": {
+        "down": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_rail_bottom",
+        "y": 270
+      },
+      "when": {
+        "down": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left"
+      },
+      "when": {
+        "facing": "north",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_top"
+      },
+      "when": {
+        "facing": "north",
+        "left": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_top",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_top",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_top",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_bottom"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_bottom",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_bottom",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_left_bottom",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west",
+        "left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right"
+      },
+      "when": {
+        "facing": "north",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_top"
+      },
+      "when": {
+        "facing": "north",
+        "right": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_top",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_top",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_top",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "false",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_bottom"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_bottom",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_bottom",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/grand_bookcase_post_right_bottom",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west",
+        "right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_0"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_0",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_0",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_0",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_1"
+      },
+      "when": {
+        "facing": "north",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_1",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_1",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_1",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_2"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_2",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_2",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_2",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true",
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_3"
+      },
+      "when": {
+        "facing": "north",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_3",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_3",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_3",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_4"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_4",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_4",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_4",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_5"
+      },
+      "when": {
+        "facing": "north",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_5",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_5",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_5",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_6"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_6",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_6",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_6",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west",
+        "left": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_7"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_7",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_7",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_7",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_8"
+      },
+      "when": {
+        "down": "true",
+        "facing": "north",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_8",
+        "y": 90
+      },
+      "when": {
+        "down": "true",
+        "facing": "east",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_8",
+        "y": 180
+      },
+      "when": {
+        "down": "true",
+        "facing": "south",
+        "right": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/library_cabinet_8",
+        "y": 270
+      },
+      "when": {
+        "down": "true",
+        "facing": "west",
+        "right": "true"
+      }
+    }
+  ]
+}

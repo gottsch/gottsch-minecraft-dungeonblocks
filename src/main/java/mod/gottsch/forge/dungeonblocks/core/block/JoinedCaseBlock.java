@@ -34,11 +34,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 
 /**
- * A full block of a tall wooden case, as the {@link GrandBookcaseBlock} is. Cases
- * of one kind facing the same way join into one piece of furniture: what they hold runs on from block to
- * block, and the frame is drawn only round the outside, with a cornice along the top, a plinth along
- * the bottom and an upright at each end. The kinds share the frame's models, so side by side their
- * cornices and plinths line up.
+ * A full block of a tall wooden case, as the {@link GrandBookcaseBlock} and {@link LibraryCabinetBlock}
+ * are. Cases of any kind facing the same way join into one piece of furniture: the frame is drawn only
+ * round the outside, with a cornice along the top, a plinth along the bottom and an upright at each
+ * end. The kinds share the frame's models.
  *
  * <p>LEFT, RIGHT, UP and DOWN are true where the case carries on, left and right as seen from in
  * front. They follow the neighbours in {@code updateShape}, which looks only at the neighbour it is
@@ -94,7 +93,7 @@ public abstract class JoinedCaseBlock extends Block {
         }
         BooleanProperty property = side == Direction.UP ? UP : side == Direction.DOWN ? DOWN
                 : side == facing.getClockWise() ? LEFT : RIGHT;
-        return state.setValue(property, neighbour.is(this) && neighbour.getValue(FACING) == facing);
+        return state.setValue(property, neighbour.getBlock() instanceof JoinedCaseBlock && neighbour.getValue(FACING) == facing);
     }
 
     @Override

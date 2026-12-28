@@ -143,11 +143,17 @@ public class ItemModelsProvider extends ItemModelProvider {
 		ModBlocks.CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
 		ModBlocks.THREADBARE_CARPETS.keySet().forEach(b -> withExistingParent(ModBlocks.MAP.get(b), modLoc("block/" + b.getId().getPath() + "_inventory")));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.GRAND_BOOKCASE), modLoc("block/grand_bookcase_inventory"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.LIBRARY_CABINET), modLoc("block/library_cabinet_inventory"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.BOOK_COFFER), modLoc("block/book_coffer_inventory"));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.DISPLAY_CASE));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.SCROLL_RACK), modLoc("block/scroll_rack_item"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.DARK_OAK_PANELLING), modLoc("block/dark_oak_panelling_single"));
+		blockItemParent(ModBlocks.MAP.get(ModBlocks.DARK_OAK_COFFERED_CEILING));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.SPRUCE_PARQUET), modLoc("block/spruce_parquet_4"));
-		ModBlocks.DESKS.forEach(desk -> withExistingParent(desk.block().getId().getPath(), modLoc("block/" + desk.block().getId().getPath() + "_single")));
+		ModBlocks.DESKS.forEach(desk -> withExistingParent(desk.block().getId().getPath(), modLoc("block/" + desk.block().getId().getPath() + "_inventory")));
 		// taller than a block, so drawn a little smaller and lower to fit its slot
+		ModBlocks.ARMCHAIRS.forEach(chair -> withExistingParent(chair.block().getId().getPath(), modLoc("block/" + chair.block().getId().getPath() + "_inventory")));
+		ModBlocks.SIDE_TABLES.forEach(table -> withExistingParent(table.block().getId().getPath(), modLoc("block/" + table.block().getId().getPath() + "_inventory")));
 		ModBlocks.CHAIRS.forEach(chair -> withExistingParent(chair.block().getId().getPath(), modLoc("block/" + chair.block().getId().getPath()))
 				.transforms().transform(ItemDisplayContext.GUI).rotation(30, 225, 0).translation(0, -1, 0).scale(0.55F).end().end());
 		blockItemParent(ModBlocks.MAP.get(ModBlocks.EPITAPH_PLAQUE));
@@ -322,6 +328,7 @@ public class ItemModelsProvider extends ItemModelProvider {
 				modLoc("block/" + shelf.block().getId().getPath() + "_empty_left")));
 		// the largest size, though a placed one starts small; the huge candle whole, shrunk to fit
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.LARGE_CANDLE), modLoc("block/large_candle_large"));
+		withExistingParent(ModBlocks.MAP.get(ModBlocks.STANDING_CANDELABRA), modLoc("block/standing_candelabra_item"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.HUGE_CANDLE), modLoc("block/huge_candle_item"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.CANDLE_CLUSTER), modLoc("block/candle_cluster"));
 		withExistingParent(ModBlocks.MAP.get(ModBlocks.SKULL_CANDLE), modLoc("block/skull_candle_floor"));

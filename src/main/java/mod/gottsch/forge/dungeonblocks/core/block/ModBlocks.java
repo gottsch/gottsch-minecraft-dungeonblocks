@@ -620,6 +620,19 @@ public class ModBlocks {
     public static final RegistryObject<Block> GRAND_BOOKCASE = Registration.BLOCKS.register("grand_bookcase",
             () -> new GrandBookcaseBlock(Properties.copy(Blocks.BOOKSHELF)));
 
+    // A cupboard that joins into a wall of Grand Bookcases and holds what a chest does
+    // (textures: tools/gen_cabinet_textures.py). The barrel's properties.
+    public static final RegistryObject<Block> LIBRARY_CABINET = Registration.BLOCKS.register("library_cabinet",
+            () -> new LibraryCabinetBlock(Properties.copy(Blocks.BARREL)));
+
+    // A low iron-bound chest for books, with the cabinet's strength (model: blockbench/book_coffer.bbmodel).
+    public static final RegistryObject<Block> BOOK_COFFER = Registration.BLOCKS.register("book_coffer",
+            () -> new BookCofferBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
+
+    // A glass-topped case that shows one thing, as a pedestal does (model: blockbench/display_case.bbmodel).
+    public static final RegistryObject<Block> DISPLAY_CASE = Registration.BLOCKS.register("display_case",
+            () -> new DisplayCaseBlock(Properties.copy(Blocks.BARREL).noOcclusion()));
+
     // An open rack that holds twelve of the mod's scrolls (model: blockbench/scroll_rack.bbmodel;
     // the scrolls' texture: tools/gen_scroll_rack_textures.py). The bookshelf's properties.
     public static final RegistryObject<Block> SCROLL_RACK = Registration.BLOCKS.register("scroll_rack",
@@ -629,6 +642,11 @@ public class ModBlocks {
     // (textures: tools/gen_panelling_textures.py)
     public static final RegistryObject<Block> DARK_OAK_PANELLING = Registration.BLOCKS.register("dark_oak_panelling",
             () -> new PanellingBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
+
+    // A ceiling of sunk panels, one to a block, between beams that run on from block to block
+    // (texture: tools/gen_ceiling_textures.py)
+    public static final RegistryObject<Block> DARK_OAK_COFFERED_CEILING = Registration.BLOCKS.register("dark_oak_coffered_ceiling",
+            () -> new Block(Properties.copy(Blocks.DARK_OAK_PLANKS)));
 
     // A herringbone floor in spruce, to show round the carpet and set off the dark oak furniture
     // (textures: tools/gen_parquet_textures.py)
@@ -650,6 +668,18 @@ public class ModBlocks {
         return block;
     }
 
+    // Small tables with a drawer that holds things (SideTableBlock). Their planks' properties.
+    public static final List<WoodFurniture> SIDE_TABLES = new ArrayList<>();
+    public static final RegistryObject<Block> DARK_OAK_SIDE_TABLE = sideTable("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+    public static final RegistryObject<Block> SPRUCE_SIDE_TABLE = sideTable("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+
+    private static RegistryObject<Block> sideTable(String wood, Block planks, Block slab) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_side_table",
+                () -> new SideTableBlock(Properties.copy(planks).noOcclusion()));
+        SIDE_TABLES.add(new WoodFurniture(block, wood, planks, slab));
+        return block;
+    }
+
     // High-backed chairs to go with the desks, which can be sat on (ChairBlock).
     public static final List<WoodFurniture> CHAIRS = new ArrayList<>();
     public static final RegistryObject<Block> DARK_OAK_CHAIR = chair("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
@@ -659,6 +689,18 @@ public class ModBlocks {
         RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_chair",
                 () -> new ChairBlock(Properties.copy(planks).noOcclusion()));
         CHAIRS.add(new WoodFurniture(block, wood, planks, slab));
+        return block;
+    }
+
+    // Leather armchairs, which join side by side into a settee (ArmchairBlock).
+    public static final List<WoodFurniture> ARMCHAIRS = new ArrayList<>();
+    public static final RegistryObject<Block> DARK_OAK_ARMCHAIR = armchair("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+    public static final RegistryObject<Block> SPRUCE_ARMCHAIR = armchair("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+
+    private static RegistryObject<Block> armchair(String wood, Block planks, Block slab) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_armchair",
+                () -> new ArmchairBlock(Properties.copy(planks).noOcclusion()));
+        ARMCHAIRS.add(new WoodFurniture(block, wood, planks, slab));
         return block;
     }
 
@@ -1248,6 +1290,10 @@ public class ModBlocks {
             () -> new SkullCandleBlock(candleProperties().sound(SoundType.BONE_BLOCK).lightLevel(SkullCandleBlock.LIGHT_EMISSION)));
     public static final RegistryObject<Block> BLACK_SKULL_CANDLE = Registration.BLOCKS.register("black_skull_candle",
             () -> new SkullCandleBlock(candleProperties().sound(SoundType.BONE_BLOCK).lightLevel(SkullCandleBlock.LIGHT_EMISSION)));
+    // A brass floor candelabra, two blocks tall, with the chandeliers' strength and sound.
+    public static final RegistryObject<Block> STANDING_CANDELABRA = Registration.BLOCKS.register("standing_candelabra",
+            () -> new StandingCandelabraBlock(Properties.of().mapColor(MapColor.GOLD).strength(3.5F).sound(SoundType.LANTERN)
+                    .lightLevel(HugeCandleBlock.LIGHT_EMISSION).noOcclusion().pushReaction(PushReaction.DESTROY)));
     // An iron wheel of candles hung from the ceiling. The dungeon lantern's strength and sound, but
     // like the sconces it needs no tool to take down.
     public static final RegistryObject<Block> CHANDELIER = Registration.BLOCKS.register("chandelier",
