@@ -54,6 +54,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Dungeon doors** — an axe now breaks the wooden dungeon doors faster than a bare hand, as it does vanilla's doors.
+- **Swinging Chains in saved structures** — a chain that was still swinging when its structure was saved could ignore every bump once placed in a newer world, and hours later swing by itself. It now hangs settled and swings when bumped.
 
 ## [3.2.0] - 2026-11-08
 
