@@ -947,6 +947,9 @@ public class Recipes extends RecipeProvider {
 			tapestry(recipe, ModBlocks.HUNT_TAPESTRY, ModBlocks.WORN_HUNT_TAPESTRY, Items.GREEN_DYE);
 			tapestry(recipe, ModBlocks.NECROMANCER_TAPESTRY, ModBlocks.WORN_NECROMANCER_TAPESTRY, Items.PURPLE_DYE);
 			tapestry(recipe, ModBlocks.SUMMONING_TAPESTRY, ModBlocks.WORN_SUMMONING_TAPESTRY, Items.BLACK_DYE);
+			tapestry(recipe, ModBlocks.CELESTIAL_TAPESTRY, ModBlocks.WORN_CELESTIAL_TAPESTRY, Items.BLUE_DYE);
+			tapestry(recipe, ModBlocks.TREE_OF_LIFE_TAPESTRY, ModBlocks.WORN_TREE_OF_LIFE_TAPESTRY, Items.LIME_DYE);
+			tapestry(recipe, ModBlocks.SHADOW_KING_TAPESTRY, ModBlocks.WORN_SHADOW_KING_TAPESTRY, Items.GRAY_DYE);
 			fresco(recipe, ModBlocks.PEACOCK_FRESCO, ModBlocks.FADED_PEACOCK_FRESCO, Items.BLUE_DYE, Items.GREEN_DYE);
 			fresco(recipe, ModBlocks.LICH_FRESCO, ModBlocks.FADED_LICH_FRESCO, Items.PURPLE_DYE, Items.LIME_DYE);
 			fresco(recipe, ModBlocks.MUMMY_FRESCO, ModBlocks.FADED_MUMMY_FRESCO, Items.YELLOW_DYE, Items.BLUE_DYE);

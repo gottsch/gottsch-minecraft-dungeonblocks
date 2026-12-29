@@ -102,12 +102,12 @@ public class ModBlockLootTables extends BlockLootSubProvider {
                 // above - so the blanket dropSelf below gave two doors for every one broken.
                 add(b, createDoorTable(b));
             } else if (b instanceof TapestryBlock) {
-                // twelve parts, one item: the bottom-left part carries the drop, and losing any part
+                // many parts, one item: the bottom-left part carries the drop, and losing any part
                 // takes down the rest, so a tapestry yields exactly one whichever part is broken
                 add(b, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(b).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
                                 .setProperties(StatePropertiesPredicate.Builder.properties()
-                                        .hasProperty(TapestryBlock.COLUMN, 0).hasProperty(TapestryBlock.ROW, 0))))
+                                        .hasProperty(((TapestryBlock) b).columns(), 0).hasProperty(TapestryBlock.ROW, 0))))
                         .when(ExplosionCondition.survivesExplosion())));
             } else if (b instanceof RubbleScatterBlock) {
                 // one for each stage laid, as vanilla's pink petals give back one per petal

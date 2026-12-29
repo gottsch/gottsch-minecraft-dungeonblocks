@@ -1506,6 +1506,13 @@ public class ModBlocks {
     public static final RegistryObject<Block> WORN_NECROMANCER_TAPESTRY = tapestry("worn_necromancer_tapestry");
     public static final RegistryObject<Block> SUMMONING_TAPESTRY = tapestry("summoning_tapestry");
     public static final RegistryObject<Block> WORN_SUMMONING_TAPESTRY = tapestry("worn_summoning_tapestry");
+    // and three wide, for a narrower wall
+    public static final RegistryObject<Block> CELESTIAL_TAPESTRY = squareTapestry("celestial_tapestry");
+    public static final RegistryObject<Block> WORN_CELESTIAL_TAPESTRY = squareTapestry("worn_celestial_tapestry");
+    public static final RegistryObject<Block> TREE_OF_LIFE_TAPESTRY = squareTapestry("tree_of_life_tapestry");
+    public static final RegistryObject<Block> WORN_TREE_OF_LIFE_TAPESTRY = squareTapestry("worn_tree_of_life_tapestry");
+    public static final RegistryObject<Block> SHADOW_KING_TAPESTRY = squareTapestry("shadow_king_tapestry");
+    public static final RegistryObject<Block> WORN_SHADOW_KING_TAPESTRY = squareTapestry("worn_shadow_king_tapestry");
 
     // Frescoes: scenes painted on plaster flush with a wall, 4 wide and 3 tall, fresh and faded
     // (textures: tools/gen_fresco_textures.py). Placed and dropped as the tapestries are. Plaster:
@@ -1529,11 +1536,22 @@ public class ModBlocks {
     }
 
     private static RegistryObject<Block> tapestry(String name) {
-        RegistryObject<Block> block = Registration.BLOCKS.register(name,
-                () -> new TapestryBlock(Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.8F).sound(SoundType.WOOL)
-                        .noCollission().noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+        return tapestry(name, () -> new TapestryBlock(tapestryProperties()));
+    }
+
+    private static RegistryObject<Block> squareTapestry(String name) {
+        return tapestry(name, () -> new SquareTapestryBlock(tapestryProperties()));
+    }
+
+    private static RegistryObject<Block> tapestry(String name, Supplier<Block> tapestry) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(name, tapestry);
         TAPESTRIES.add(block);
         return block;
+    }
+
+    private static Properties tapestryProperties() {
+        return Properties.of().mapColor(MapColor.COLOR_BLUE).strength(0.8F).sound(SoundType.WOOL)
+                .noCollission().noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY);
     }
 
     // Crumbling floors: a stone with faint cracks that gives way when stepped on, spreading through

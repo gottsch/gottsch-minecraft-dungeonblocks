@@ -113,6 +113,12 @@
     "dungeonblocks:necromancer_tapestry",
     "dungeonblocks:worn_necromancer_tapestry",
     "dungeonblocks:summoning_tapestry",
-    "dungeonblocks:worn_summoning_tapestry"
+    "dungeonblocks:worn_summoning_tapestry",
+    "dungeonblocks:celestial_tapestry",
+    "dungeonblocks:worn_celestial_tapestry",
+    "dungeonblocks:tree_of_life_tapestry",
+    "dungeonblocks:worn_tree_of_life_tapestry",
+    "dungeonblocks:shadow_king_tapestry",
+    "dungeonblocks:worn_shadow_king_tapestry"
   ]
 }

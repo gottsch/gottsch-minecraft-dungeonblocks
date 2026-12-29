@@ -6,8 +6,10 @@ Generates the tapestry textures, a pristine and a worn one per scene:
                                     necromancer is 128x96). The border, fringe, weave and wear are
                                     laid out on the 64x48 grid and scale with the image; the models
                                     take UVs as fractions of the sprite, so any size fits them.
+                                    A 3x3 tapestry (SquareTapestryBlock) is 48 wide on that grid;
+                                    its scenes are square_tapestry_scenes.py's, at 96x96.
     block/worn_<scene>_tapestry
-    item/<scene>_tapestry, item/worn_<scene>_tapestry   16x16 icons: the scene shrunk, 4:3 kept
+    item/<scene>_tapestry, item/worn_<scene>_tapestry   16x16 icons: the scene shrunk, its shape kept
 
 TapestryBlock's part models each take their 16x16 window of the one sprite, so the scene is drawn
 whole, here, and never sliced by hand. Generated PNGs are overwritten on every run: fix this
@@ -38,6 +40,8 @@ the rod, stays whole.
 import random
 
 from PIL import Image, ImageDraw
+
+from square_tapestry_scenes import celestial_scene, shadow_king_scene, tree_of_life_scene
 
 BLOCK = "src/main/resources/assets/dungeonblocks/textures/block/"
 ITEM = "src/main/resources/assets/dungeonblocks/textures/item/"
@@ -577,15 +581,16 @@ def border(img):
     """A woven border: an ochre band, dark-edged, with a diamond every 4 texels. Drawn on the
     64x48 grid and scaled up with the image, so every tapestry's border matches."""
     w, h = img.size
-    k = w // W
+    k = h // H
+    wide = w // k  # 64, or 48 on a square one
     d = ImageDraw.Draw(img)
-    bands = [(0, 0, W - 1, 2), (0, 42, W - 1, 44), (0, 3, 2, 41), (61, 3, 63, 41)]
+    bands = [(0, 0, wide - 1, 2), (0, 42, wide - 1, 44), (0, 3, 2, 41), (wide - 3, 3, wide - 1, 41)]
     for x0, y0, x1, y1 in bands:
         d.rectangle((x0 * k, y0 * k, (x1 + 1) * k - 1, (y1 + 1) * k - 1), fill=GOLD)
-    d.rectangle((2 * k, 2 * k, 62 * k - 1, 43 * k - 1), outline=GOLD_D, width=k)     # the inner edge
-    light = [(x, y) for x in range(W) for y in list(range(0, 3)) + list(range(42, 45))
+    d.rectangle((2 * k, 2 * k, (wide - 2) * k - 1, 43 * k - 1), outline=GOLD_D, width=k)     # the inner edge
+    light = [(x, y) for x in range(wide) for y in list(range(0, 3)) + list(range(42, 45))
              if (x + (y % 3)) % 4 == 0 and y % 3 == 1]
-    light += [(x, y) for y in range(3, 42) for x in (1, 62) if y % 4 == 1]
+    light += [(x, y) for y in range(3, 42) for x in (1, wide - 2) if y % 4 == 1]
     for x, y in light:
         d.rectangle((x * k, y * k, (x + 1) * k - 1, (y + 1) * k - 1), fill=GOLD_L)
 
@@ -593,9 +598,9 @@ def border(img):
 def fringe(img, rnd, missing=0.0):
     """Tassels every other column, hanging 2-3 rows (of the 64x48 grid). `missing`: the share gone
     from a worn hem."""
-    k = img.size[0] // W
+    k = img.size[1] // H
     d = ImageDraw.Draw(img)
-    for x in range(1, W - 1, 2):
+    for x in range(1, img.size[0] // k - 1, 2):
         if rnd.random() < missing:
             continue
         length = rnd.choice((2, 3, 3))
@@ -622,7 +627,7 @@ def worn(img, fig, rnd):
     out = img.copy()
     px = out.load()
     w, h = out.size
-    k = w // W
+    k = h // H
     # grime: coarse noise upsampled, heavier toward the bottom
     grid = [[rnd.random() for _ in range(9)] for _ in range(7)]
     for y in range(h):
@@ -660,7 +665,7 @@ def worn(img, fig, rnd):
     for x in range(w):
         for y in range(45 * k, h):
             px[x, y] = CLEAR
-    for x in range(W):
+    for x in range(w // k):
         if rnd.random() < 0.25:
             depth = 2 if rnd.random() < 0.4 else 1
             for y in range((45 - depth) * k, 45 * k):
@@ -676,18 +681,19 @@ def worn(img, fig, rnd):
 
 
 def icon(img):
-    """The whole cloth at 16x12, box-filtered so the weave averages out, with a rod pixel row on top
+    """The whole cloth at 16x12, or 12x12 for a square one, box-filtered so the weave averages out, with a rod pixel row on top
     - a flat item icon; the block texture as an item sprite would be squashed square."""
     out = Image.new("RGBA", (16, 16), CLEAR)
-    small = img.resize((16, 12), Image.BOX)
-    out.alpha_composite(small, (0, 3))
-    for x in range(16):
+    wide = 12 * img.size[0] // img.size[1]
+    out.alpha_composite(img.resize((wide, 12), Image.BOX), ((16 - wide) // 2, 3))
+    for x in range(max(0, 7 - wide // 2), min(16, 9 + wide // 2)):
         out.putpixel((x, 2), (74, 52, 32, 255))
     return out
 
 
 SCENES = {"dragon": dragon_scene, "hunt": hunt_scene, "necromancer": necromancer_scene,
-          "summoning": summoning_scene}
+          "summoning": summoning_scene, "celestial": celestial_scene, "tree_of_life": tree_of_life_scene,
+          "shadow_king": shadow_king_scene}
 
 
 def main():

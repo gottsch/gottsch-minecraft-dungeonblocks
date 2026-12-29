@@ -65,7 +65,7 @@ public class LanguageGen extends LanguageProvider {
                 return;
             }
             String s = k.getId().getPath().replace("_block", "").replace("_", " ").trim();
-            s = WordUtils.capitalizeFully(s);
+            s = WordUtils.capitalizeFully(s).replace(" Of ", " of ");
             add(k.get(), s);
         });
 

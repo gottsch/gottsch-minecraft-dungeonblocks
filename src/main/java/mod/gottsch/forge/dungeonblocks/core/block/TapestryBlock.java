@@ -53,6 +53,8 @@ import java.util.Map;
  * rest hangs down and to the sides. Every part needs its space free and a wall behind it, or none of
  * it is placed. Losing any part - or the wall behind one - takes down the lot; only the bottom-left
  * part drops the item. Cloth: no collision, and no tool needed.
+ *
+ * <p>A {@link SquareTapestryBlock} is the same but three blocks wide.
  */
 public class TapestryBlock extends HorizontalDirectionalBlock {
     public static final int WIDTH = 4;
@@ -71,12 +73,22 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
 
     public TapestryBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(COLUMN, 0).setValue(ROW, 0));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(columns(), 0).setValue(ROW, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, COLUMN, ROW);
+        builder.add(FACING, columns(), ROW);
+    }
+
+    /** How many blocks wide the cloth is; it is always HEIGHT tall. */
+    public int width() {
+        return WIDTH;
+    }
+
+    /** The "column" property, 0 to {@link #width()} - 1. Read while the block is still being built. */
+    public IntegerProperty columns() {
+        return COLUMN;
     }
 
     @Override
@@ -95,8 +107,8 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
     }
 
     /** The bottom-left part's position, from any part's. */
-    private static BlockPos origin(BlockPos pos, BlockState state) {
-        return pos.relative(right(state.getValue(FACING)), -state.getValue(COLUMN)).below(state.getValue(ROW));
+    private BlockPos origin(BlockPos pos, BlockState state) {
+        return pos.relative(right(state.getValue(FACING)), -state.getValue(columns())).below(state.getValue(ROW));
     }
 
     private static boolean hasWall(LevelReader level, BlockPos pos, Direction facing) {
@@ -113,9 +125,9 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
         }
         Level level = context.getLevel();
         BlockState state = defaultBlockState().setValue(FACING, facing)
-                .setValue(COLUMN, PLACED_COLUMN).setValue(ROW, HEIGHT - 1);
+                .setValue(columns(), PLACED_COLUMN).setValue(ROW, HEIGHT - 1);
         BlockPos origin = origin(context.getClickedPos(), state);
-        for (int c = 0; c < WIDTH; c++) {
+        for (int c = 0; c < width(); c++) {
             for (int r = 0; r < HEIGHT; r++) {
                 BlockPos p = origin.relative(right(facing), c).above(r);
                 if (level.isOutsideBuildHeight(p) || !level.getBlockState(p).canBeReplaced(context)
@@ -132,11 +144,11 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         BlockPos origin = origin(pos, state);
         Direction right = right(state.getValue(FACING));
-        for (int c = 0; c < WIDTH; c++) {
+        for (int c = 0; c < width(); c++) {
             for (int r = 0; r < HEIGHT; r++) {
                 BlockPos p = origin.relative(right, c).above(r);
                 if (!p.equals(pos)) {
-                    level.setBlock(p, state.setValue(COLUMN, c).setValue(ROW, r), Block.UPDATE_ALL);
+                    level.setBlock(p, state.setValue(columns(), c).setValue(ROW, r), Block.UPDATE_ALL);
                 }
             }
         }
@@ -153,7 +165,7 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
         if (direction == facing.getOpposite()) {
             return hasWall(level, pos, facing) ? state : Blocks.AIR.defaultBlockState();
         }
-        int c = state.getValue(COLUMN);
+        int c = state.getValue(columns());
         int r = state.getValue(ROW);
         int dc = direction == right(facing) ? 1 : direction == right(facing).getOpposite() ? -1 : 0;
         int dr = direction == Direction.UP ? 1 : direction == Direction.DOWN ? -1 : 0;
@@ -162,11 +174,11 @@ public class TapestryBlock extends HorizontalDirectionalBlock {
         }
         int nc = c + dc;
         int nr = r + dr;
-        if (nc < 0 || nc >= WIDTH || nr < 0 || nr >= HEIGHT) {
+        if (nc < 0 || nc >= width() || nr < 0 || nr >= HEIGHT) {
             return state;
         }
         boolean held = neighbour.is(this) && neighbour.getValue(FACING) == facing
-                && neighbour.getValue(COLUMN) == nc && neighbour.getValue(ROW) == nr;
+                && neighbour.getValue(columns()) == nc && neighbour.getValue(ROW) == nr;
         return held ? state : Blocks.AIR.defaultBlockState();
     }
 

@@ -758,16 +758,18 @@ public class ModBlockStateProvider extends BlockStateProvider {
         });
 
         // skull pike: one model per half
-        // tapestries: a model per part, each the cloth's 16x16 window of the one 64x48 texture, a
+        // tapestries: a model per part, each the cloth's 16x16 window of the one texture, a
         // plane hanging from the rod's centreline, 1px off the wall; the top row carries the rod, flush
         // against the wall, which runs 1px past each end.
         // Authored facing north, the wall to the south; column 0 is the east end, the viewer's left.
         ModBlocks.TAPESTRIES.forEach(block -> {
             String name = block.getId().getPath();
-            ModelFile[][] parts = new ModelFile[TapestryBlock.WIDTH][TapestryBlock.HEIGHT];
+            TapestryBlock tapestry = (TapestryBlock) block.get();
+            int width = tapestry.width();
+            ModelFile[][] parts = new ModelFile[width][TapestryBlock.HEIGHT];
             float rowV = 16F / TapestryBlock.HEIGHT;
-            float colU = 16F / TapestryBlock.WIDTH;
-            for (int c = 0; c < TapestryBlock.WIDTH; c++) {
+            float colU = 16F / width;
+            for (int c = 0; c < width; c++) {
                 for (int r = 0; r < TapestryBlock.HEIGHT; r++) {
                     float v0 = (TapestryBlock.HEIGHT - 1 - r) * rowV;
                     BlockModelBuilder model = models().withExistingParent(name + "_" + c + "_" + r, mcLoc("block/block"))
@@ -779,7 +781,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                             .face(Direction.SOUTH).uvs((c + 1) * colU, v0, c * colU, v0 + rowV).texture("#cloth").end()
                             .end();
                     if (r == TapestryBlock.HEIGHT - 1) {
-                        float x0 = c == TapestryBlock.WIDTH - 1 ? -1 : 0;
+                        float x0 = c == width - 1 ? -1 : 0;
                         float x1 = c == 0 ? 17 : 16;
                         model.element().from(x0, 14, 14).to(x1, 16, 16)
                                 .allFaces((dir, face) -> face.uvs(0, 0, dir.getAxis() == Direction.Axis.X ? 2 : 16, 2).texture("#rod"))
@@ -789,7 +791,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 }
             }
             getVariantBuilder(block.get()).forAllStates(state -> ConfiguredModel.builder()
-                    .modelFile(parts[state.getValue(TapestryBlock.COLUMN)][state.getValue(TapestryBlock.ROW)])
+                    .modelFile(parts[state.getValue(tapestry.columns())][state.getValue(TapestryBlock.ROW)])
                     .rotationY(yaw(state.getValue(TapestryBlock.FACING))).build());
         });
 
