@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dungeonblocks:block/grand_bookcase_top",
+    "side": "dungeonblocks:block/dark_oak_panelling_bottom"
+  }
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate the cinerary urn's entity texture and its shard texture.
+"""Generate the cinerary urns' entity textures (bone, terracotta and black glaze) and the shard
+textures the bone and black ones break into.
 
 Run from the repo root. Both PNGs are overwritten on every run, so change this
 script rather than the images.
@@ -11,7 +12,11 @@ and the steps between boxes carry the darker tones. The palette is the Catacombs
 bone palette, a little lighter for glazed ware, and it goes no darker than tufa's
 (86,80,68), the floor the skulls and femurs use.
 
-The shard is pot_shard.png through the pots' luminance recipe:
+The terracotta and black urns are the same urn in other palettes (PALETTES). On the black one the
+frieze is not cut darker but painted in terracotta, as on black-glazed ware, so it shows.
+
+A shard is pot_shard.png through the pots' luminance recipe (the terracotta urn breaks into plain
+pot_shard.png):
 base = luma * gain + lift, then a per-channel tint.
 """
 from pathlib import Path
@@ -27,6 +32,14 @@ INCISED = np.array((122.0, 114.0, 94.0))
 
 SHARD_GAIN, SHARD_LIFT = 1.45, 4.0
 SHARD_TINT = (1.08, 1.04, 0.91)
+
+# name: (body colour, darkest shade, frieze colour or None to cut it darker, shard file and recipe)
+PALETTES = {
+    "cinerary_urn": (BONE, SHADOW, None, ("bone_pot_shard", SHARD_GAIN, SHARD_LIFT, SHARD_TINT)),
+    "terracotta_cinerary_urn": (np.array((178.0, 104.0, 70.0)), np.array((70.0, 40.0, 28.0)), None, None),
+    "black_cinerary_urn": (np.array((66.0, 60.0, 57.0)), np.array((24.0, 22.0, 21.0)),
+                           np.array((176.0, 100.0, 64.0)), ("black_pot_shard", 0.42, 6.0, (1.0, 0.95, 0.92))),
+}
 
 # name: (u, v, width, height, depth, brightness at the top, at the bottom of the sides)
 BOXES = {
@@ -44,9 +57,9 @@ def grain(rng, shape):
     return 1.0 + rng.normal(0.0, 0.022, shape)
 
 
-def paint(tex, u, v, shades):
+def paint(tex, u, v, shades, base=BONE, shadow=SHADOW):
     h, w = shades.shape
-    rgb = np.clip(shades[..., None] * BONE, SHADOW, 255.0)
+    rgb = np.clip(shades[..., None] * base, shadow, 255.0)
     tex[v:v + h, u:u + w, :3] = rgb
     tex[v:v + h, u:u + w, 3] = 255
 
@@ -69,43 +82,53 @@ def cap(rng, w, d, inner, level):
     return shades
 
 
-def frieze(shades, w):
+def frieze_mask(h, w):
     """An incised line round the shoulder with a row of dashes under it. Whole-pixel strokes."""
-    shades[1, :] = np.minimum(shades[1, :], INCISED[0] / BONE[0])
+    mask = np.zeros((h, w), dtype=bool)
+    mask[1, :] = True
     for x in range(w):
         if x % 4 in (1, 2):
-            shades[2, x] = min(shades[2, x], INCISED[0] / BONE[0])
+            mask[2, x] = True
+    return mask
 
 
-def urn():
+def urn(name):
+    base, shadow, band, _ = PALETTES[name]
     rng = np.random.default_rng(1101)
     tex = np.zeros((64, 64, 4))
     # the width of the box standing on each visible top: the neck on the shoulder, the knob on the lid
     inner = {"shoulder": 4, "lid": 2}
-    for name, (u, v, w, h, d, top, bottom) in BOXES.items():
-        paint(tex, u + d, v, cap(rng, w, d, inner.get(name, 0), top))
+    for box, (u, v, w, h, d, top, bottom) in BOXES.items():
+        paint(tex, u + d, v, cap(rng, w, d, inner.get(box, 0), top), base, shadow)
         # the underside, which only shows when the urn is on its side or seen from below
-        paint(tex, u + d + w, v, np.full((d, w), 0.56) * grain(rng, (d, w)))
+        paint(tex, u + d + w, v, np.full((d, w), 0.56) * grain(rng, (d, w)), base, shadow)
         x = u
         for face_w in (d, w, d, w):
             shades = side(rng, face_w, h, top, bottom)
-            if name == "shoulder":
-                frieze(shades, face_w)
-            paint(tex, x, v + d, shades)
+            mask = frieze_mask(h, face_w) if box == "shoulder" else None
+            if mask is not None and band is None:
+                shades[mask] = np.minimum(shades[mask], INCISED[0] / BONE[0])
+            paint(tex, x, v + d, shades, base, shadow)
+            if mask is not None and band is not None:
+                lit = shades / np.maximum(shades.mean(), 1e-6)
+                for yy, xx in zip(*np.nonzero(mask)):
+                    tex[v + d + yy, x + xx, :3] = np.clip(band * lit[yy, xx], 0.0, 255.0)
             x += face_w
-    Image.fromarray(np.round(tex).astype(np.uint8), "RGBA").save(ENTITY / "cinerary_urn.png")
+    Image.fromarray(np.round(tex).astype(np.uint8), "RGBA").save(ENTITY / (name + ".png"))
 
 
-def shard():
+def shard(out_name, gain, lift, tints):
     src = np.array(Image.open(ENTITY / "pot_shard.png").convert("RGBA"), dtype=float)
     luma = src[..., 0] * 0.299 + src[..., 1] * 0.587 + src[..., 2] * 0.114
-    base = luma * SHARD_GAIN + SHARD_LIFT
+    base = luma * gain + lift
     out = src.copy()
-    for c, tint in enumerate(SHARD_TINT):
+    for c, tint in enumerate(tints):
         out[..., c] = np.clip(base * tint, 0.0, 255.0)
-    Image.fromarray(np.round(out).astype(np.uint8), "RGBA").save(ENTITY / "bone_pot_shard.png")
+    Image.fromarray(np.round(out).astype(np.uint8), "RGBA").save(ENTITY / (out_name + ".png"))
 
 
 if __name__ == "__main__":
-    urn()
-    shard()
+    for urn_name, (_, _, _, shard_recipe) in PALETTES.items():
+        urn(urn_name)
+        if shard_recipe:
+            shard(*shard_recipe)

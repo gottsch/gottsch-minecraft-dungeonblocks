@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": [
+    {
+      "item": "minecraft:tuff"
+    },
+    {
+      "item": "dungeonblocks:hewn_tufa"
+    }
+  ],
+  "result": "dungeonblocks:opus_reticulatum"
+}

@@ -48,7 +48,8 @@ public class LanguageGen extends LanguageProvider {
             ModBlocks.ROOTS_BODY,
             ModBlocks.ORC_BANNER,
             ModBlocks.TATTERED_ORC_BANNER,
-            ModBlocks.BLOODSTAINED_ORC_BANNER);
+            ModBlocks.BLOODSTAINED_ORC_BANNER,
+            ModBlocks.CHI_RHO_PLAQUE);
 
     @Override
     protected void addTranslations() {
@@ -64,7 +65,7 @@ public class LanguageGen extends LanguageProvider {
                 return;
             }
             String s = k.getId().getPath().replace("_block", "").replace("_", " ").trim();
-            s = WordUtils.capitalizeFully(s);
+            s = WordUtils.capitalizeFully(s).replace(" Of ", " of ");
             add(k.get(), s);
         });
 
@@ -74,6 +75,8 @@ public class LanguageGen extends LanguageProvider {
         add(ModBlocks.ORC_BANNER.get(), "Orc War Banner");
         add(ModBlocks.TATTERED_ORC_BANNER.get(), "Tattered Orc War Banner");
         add(ModBlocks.BLOODSTAINED_ORC_BANNER.get(), "Bloodstained Orc War Banner");
+        // the monogram is hyphenated
+        add(ModBlocks.CHI_RHO_PLAQUE.get(), "Chi-Rho Plaque");
 
         // the auto-name would be "Oak Cheval De Frise"; the word is hyphenated
         ModBlocks.CHEVALS_DE_FRISE.forEach(b -> add(b.get(), WordUtils.capitalizeFully(
@@ -93,6 +96,7 @@ public class LanguageGen extends LanguageProvider {
         add(ModEntityTypes.SKELETON_REMAINS.get(), "Skeleton Remains");
         add(ModItems.GIANT_CHAIN.get(), "Giant Chain");
         add(ModItems.MEDIUM_CHAIN.get(), "Medium Chain");
+        add(ModItems.GIANT_BONE_CHAIN.get(), "Giant Bone Chain");
         String chain = "message." + DungeonBlocks.MOD_ID + ".chain.";
         add(chain + "started", "Chain fixed. Use it on a second anchor to hang it");
         add(chain + "let_go", "Chain let go");
@@ -110,6 +114,7 @@ public class LanguageGen extends LanguageProvider {
                 .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                 .collect(Collectors.joining(" "))));
         add("entity." + DungeonBlocks.MOD_ID + ".tome", "Tome");
+        add("tooltip." + DungeonBlocks.MOD_ID + ".tome", "Sneak while placing to stand it upright");
         ModItems.SCROLLS.forEach((variant, item) -> add(item.get(), Arrays.stream(variant.id().split("_"))
                 .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
                 .collect(Collectors.joining(" "))));
@@ -168,6 +173,12 @@ public class LanguageGen extends LanguageProvider {
 
         add(ModItems.CINERARY_URN.get(), "Cinerary Urn");
         add("entity." + DungeonBlocks.MOD_ID + ".cinerary_urn", "Cinerary Urn");
+        add(ModItems.TERRACOTTA_CINERARY_URN.get(), "Terracotta Cinerary Urn");
+        add("entity." + DungeonBlocks.MOD_ID + ".terracotta_cinerary_urn", "Terracotta Cinerary Urn");
+        add(ModItems.BLACK_CINERARY_URN.get(), "Black Cinerary Urn");
+        add("entity." + DungeonBlocks.MOD_ID + ".black_cinerary_urn", "Black Cinerary Urn");
+        add(ModItems.AMPHORA.get(), "Amphora");
+        add("entity." + DungeonBlocks.MOD_ID + ".amphora", "Amphora");
 
         add("entity." + DungeonBlocks.MOD_ID + ".pot_shard", "Pot Shard");
 

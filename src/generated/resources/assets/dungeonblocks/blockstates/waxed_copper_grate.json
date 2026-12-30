@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "dungeonblocks:block/waxed_copper_grate"
+      "model": "dungeonblocks:block/copper_grate"
     }
   }
 }

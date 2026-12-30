@@ -1,0 +1,7 @@
+{
+  "parent": "dungeonblocks:block/template_bookcase_books_5",
+  "textures": {
+    "books": "dungeonblocks:block/grand_bookcase_2_1",
+    "particle": "dungeonblocks:block/grand_bookcase_top"
+  }
+}

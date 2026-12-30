@@ -1,0 +1,188 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#wood"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            7.0
+          ]
+        },
+        "south": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            7.0
+          ]
+        }
+      },
+      "from": [
+        4,
+        11,
+        2
+      ],
+      "to": [
+        8,
+        14,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            1.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            7.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        11,
+        4
+      ],
+      "to": [
+        3,
+        14,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#leg",
+          "uv": [
+            6.0,
+            6.0,
+            9.0,
+            9.0
+          ]
+        },
+        "east": {
+          "texture": "#leg",
+          "uv": [
+            6.0,
+            2.0,
+            9.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#leg",
+          "uv": [
+            6.0,
+            2.0,
+            9.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#leg",
+          "uv": [
+            6.0,
+            2.0,
+            9.0,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#leg",
+          "uv": [
+            6.0,
+            2.0,
+            9.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        4,
+        14,
+        4
+      ]
+    }
+  ],
+  "textures": {
+    "leg": "minecraft:block/stripped_dark_oak_log",
+    "particle": "minecraft:block/dark_oak_planks",
+    "top": "dungeonblocks:block/dark_oak_desk_top",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

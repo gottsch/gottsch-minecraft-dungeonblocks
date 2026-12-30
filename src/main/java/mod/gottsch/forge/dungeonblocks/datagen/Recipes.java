@@ -32,6 +32,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import mod.gottsch.forge.dungeonblocks.core.entity.ScrollVariant;
+import mod.gottsch.forge.dungeonblocks.core.entity.TomeVariant;
 import mod.gottsch.forge.dungeonblocks.core.item.ModItems;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -376,6 +378,12 @@ public class Recipes extends RecipeProvider {
 					.save(recipe);
 
 			// chandelier: a row of candles on a row of iron, hung from a chain
+			// standing candelabra: its five candles on a gold stem
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.STANDING_CANDELABRA.get())
+					.pattern("kkk").pattern("kgk").pattern(" g ")
+					.define('k', ItemTags.CANDLES).define('g', Items.GOLD_INGOT)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_INGOT))
+					.save(recipe);
 			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.CHANDELIER.get())
 					.pattern(" c ")
 					.pattern("kkk")
@@ -460,6 +468,11 @@ public class Recipes extends RecipeProvider {
 					.requires(Items.CHAIN, 2)
 					.requires(Items.COAL)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.CHAIN))
+					.save(recipe);
+			// giant bone chain: four bone blocks, as the giant chain takes four chains; same anchors
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.GIANT_BONE_CHAIN.get())
+					.requires(Items.BONE_BLOCK, 4)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BONE_BLOCK))
 					.save(recipe);
 
 			// stained glass windows: red and blue panes leaded round an iron nugget, one window a pane;
@@ -592,6 +605,7 @@ public class Recipes extends RecipeProvider {
 			cutBricks(recipe, ModBlocks.HEWN_TUFA.get(), ModBlocks.MOSSY_HEWN_TUFA.get(), Map.of(
 					ModBlocks.LEFT_LARGE_TUFA_BRICK, ModBlocks.MOSSY_LEFT_LARGE_TUFA_BRICK,
 					ModBlocks.RIGHT_LARGE_TUFA_BRICK, ModBlocks.MOSSY_RIGHT_LARGE_TUFA_BRICK));
+			cutPiece(recipe, ModBlocks.HEWN_TUFA, ModBlocks.SQUARE_TUFA_BRICK, 1);
 			slabTable(recipe, ModBlocks.OSSUARY_BRICKS_SLAB_TABLE, ModBlocks.OSSUARY_BRICKS.get(), ModBlocks.OSSUARY_BRICKS.get());
 			// hewn tufa is cut from tuff, and the grave slabs from that
 			SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.TUFF), RecipeCategory.BUILDING_BLOCKS, ModBlocks.HEWN_TUFA.get())
@@ -661,6 +675,160 @@ public class Recipes extends RecipeProvider {
 					.requires(Items.BONE)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BONE))
 					.save(recipe);
+			// opus reticulatum: cut from tuff or hewn tufa
+			SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.TUFF, ModBlocks.HEWN_TUFA.get()), RecipeCategory.BUILDING_BLOCKS, ModBlocks.OPUS_RETICULATUM.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.TUFF))
+					.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, "opus_reticulatum_from_stonecutting"));
+			// roots: a thick root from four mangrove roots, and split into four gnarled roots and back
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.THICK_ROOT.get())
+					.pattern("rr").pattern("rr").define('r', Blocks.MANGROVE_ROOTS)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.MANGROVE_ROOTS))
+					.save(recipe);
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModBlocks.GNARLED_ROOT.get(), 4)
+					.requires(ModBlocks.THICK_ROOT.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.THICK_ROOT.get()))
+					.save(recipe);
+			ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.THICK_ROOT.get())
+					.pattern("rr").pattern("rr").define('r', ModBlocks.GNARLED_ROOT.get())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(ModBlocks.GNARLED_ROOT.get()))
+					.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, "thick_root_from_gnarled_root"));
+			// carpets: eight wool round a gold nugget, for the thread
+			ModBlocks.CARPETS.forEach((carpet, wool) -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, carpet.get(), 8)
+					.pattern("www").pattern("wgw").pattern("www")
+					.define('w', wool).define('g', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(wool))
+					.save(recipe));
+			// grand bookcase: bookshelves cased in wood. Slabs, since planks are the bookshelf's own recipe
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.bookcase().get(), 3)
+					.pattern("sss").pattern("bbb").pattern("sss")
+					.define('s', set.slab()).define('b', Blocks.BOOKSHELF)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.BOOKSHELF))
+					.save(recipe));
+			// desks: a leather top let into slabs, on plank pedestals; two, for a desk with both its ends
+			ModBlocks.DESKS.forEach(desk -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, desk.block().get(), 2)
+					.pattern("sls").pattern("p p").pattern("p p")
+					.define('s', desk.slab()).define('l', Items.LEATHER).define('p', desk.planks())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(desk.planks()))
+					.save(recipe));
+			// library tables: the desk's top on sticks for legs
+			ModBlocks.LIBRARY_TABLES.forEach(table -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, table.block().get(), 2)
+					.pattern("sls").pattern("t t")
+					.define('s', table.slab()).define('l', Items.LEATHER).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(table.planks()))
+					.save(recipe));
+			// gravel wears a carpet threadbare, as it fades a fresco
+			ModBlocks.THREADBARE_CARPETS.forEach((worn, carpet) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, worn.get())
+					.requires(carpet.get())
+					.requires(Blocks.GRAVEL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(carpet.get()))
+					.save(recipe));
+			// chairs: planks for the back and seat, a leather and two stick legs
+			ModBlocks.CHAIRS.forEach(chair -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, chair.block().get(), 2)
+					.pattern("p  ").pattern("plp").pattern("t t")
+					.define('p', chair.planks()).define('l', Items.LEATHER).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(chair.planks()))
+					.save(recipe));
+			ModBlocks.ARMCHAIRS.forEach(chair -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, chair.block().get())
+					.pattern("l l").pattern("lwl").pattern("p p")
+					.define('p', chair.planks()).define('l', Items.LEATHER).define('w', ItemTags.WOOL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.LEATHER))
+					.save(recipe));
+			// tomes: a book rebound, each with two things that suit its cover
+			tome(recipe, TomeVariant.OLD_BINDER, Items.BROWN_DYE, Items.STRING);
+			tome(recipe, TomeVariant.CRIMSON_MAGIC_BOOK, Items.RED_DYE, Items.GLOWSTONE_DUST);
+			tome(recipe, TomeVariant.GOLDEN_SKULL_TOME, Items.GOLD_INGOT, Items.BONE);
+			tome(recipe, TomeVariant.OCCULT_BIBLE, Items.BLACK_DYE, Items.CANDLE);
+			tome(recipe, TomeVariant.OMINOUS_MANUSCRIPT, Items.INK_SAC, Items.ROTTEN_FLESH);
+			tome(recipe, TomeVariant.TALL_LEATHER_TOME, Items.LEATHER, Items.GOLD_NUGGET);
+			// scrolls: paper, red dye for the ribbon and the seal, and a thing for what is written on it
+			scroll(recipe, ScrollVariant.FIRE, Items.BLAZE_POWDER);
+			scroll(recipe, ScrollVariant.HAUNTED, Items.SOUL_SAND);
+			scroll(recipe, ScrollVariant.HEALTH, Items.GLISTERING_MELON_SLICE);
+			scroll(recipe, ScrollVariant.HEARTS, Items.POPPY);
+			scroll(recipe, ScrollVariant.ORB, Items.ENDER_PEARL);
+			scroll(recipe, ScrollVariant.PLAIN, Items.INK_SAC);
+			scroll(recipe, ScrollVariant.RAIN, Items.WATER_BUCKET);
+			scroll(recipe, ScrollVariant.SKULL, Items.BONE);
+			scroll(recipe, ScrollVariant.STAR, Items.GLOWSTONE_DUST);
+			scroll(recipe, ScrollVariant.WIND, Items.FEATHER);
+			// library cabinet: a chest cased in wood, with a brass pull for each door
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, set.cabinet().get())
+					.pattern("sss").pattern("gcg").pattern("sss")
+					.define('s', set.slab()).define('g', Items.GOLD_NUGGET).define('c', Blocks.CHEST)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CHEST))
+					.save(recipe));
+			// book coffer: a chest cased in wood and bound in iron
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, set.coffer().get())
+					.pattern("sss").pattern("ici").pattern("sss")
+					.define('s', set.slab()).define('i', Items.IRON_INGOT).define('c', Blocks.CHEST)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CHEST))
+					.save(recipe));
+			// display case: glass over leather in a brass-edged wooden case
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, set.displayCase().get())
+					.pattern("ggg").pattern("nln").pattern("ppp")
+					.define('g', Blocks.GLASS).define('n', Items.GOLD_NUGGET).define('l', Items.LEATHER).define('p', set.planks())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.GLASS))
+					.save(recipe));
+			// side tables: a slab top on sticks, with a brass pull for the drawer
+			ModBlocks.SIDE_TABLES.forEach(table -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, table.block().get())
+					.pattern("sss").pattern("pgp").pattern("t t")
+					.define('s', table.slab()).define('p', table.planks()).define('g', Items.GOLD_NUGGET).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(table.planks()))
+					.save(recipe));
+			// scroll rack: an X of sticks in slabs, empty as the block is
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, set.scrollRack().get(), 2)
+					.pattern("tst").pattern("sts").pattern("tst")
+					.define('s', set.slab()).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.slab()))
+					.save(recipe));
+			// coffered ceiling: planks framed in slabs round a gilt boss, six planks' worth of wood for six
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.ceiling().get(), 6)
+					.pattern("sps").pattern("pgp").pattern("sps")
+					.define('s', set.slab()).define('p', set.planks()).define('g', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
+					.save(recipe));
+			// panelling: four planks and two slabs' worth of wood, so five blocks of it
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.panelling().get(), 5)
+					.pattern("psp").pattern("psp")
+					.define('p', set.planks()).define('s', set.slab())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
+					.save(recipe));
+			// a pillar's foot, shaft and head: two planks' worth of wood, so two of it
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.pillar().get(), 2)
+					.pattern("s").pattern("p").pattern("s")
+					.define('p', set.planks()).define('s', set.slab())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
+					.save(recipe));
+			// parquet: two planks and two slabs' worth of wood, so three blocks of it
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.parquet().get(), 3)
+					.pattern("ps").pattern("sp")
+					.define('p', set.planks()).define('s', set.slab())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
+					.save(recipe));
+			// a globe is a map in a gilt ring on a wooden foot
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, set.globe().get())
+					.pattern(" n ").pattern("nmn").pattern(" s ")
+					.define('n', Items.GOLD_NUGGET).define('m', Items.MAP).define('s', set.slab())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.MAP))
+					.save(recipe));
+			// the library ladder: rungs between two stiles of brass, for which gold stands in
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.LIBRARY_LADDER.get(), 6)
+					.pattern("ntn").pattern("ntn").pattern("ntn")
+					.define('t', Items.STICK).define('n', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_NUGGET))
+					.save(recipe);
+			// in dark oak its rungs are cut from slabs, as sticks are of no one wood
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.DARK_OAK_LIBRARY_LADDER.get(), 6)
+					.pattern("nsn").pattern("nsn").pattern("nsn")
+					.define('s', Blocks.DARK_OAK_SLAB).define('n', Items.GOLD_NUGGET)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.GOLD_NUGGET))
+					.save(recipe);
+			// epitaph plaques: cut from calcite, four to the block
+			for (RegistryObject<Block> plaque : List.of(ModBlocks.EPITAPH_PLAQUE, ModBlocks.CHI_RHO_PLAQUE, ModBlocks.ANCHOR_PLAQUE)) {
+				SingleItemRecipeBuilder.stonecutting(Ingredient.of(Blocks.CALCITE), RecipeCategory.DECORATIONS, plaque.get(), 4)
+						.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CALCITE))
+						.save(recipe, new ResourceLocation(DungeonBlocks.MOD_ID, plaque.getId().getPath() + "_from_calcite_stonecutting"));
+			}
 
 			// large candles, of vanilla's plain candles (their wax): two make a Large Candle, three of
 			// those a cluster, and two stacked a Huge Candle
@@ -791,6 +959,13 @@ public class Recipes extends RecipeProvider {
 			tapestry(recipe, ModBlocks.HUNT_TAPESTRY, ModBlocks.WORN_HUNT_TAPESTRY, Items.GREEN_DYE);
 			tapestry(recipe, ModBlocks.NECROMANCER_TAPESTRY, ModBlocks.WORN_NECROMANCER_TAPESTRY, Items.PURPLE_DYE);
 			tapestry(recipe, ModBlocks.SUMMONING_TAPESTRY, ModBlocks.WORN_SUMMONING_TAPESTRY, Items.BLACK_DYE);
+			tapestry(recipe, ModBlocks.CELESTIAL_TAPESTRY, ModBlocks.WORN_CELESTIAL_TAPESTRY, Items.BLUE_DYE);
+			tapestry(recipe, ModBlocks.TREE_OF_LIFE_TAPESTRY, ModBlocks.WORN_TREE_OF_LIFE_TAPESTRY, Items.LIME_DYE);
+			tapestry(recipe, ModBlocks.SHADOW_KING_TAPESTRY, ModBlocks.WORN_SHADOW_KING_TAPESTRY, Items.GRAY_DYE);
+			fresco(recipe, ModBlocks.PEACOCK_FRESCO, ModBlocks.FADED_PEACOCK_FRESCO, Items.BLUE_DYE, Items.GREEN_DYE);
+			fresco(recipe, ModBlocks.LICH_FRESCO, ModBlocks.FADED_LICH_FRESCO, Items.PURPLE_DYE, Items.LIME_DYE);
+			fresco(recipe, ModBlocks.MUMMY_FRESCO, ModBlocks.FADED_MUMMY_FRESCO, Items.YELLOW_DYE, Items.BLUE_DYE);
+			fresco(recipe, ModBlocks.DEMON_FRESCO, ModBlocks.FADED_DEMON_FRESCO, Items.RED_DYE, Items.BLACK_DYE);
 			// crumbling floors: the stone laid over gravel
 			ModBlocks.CRUMBLING_FLOORS.forEach((floor, source) ->
 					ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, floor.get())
@@ -1094,6 +1269,45 @@ public class Recipes extends RecipeProvider {
 					.define('s', slab)
 					.define('c', carved)
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(carved))
+					.save(recipe);
+		}
+
+		/** Calcite for the plaster, painted with the scene's two dyes; gravel fades it. */
+		private static void fresco(Consumer<FinishedRecipe> recipe, RegistryObject<Block> fresh,
+				RegistryObject<Block> faded, Item dye, Item otherDye) {
+			ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, fresh.get())
+					.pattern("ccc")
+					.pattern("acb")
+					.pattern("ccc")
+					.define('c', Blocks.CALCITE)
+					.define('a', dye)
+					.define('b', otherDye)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Blocks.CALCITE))
+					.save(recipe);
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, faded.get())
+					.requires(fresh.get())
+					.requires(Blocks.GRAVEL)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(fresh.get()))
+					.save(recipe);
+		}
+
+		/** A tome is a book and the two things that make its cover. */
+		private static void tome(Consumer<FinishedRecipe> recipe, TomeVariant variant, Item first, Item second) {
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.TOMES.get(variant).get())
+					.requires(Items.BOOK)
+					.requires(first)
+					.requires(second)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.BOOK))
+					.save(recipe);
+		}
+
+		/** A scroll is paper sealed in red, and the one thing its design is of. */
+		private static void scroll(Consumer<FinishedRecipe> recipe, ScrollVariant variant, Item design) {
+			ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModItems.SCROLLS.get(variant).get())
+					.requires(Items.PAPER)
+					.requires(Items.RED_DYE)
+					.requires(design)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(Items.PAPER))
 					.save(recipe);
 		}
 

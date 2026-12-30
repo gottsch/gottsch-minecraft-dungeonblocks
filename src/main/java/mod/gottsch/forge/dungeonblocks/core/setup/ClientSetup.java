@@ -1,10 +1,16 @@
 package mod.gottsch.forge.dungeonblocks.core.setup;
 
+import mod.gottsch.forge.dungeonblocks.core.state.properties.BenchPart;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.BookCofferRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.DeskRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.LargeChandelierRenderer;
 import net.minecraft.client.renderer.entity.NoopRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.SkeletonRemainsRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.LibraryCabinetRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SideTableRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.TombDoorRenderer;
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SawTrapRenderer;
+import mod.gottsch.forge.dungeonblocks.core.blockentity.client.ScrollRackModel;
 import mod.gottsch.forge.dungeonblocks.DungeonBlocks;
 import mod.gottsch.forge.dungeonblocks.core.block.BubblingCauldronBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.ModBlocks;
@@ -17,6 +23,7 @@ import mod.gottsch.forge.dungeonblocks.core.blockentity.client.SwingingChainRend
 import mod.gottsch.forge.dungeonblocks.core.blockentity.client.WeaponRackRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.ModEntityTypes;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.BigRedPotionModel;
+import mod.gottsch.forge.dungeonblocks.core.entity.client.AmphoraModel;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.CineraryUrnModel;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.PotItemRenderer;
 import mod.gottsch.forge.dungeonblocks.core.entity.client.PotModel;
@@ -113,7 +120,14 @@ public class ClientSetup {
                     PotVariant.entityTexture("wooden_bucket"), 0.625F, 0.75F),
             // 12px tall, 8px across the shoulder
             new PotVariant(ModEntityTypes.CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
-                    PotVariant.entityTexture("cinerary_urn"), 0.75F, 0.5F));
+                    PotVariant.entityTexture("cinerary_urn"), 0.75F, 0.5F),
+            new PotVariant(ModEntityTypes.TERRACOTTA_CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
+                    PotVariant.entityTexture("terracotta_cinerary_urn"), 0.75F, 0.5F),
+            new PotVariant(ModEntityTypes.BLACK_CINERARY_URN, CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::new,
+                    PotVariant.entityTexture("black_cinerary_urn"), 0.75F, 0.5F),
+            // 13px tall, 8px across the belly
+            new PotVariant(ModEntityTypes.AMPHORA, AmphoraModel.LAYER_LOCATION, AmphoraModel::new,
+                    PotVariant.entityTexture("amphora"), 0.8125F, 0.5F));
 
     /**
      * Register the {@link IBlockColor} handlers.
@@ -151,6 +165,7 @@ public class ClientSetup {
         event.registerLayerDefinition(RedFlaskModel.LAYER_LOCATION, RedFlaskModel::createBodyLayer);
         event.registerLayerDefinition(WoodenBucketModel.LAYER_LOCATION, WoodenBucketModel::createBodyLayer);
         event.registerLayerDefinition(CineraryUrnModel.LAYER_LOCATION, CineraryUrnModel::createBodyLayer);
+        event.registerLayerDefinition(AmphoraModel.LAYER_LOCATION, AmphoraModel::createBodyLayer);
         event.registerLayerDefinition(ScrollModel.LAYER_LOCATION, ScrollModel::createBodyLayer);
         for (TomeVariant.Shape shape : TomeVariant.Shape.values()) {
             event.registerLayerDefinition(TomeModel.layer(shape), () -> TomeModel.createBodyLayer(shape));
@@ -182,6 +197,10 @@ public class ClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntityTypes.DUNGEON_BANNER.get(), DungeonBannerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SARCOPHAGUS.get(), SarcophagusRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.TOMB_DOOR.get(), TombDoorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.LIBRARY_CABINET.get(), LibraryCabinetRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.SIDE_TABLE.get(), SideTableRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.DESK.get(), DeskRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntityTypes.BOOK_COFFER.get(), BookCofferRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.SAW_TRAP.get(), SawTrapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.LARGE_CHANDELIER.get(), LargeChandelierRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntityTypes.WEAPON_RACK.get(), WeaponRackRenderer::new);
@@ -197,8 +216,24 @@ public class ClientSetup {
      */
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
+    public static void registerGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register("scroll_rack", ScrollRackModel.LOADER);
+    }
+
+    @SubscribeEvent
     public static void registerAdditionalModels(ModelEvent.RegisterAdditional event) {
         event.register(TombDoorRenderer.SLAB);
+        ModBlocks.LIBRARY_SETS.forEach(set -> {
+            event.register(LibraryCabinetRenderer.doorModel(set.cabinet().getId(), true));
+            event.register(LibraryCabinetRenderer.doorModel(set.cabinet().getId(), false));
+            event.register(BookCofferRenderer.lidModel(set.coffer().getId()));
+        });
+        ModBlocks.SIDE_TABLES.forEach(table -> event.register(SideTableRenderer.drawerModel(table.block().getId())));
+        for (BenchPart part : BenchPart.values()) {
+            if (part != BenchPart.MIDDLE) {
+                ModBlocks.DESKS.forEach(desk -> event.register(DeskRenderer.drawerModel(desk.block().getId(), part)));
+            }
+        }
         event.register(SawTrapRenderer.BLADE);
         event.register(SkeletonRemainsRenderer.SHACKLES);
         // the large chandelier's nine parts, unlit and lit, per chandelier

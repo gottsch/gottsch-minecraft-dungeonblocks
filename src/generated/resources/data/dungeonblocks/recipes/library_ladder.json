@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "t": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "ntn",
+    "ntn",
+    "ntn"
+  ],
+  "result": {
+    "count": 6,
+    "item": "dungeonblocks:library_ladder"
+  },
+  "show_notification": true
+}

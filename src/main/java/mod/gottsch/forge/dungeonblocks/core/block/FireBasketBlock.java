@@ -53,7 +53,7 @@ import java.util.function.ToIntFunction;
  * A fire basket (a cresset): an open dark iron basket of burning logs, hung on four rods from an
  * eye, under a vanilla chain or from a ceiling as a lantern hangs. The fire shows through the bars.
  *
- * <p>It burns as the brazier does, on the brazier's own {@link BrazierBlock#FIRE} property, so a
+ * <p>It burns as the brazier does, on a property like its {@link BrazierBlock#FIRE}, so a
  * dungeon generator writes the same states for both: {@code none}, {@code embers}, {@code lit} and
  * {@code soul}. A torch or flint and steel lights it, a soul torch lights soul fire, an empty hand
  * puts it out, and water drowns it. Embers are only placed, never struck by hand.
@@ -65,7 +65,9 @@ import java.util.function.ToIntFunction;
  * @author Mark Gottschling on 11/04/2026
  */
 public class FireBasketBlock extends HangingFixtureBlock {
-    public static final EnumProperty<BrazierFire> FIRE = BrazierBlock.FIRE;
+    /** The brazier's fires, less the black flames, which only the brazier burns. */
+    public static final EnumProperty<BrazierFire> FIRE = EnumProperty.create("fire", BrazierFire.class,
+            fire -> fire != BrazierFire.BLACK);
     /** The brazier's levels: 15 lit, 10 soul, 3 embers. */
     public static final ToIntFunction<BlockState> LIGHT_EMISSION = state -> state.getValue(FIRE).getLightLevel();
     /** The basket, and the rods and eye above it. */

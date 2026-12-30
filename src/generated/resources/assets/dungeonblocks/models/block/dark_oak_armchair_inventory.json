@@ -1,0 +1,7 @@
+{
+  "parent": "dungeonblocks:block/template_armchair_inventory",
+  "textures": {
+    "particle": "minecraft:block/dark_oak_planks",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

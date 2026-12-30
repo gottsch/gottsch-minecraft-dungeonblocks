@@ -1,109 +1,273 @@
 {
-  "variants": {
-    "facing=east,remains=bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_bones",
-      "y": 90
+  "multipart": [
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_empty"
+      },
+      "when": {
+        "facing": "north"
+      }
     },
-    "facing=east,remains=empty": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
     },
-    "facing=east,remains=skull": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
     },
-    "facing=east,remains=skull_and_bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_and_bones",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
     },
-    "facing=east,remains=skull_heap": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_heap",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "skull"
+      }
     },
-    "facing=east,remains=skulls": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skulls",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "skull"
+      }
     },
-    "facing=east,remains=soul_lamp": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
-      "y": 90
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "skull"
+      }
     },
-    "facing=north,remains=bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_bones"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "skull"
+      }
     },
-    "facing=north,remains=empty": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_empty"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_bones"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "bones"
+      }
     },
-    "facing=north,remains=skull": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_bones",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "bones"
+      }
     },
-    "facing=north,remains=skull_and_bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_and_bones"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_bones",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "bones"
+      }
     },
-    "facing=north,remains=skull_heap": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_heap"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_bones",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "bones"
+      }
     },
-    "facing=north,remains=skulls": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skulls"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_and_bones"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "skull_and_bones"
+      }
     },
-    "facing=north,remains=soul_lamp": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp"
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_and_bones",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "skull_and_bones"
+      }
     },
-    "facing=south,remains=bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_bones",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_and_bones",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "skull_and_bones"
+      }
     },
-    "facing=south,remains=empty": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_and_bones",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "skull_and_bones"
+      }
     },
-    "facing=south,remains=skull": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skulls"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "skulls"
+      }
     },
-    "facing=south,remains=skull_and_bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_and_bones",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skulls",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "skulls"
+      }
     },
-    "facing=south,remains=skull_heap": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_heap",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skulls",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "skulls"
+      }
     },
-    "facing=south,remains=skulls": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skulls",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skulls",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "skulls"
+      }
     },
-    "facing=south,remains=soul_lamp": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
-      "y": 180
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_heap"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "skull_heap"
+      }
     },
-    "facing=west,remains=bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_bones",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_heap",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "skull_heap"
+      }
     },
-    "facing=west,remains=empty": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_empty",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_heap",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "skull_heap"
+      }
     },
-    "facing=west,remains=skull": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/niche_remains_skull_heap",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "skull_heap"
+      }
     },
-    "facing=west,remains=skull_and_bones": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_and_bones",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp"
+      },
+      "when": {
+        "facing": "north",
+        "remains": "soul_lamp"
+      }
     },
-    "facing=west,remains=skull_heap": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skull_heap",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "remains": "soul_lamp"
+      }
     },
-    "facing=west,remains=skulls": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_skulls",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "remains": "soul_lamp"
+      }
     },
-    "facing=west,remains=soul_lamp": {
-      "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
-      "y": 270
+    {
+      "apply": {
+        "model": "dungeonblocks:block/large_brick_catacomb_niche_soul_lamp",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "remains": "soul_lamp"
+      }
     }
-  }
+  ]
 }

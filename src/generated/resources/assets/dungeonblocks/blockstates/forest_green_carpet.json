@@ -1,0 +1,2651 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_body"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "0"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_0_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "0",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "1"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_1_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "1",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "2"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_2_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "2",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "3"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_3_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "3",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "4"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_4_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "4",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "5"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_5_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "5",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "6"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_6_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "6",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "7"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_7_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "7",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_0"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_0"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_1"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_1"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_2"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_3"
+      },
+      "when": {
+        "north": "false",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_3"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_3"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_4"
+      },
+      "when": {
+        "north": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_4"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_4"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "false",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_5"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_6"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_6"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_7"
+      },
+      "when": {
+        "north": "false",
+        "south": "true",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_7"
+      },
+      "when": {
+        "east": "false",
+        "north": "true",
+        "south": "true",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_7"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "false",
+        "south": "true",
+        "tile": "8"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_8_8"
+      },
+      "when": {
+        "east": "true",
+        "north": "true",
+        "south": "true",
+        "tile": "8",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_0"
+      },
+      "when": {
+        "north": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_0_x"
+      },
+      "when": {
+        "north": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_0_z"
+      },
+      "when": {
+        "north": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_1"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_2"
+      },
+      "when": {
+        "east": "false",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_2_x"
+      },
+      "when": {
+        "east": "true",
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_2_z"
+      },
+      "when": {
+        "east": "false",
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_3"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_5"
+      },
+      "when": {
+        "east": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_6"
+      },
+      "when": {
+        "south": "false",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_6_x"
+      },
+      "when": {
+        "south": "false",
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_6_z"
+      },
+      "when": {
+        "south": "true",
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_7"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_8"
+      },
+      "when": {
+        "east": "false",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_8_x"
+      },
+      "when": {
+        "east": "true",
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "dungeonblocks:block/forest_green_carpet_border_8_z"
+      },
+      "when": {
+        "east": "false",
+        "south": "true"
+      }
+    }
+  ]
+}

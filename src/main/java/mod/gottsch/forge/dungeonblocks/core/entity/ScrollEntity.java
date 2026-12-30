@@ -102,6 +102,12 @@ public class ScrollEntity extends Entity {
 		return true;
 	}
 
+	/** It lies on tomes, which are solid only to props. */
+	@Override
+	public boolean canCollideWith(Entity other) {
+		return other instanceof TomeEntity || super.canCollideWith(other);
+	}
+
 	@Override
 	public boolean isPickable() {
 		return true;

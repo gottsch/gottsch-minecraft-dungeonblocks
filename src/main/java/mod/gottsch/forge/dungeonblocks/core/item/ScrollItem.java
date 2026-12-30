@@ -66,7 +66,7 @@ public class ScrollItem extends Item {
 			scroll.setVariant(this.variant);
 			scroll.setPos(at);
 			scroll.setYRot(yaw);
-			if (!level.noCollision(scroll.getBoundingBox().deflate(1.0E-4D))) {
+			if (!level.noCollision(scroll, scroll.getBoundingBox().deflate(1.0E-4D))) {
 				return InteractionResult.FAIL;
 			}
 			level.addFreshEntity(scroll);

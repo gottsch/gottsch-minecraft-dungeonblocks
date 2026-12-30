@@ -1,0 +1,9 @@
+{
+  "parent": "dungeonblocks:block/template_desk_start",
+  "textures": {
+    "front": "minecraft:block/stripped_spruce_log",
+    "particle": "minecraft:block/spruce_planks",
+    "top": "dungeonblocks:block/spruce_desk_top",
+    "wood": "minecraft:block/spruce_planks"
+  }
+}

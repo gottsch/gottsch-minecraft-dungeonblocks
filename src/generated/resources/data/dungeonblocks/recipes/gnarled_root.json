@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dungeonblocks:thick_root"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "dungeonblocks:gnarled_root"
+  }
+}

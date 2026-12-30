@@ -40,17 +40,22 @@ import java.util.function.Supplier;
  */
 public enum ChainSize {
     /** 16px long, 10 wide, a 3px bar. */
-    GIANT("giant_chain_link", 10.0 / 16.0, () -> ModItems.GIANT_CHAIN.get()),
+    GIANT("giant_chain_link", 10.0 / 16.0, true, () -> ModItems.GIANT_CHAIN.get()),
     /** 10px long, 7 wide, a 2px bar. */
-    MEDIUM("medium_chain_link", 6.0 / 16.0, () -> ModItems.MEDIUM_CHAIN.get());
+    MEDIUM("medium_chain_link", 6.0 / 16.0, true, () -> ModItems.MEDIUM_CHAIN.get()),
+    /** A strung spine: bone blocks with small wings, end to end, none turned. Model and texture
+     * from tools/gen_giant_bone_chain.py, whose PITCH this must match. */
+    GIANT_BONE("giant_bone_chain_link", 10.0 / 16.0, false, () -> ModItems.GIANT_BONE_CHAIN.get());
 
     private final ResourceLocation linkModel;
     private final double pitch;
+    private final boolean interlocked;
     private final Supplier<Item> item;
 
-    ChainSize(String linkModel, double pitch, Supplier<Item> item) {
+    ChainSize(String linkModel, double pitch, boolean interlocked, Supplier<Item> item) {
         this.linkModel = new ResourceLocation(DungeonBlocks.MOD_ID, "block/" + linkModel);
         this.pitch = pitch;
+        this.interlocked = interlocked;
         this.item = item;
     }
 
@@ -62,6 +67,12 @@ public enum ChainSize {
     /** Link centre to link centre, in blocks. */
     public double getPitch() {
         return pitch;
+    }
+
+    /** Whether every other link is turned a quarter about the chain, so they hook together as
+     * iron links do; false for links that sit end to end, all one way. */
+    public boolean isInterlocked() {
+        return interlocked;
     }
 
     /** The item that hangs a chain of this size, and that a cut one gives back. */

@@ -19,6 +19,7 @@
  */
 package mod.gottsch.forge.dungeonblocks.datagen.loot;
 
+import mod.gottsch.forge.dungeonblocks.core.block.DeskBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.TallPropBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.HugeCandleBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.LargeCandleBlock;
@@ -26,6 +27,8 @@ import mod.gottsch.forge.dungeonblocks.core.block.DungeonBannerBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.GibbetBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.TortureRackBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.IronMaidenBlock;
+import mod.gottsch.forge.dungeonblocks.core.block.LibraryCabinetBlock;
+import mod.gottsch.forge.dungeonblocks.core.block.StorageFurnitureBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.ModBlocks;
 import mod.gottsch.forge.dungeonblocks.core.block.RubbleScatterBlock;
 import mod.gottsch.forge.dungeonblocks.core.block.SkeletonBlock;
@@ -99,16 +102,19 @@ public class ModBlockLootTables extends BlockLootSubProvider {
                 // above - so the blanket dropSelf below gave two doors for every one broken.
                 add(b, createDoorTable(b));
             } else if (b instanceof TapestryBlock) {
-                // twelve parts, one item: the bottom-left part carries the drop, and losing any part
+                // many parts, one item: the bottom-left part carries the drop, and losing any part
                 // takes down the rest, so a tapestry yields exactly one whichever part is broken
                 add(b, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                         .add(LootItem.lootTableItem(b).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(b)
                                 .setProperties(StatePropertiesPredicate.Builder.properties()
-                                        .hasProperty(TapestryBlock.COLUMN, 0).hasProperty(TapestryBlock.ROW, 0))))
+                                        .hasProperty(((TapestryBlock) b).columns(), 0).hasProperty(TapestryBlock.ROW, 0))))
                         .when(ExplosionCondition.survivesExplosion())));
             } else if (b instanceof RubbleScatterBlock) {
                 // one for each stage laid, as vanilla's pink petals give back one per petal
                 add(b, createStagedDrops(b, RubbleScatterBlock.CHIPS));
+            } else if (b instanceof LibraryCabinetBlock || b instanceof StorageFurnitureBlock || b instanceof DeskBlock) {
+                // a chest's own table: the item keeps a name given on an anvil
+                add(b, createNameableBlockEntityTable(b));
             } else if (b instanceof SlabBlock) {
                 // vanilla slab table: one item, or two when broken as a double slab. The blanket
                 // dropSelf below would give one either way, losing an item on every double slab.

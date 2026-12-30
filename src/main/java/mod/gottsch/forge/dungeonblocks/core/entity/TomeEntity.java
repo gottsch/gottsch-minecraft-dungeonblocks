@@ -40,6 +40,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A tome lying on a table, a shelf or the floor. An entity rather than a block so it can lie
@@ -51,6 +52,10 @@ import net.minecraft.world.phys.AABB;
  * used on a closed one lays it there), and falls when what it lies on goes. One laid down while
  * sneaking stands upright on its foot instead, spine out, as on a shelf; an upright tome stays
  * shut and takes nothing on top.
+ *
+ * <p>Walking into one shoves it along, as it does a pot. A pile goes together, since whoever walks
+ * into it touches every tome in it. So tomes are solid to the props that rest on them and to nothing
+ * else: anything that could stand on one would step onto it instead of pushing it.
  *
  * <p>Only the variant and OPEN are synced. The opening, the page turns and the glyphs are each
  * client's own, as the enchanting table's are, so no two tomes turn their pages together.
@@ -64,6 +69,8 @@ public class TomeEntity extends Entity {
 			SynchedEntityData.defineId(TomeEntity.class, EntityDataSerializers.BOOLEAN);
 
 	private static final double GRAVITY = 0.04D;
+	/** Slower than this along the ground and it stops: the pots' figure. */
+	private static final double SETTLE_THRESHOLD = 0.003D;
 	/** How far the cover swings per tick: the enchanting table's book's rate, open in ten ticks. */
 	private static final float OPEN_SPEED = 0.1F;
 	/** Ticks one page takes to turn, and the lag before a second page follows it. */
@@ -134,9 +141,14 @@ public class TomeEntity extends Entity {
 				: EntityDimensions.scalable(Math.max(shape.width, shape.height) * TEXEL, shape.thickness() * TEXEL);
 	}
 
-	/** Other tomes lie on it; so can anything else, but it is only 3 px high. */
+	/** Tomes pile. The pots and scrolls, which also rest on tomes, say the same for themselves. */
 	@Override
-	public boolean canBeCollidedWith() {
+	public boolean canCollideWith(Entity other) {
+		return other instanceof TomeEntity || super.canCollideWith(other);
+	}
+
+	@Override
+	public boolean isPushable() {
 		return true;
 	}
 
@@ -173,8 +185,15 @@ public class TomeEntity extends Entity {
 			this.setDeltaMovement(this.getDeltaMovement().add(0.0D, -GRAVITY, 0.0D));
 		}
 		this.move(MoverType.SELF, this.getDeltaMovement());
-		this.setDeltaMovement(this.onGround() ? this.getDeltaMovement().multiply(0.0D, 0.0D, 0.0D)
-				: this.getDeltaMovement().multiply(0.9D, 0.98D, 0.9D));
+		// a shove dies away against whatever it slides on, as a pot's does
+		Vec3 motion = this.getDeltaMovement();
+		double drag = this.onGround()
+				? this.level().getBlockState(this.getBlockPosBelowThatAffectsMyMovement()).getBlock().getFriction() * 0.91D : 0.9D;
+		this.setDeltaMovement(settle(motion.x * drag), this.onGround() ? 0.0D : motion.y * 0.98D, settle(motion.z * drag));
+	}
+
+	private static double settle(double speed) {
+		return Math.abs(speed) < SETTLE_THRESHOLD ? 0.0D : speed;
 	}
 
 	private void animate() {

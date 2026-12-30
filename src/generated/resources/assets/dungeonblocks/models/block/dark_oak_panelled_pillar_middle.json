@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ]
+    }
+  ],
+  "textures": {
+    "end": "dungeonblocks:block/grand_bookcase_top",
+    "particle": "dungeonblocks:block/dark_oak_panelled_pillar_middle",
+    "side": "dungeonblocks:block/dark_oak_panelled_pillar_middle"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_carpet_cell_3",
+  "textures": {
+    "field": "dungeonblocks:block/forest_green_carpet_6"
+  }
+}

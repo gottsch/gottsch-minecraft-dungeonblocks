@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "dungeonblocks:block/spruce_parquet_3",
+    "east": "dungeonblocks:block/spruce_parquet_2",
+    "north": "dungeonblocks:block/spruce_parquet_0",
+    "particle": "dungeonblocks:block/spruce_parquet_3",
+    "south": "dungeonblocks:block/spruce_parquet_0",
+    "up": "dungeonblocks:block/spruce_parquet_3",
+    "west": "dungeonblocks:block/spruce_parquet_1"
+  }
+}

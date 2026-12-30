@@ -1,6 +1,5 @@
 {
-  "parent": "dungeonblocks:block/template_catacomb_niche_soul_lamp",
-  "render_type": "minecraft:cutout",
+  "parent": "dungeonblocks:block/niche_remains_soul_lamp",
   "textures": {
     "particle": "minecraft:block/deepslate_bricks",
     "stone": "minecraft:block/deepslate_bricks"

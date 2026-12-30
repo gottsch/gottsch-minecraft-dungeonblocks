@@ -1,0 +1,42 @@
+{
+  "__comment": "An epitaph plaque: a 12x8 marble tablet 1px thick against the wall, facing north. Every face by default UV: the texture draws the tablet in the face's window (tools/gen_epitaph_plaque_textures.py). Hand-written.",
+  "parent": "block/block",
+  "textures": {
+    "particle": "#plaque"
+  },
+  "elements": [
+    {
+      "from": [
+        2,
+        4,
+        15
+      ],
+      "to": [
+        14,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#plaque"
+        },
+        "south": {
+          "texture": "#plaque",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#plaque"
+        },
+        "west": {
+          "texture": "#plaque"
+        },
+        "up": {
+          "texture": "#plaque"
+        },
+        "down": {
+          "texture": "#plaque"
+        }
+      }
+    }
+  ]
+}

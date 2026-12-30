@@ -89,11 +89,47 @@ public class ModBlockEntityTypes {
 							.of(WeaponRackBlockEntity::new, ModBlocks.WEAPON_RACK.get())
 							.build(null));
 
-	/** What stands on a pedestal, for PedestalRenderer to draw. */
+	/** What a library cabinet holds. */
+	public static final RegistryObject<BlockEntityType<LibraryCabinetBlockEntity>> LIBRARY_CABINET =
+			Registration.BLOCK_ENTITY_TYPES.register("library_cabinet",
+					() -> BlockEntityType.Builder
+							.of(LibraryCabinetBlockEntity::new, ModBlocks.LIBRARY_CABINET.get(), ModBlocks.SPRUCE_LIBRARY_CABINET.get())
+							.build(null));
+
+	/** What a side table's drawer holds, in every wood. */
+	public static final RegistryObject<BlockEntityType<SideTableBlockEntity>> SIDE_TABLE =
+			Registration.BLOCK_ENTITY_TYPES.register("side_table",
+					() -> BlockEntityType.Builder.of(SideTableBlockEntity::new, ModBlocks.SIDE_TABLES.stream()
+							.map(table -> table.block().get())
+							.toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
+	/** What the drawers at a desk's ends hold, in every wood. */
+	public static final RegistryObject<BlockEntityType<DeskBlockEntity>> DESK =
+			Registration.BLOCK_ENTITY_TYPES.register("desk",
+					() -> BlockEntityType.Builder.of(DeskBlockEntity::new, ModBlocks.DESKS.stream()
+							.map(desk -> desk.block().get())
+							.toArray(net.minecraft.world.level.block.Block[]::new)).build(null));
+
+	/** What a book coffer holds. */
+	public static final RegistryObject<BlockEntityType<BookCofferBlockEntity>> BOOK_COFFER =
+			Registration.BLOCK_ENTITY_TYPES.register("book_coffer",
+					() -> BlockEntityType.Builder
+							.of(BookCofferBlockEntity::new, ModBlocks.BOOK_COFFER.get(), ModBlocks.SPRUCE_BOOK_COFFER.get())
+							.build(null));
+
+	/** The scrolls in a scroll rack, for ScrollRackModel to draw. */
+	public static final RegistryObject<BlockEntityType<ScrollRackBlockEntity>> SCROLL_RACK =
+			Registration.BLOCK_ENTITY_TYPES.register("scroll_rack",
+					() -> BlockEntityType.Builder
+							.of(ScrollRackBlockEntity::new, ModBlocks.SCROLL_RACK.get(), ModBlocks.SPRUCE_SCROLL_RACK.get())
+							.build(null));
+
+	/** What stands on a pedestal or lies in a display case, for PedestalRenderer to draw. */
 	public static final RegistryObject<BlockEntityType<PedestalBlockEntity>> PEDESTAL =
 			Registration.BLOCK_ENTITY_TYPES.register("pedestal",
 					() -> BlockEntityType.Builder
-							.of(PedestalBlockEntity::new, ModBlocks.PEDESTAL.get(), ModBlocks.BLACKSTONE_PEDESTAL.get())
+							.of(PedestalBlockEntity::new, ModBlocks.PEDESTAL.get(), ModBlocks.BLACKSTONE_PEDESTAL.get(),
+									ModBlocks.DISPLAY_CASE.get(), ModBlocks.SPRUCE_DISPLAY_CASE.get())
 							.build(null));
 
 	/** The chains on a chain anchor, for ChainRenderer to draw. */

@@ -1,0 +1,504 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "texture": "#frame"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#frame"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        13,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        3,
+        13,
+        0
+      ],
+      "to": [
+        13,
+        16,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        3,
+        16,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        13,
+        3,
+        0
+      ],
+      "to": [
+        16,
+        13,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#books"
+        }
+      },
+      "from": [
+        3,
+        3,
+        0
+      ],
+      "to": [
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        3,
+        0
+      ],
+      "to": [
+        3,
+        13,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#top"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#frame"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#frame"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        13,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        3,
+        0,
+        0
+      ],
+      "to": [
+        13,
+        3,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "cullface": "north",
+          "texture": "#frame"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        3,
+        3,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#doors",
+          "uv": [
+            3.0,
+            12.0,
+            8.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#doors",
+          "uv": [
+            7.0,
+            3.0,
+            8.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#doors"
+        },
+        "south": {
+          "texture": "#doors",
+          "uv": [
+            8.0,
+            3.0,
+            3.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#doors",
+          "uv": [
+            3.0,
+            3.0,
+            8.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#doors",
+          "uv": [
+            7.0,
+            3.0,
+            8.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        8,
+        3,
+        -1
+      ],
+      "to": [
+        13,
+        13,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#brass",
+          "uv": [
+            9.0,
+            7.0,
+            10.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#brass",
+          "uv": [
+            9.0,
+            7.0,
+            10.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#brass",
+          "uv": [
+            9.0,
+            7.0,
+            10.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#brass",
+          "uv": [
+            9.0,
+            7.0,
+            10.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#brass",
+          "uv": [
+            9.0,
+            7.0,
+            10.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        9,
+        7,
+        -2
+      ],
+      "to": [
+        10,
+        9,
+        -1
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#doors",
+          "uv": [
+            8.0,
+            12.0,
+            13.0,
+            13.0
+          ]
+        },
+        "east": {
+          "texture": "#doors",
+          "uv": [
+            7.0,
+            3.0,
+            8.0,
+            13.0
+          ]
+        },
+        "north": {
+          "texture": "#doors"
+        },
+        "south": {
+          "texture": "#doors",
+          "uv": [
+            13.0,
+            3.0,
+            8.0,
+            13.0
+          ]
+        },
+        "up": {
+          "texture": "#doors",
+          "uv": [
+            8.0,
+            3.0,
+            13.0,
+            4.0
+          ]
+        },
+        "west": {
+          "texture": "#doors",
+          "uv": [
+            7.0,
+            3.0,
+            8.0,
+            13.0
+          ]
+        }
+      },
+      "from": [
+        3,
+        3,
+        -1
+      ],
+      "to": [
+        8,
+        13,
+        0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#brass",
+          "uv": [
+            6.0,
+            7.0,
+            7.0,
+            8.0
+          ]
+        },
+        "east": {
+          "texture": "#brass",
+          "uv": [
+            6.0,
+            7.0,
+            7.0,
+            9.0
+          ]
+        },
+        "north": {
+          "texture": "#brass",
+          "uv": [
+            6.0,
+            7.0,
+            7.0,
+            9.0
+          ]
+        },
+        "up": {
+          "texture": "#brass",
+          "uv": [
+            6.0,
+            7.0,
+            7.0,
+            8.0
+          ]
+        },
+        "west": {
+          "texture": "#brass",
+          "uv": [
+            6.0,
+            7.0,
+            7.0,
+            9.0
+          ]
+        }
+      },
+      "from": [
+        6,
+        7,
+        -2
+      ],
+      "to": [
+        7,
+        9,
+        -1
+      ]
+    }
+  ],
+  "textures": {
+    "books": "dungeonblocks:block/spruce_library_cabinet",
+    "brass": "dungeonblocks:block/brass",
+    "doors": "dungeonblocks:block/spruce_library_cabinet_doors",
+    "frame": "dungeonblocks:block/spruce_grand_bookcase_frame",
+    "particle": "dungeonblocks:block/spruce_grand_bookcase_top",
+    "side": "dungeonblocks:block/spruce_grand_bookcase_side",
+    "top": "dungeonblocks:block/spruce_grand_bookcase_top"
+  }
+}

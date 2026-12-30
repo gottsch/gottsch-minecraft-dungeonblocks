@@ -1,6 +1,5 @@
 {
-  "parent": "dungeonblocks:block/template_catacomb_niche_soul_lamp",
-  "render_type": "minecraft:cutout",
+  "parent": "dungeonblocks:block/niche_remains_soul_lamp",
   "textures": {
     "particle": "dungeonblocks:block/hewn_tufa",
     "stone": "dungeonblocks:block/hewn_tufa"

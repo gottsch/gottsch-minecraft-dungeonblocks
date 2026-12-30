@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=east,part=end": {
+      "model": "dungeonblocks:block/dark_oak_desk_end",
+      "y": 90
+    },
+    "facing=east,part=middle": {
+      "model": "dungeonblocks:block/dark_oak_desk_middle",
+      "y": 90
+    },
+    "facing=east,part=single": {
+      "model": "dungeonblocks:block/dark_oak_desk_single",
+      "y": 90
+    },
+    "facing=east,part=start": {
+      "model": "dungeonblocks:block/dark_oak_desk_start",
+      "y": 90
+    },
+    "facing=north,part=end": {
+      "model": "dungeonblocks:block/dark_oak_desk_end"
+    },
+    "facing=north,part=middle": {
+      "model": "dungeonblocks:block/dark_oak_desk_middle"
+    },
+    "facing=north,part=single": {
+      "model": "dungeonblocks:block/dark_oak_desk_single"
+    },
+    "facing=north,part=start": {
+      "model": "dungeonblocks:block/dark_oak_desk_start"
+    },
+    "facing=south,part=end": {
+      "model": "dungeonblocks:block/dark_oak_desk_end",
+      "y": 180
+    },
+    "facing=south,part=middle": {
+      "model": "dungeonblocks:block/dark_oak_desk_middle",
+      "y": 180
+    },
+    "facing=south,part=single": {
+      "model": "dungeonblocks:block/dark_oak_desk_single",
+      "y": 180
+    },
+    "facing=south,part=start": {
+      "model": "dungeonblocks:block/dark_oak_desk_start",
+      "y": 180
+    },
+    "facing=west,part=end": {
+      "model": "dungeonblocks:block/dark_oak_desk_end",
+      "y": 270
+    },
+    "facing=west,part=middle": {
+      "model": "dungeonblocks:block/dark_oak_desk_middle",
+      "y": 270
+    },
+    "facing=west,part=single": {
+      "model": "dungeonblocks:block/dark_oak_desk_single",
+      "y": 270
+    },
+    "facing=west,part=start": {
+      "model": "dungeonblocks:block/dark_oak_desk_start",
+      "y": 270
+    }
+  }
+}

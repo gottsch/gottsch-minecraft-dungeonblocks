@@ -1,7 +1,0 @@
-{
-  "parent": "dungeonblocks:block/template_catacomb_niche_skull",
-  "textures": {
-    "particle": "dungeonblocks:block/ossuary_bricks",
-    "stone": "dungeonblocks:block/ossuary_bricks"
-  }
-}

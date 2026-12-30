@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "p": {
+      "item": "minecraft:dark_oak_planks"
+    }
+  },
+  "pattern": [
+    "ggg",
+    "nln",
+    "ppp"
+  ],
+  "result": {
+    "item": "dungeonblocks:display_case"
+  },
+  "show_notification": true
+}

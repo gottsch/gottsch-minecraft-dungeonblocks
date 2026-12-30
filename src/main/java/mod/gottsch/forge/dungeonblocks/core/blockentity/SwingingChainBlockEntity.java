@@ -26,6 +26,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -310,6 +311,30 @@ public class SwingingChainBlockEntity extends BlockEntity {
 		this.swingStartTick = tag.getLong("SwingStartTick");
 	}
 
+	/**
+	 * Settles a swing that starts later than this world's clock. A structure saved just after its
+	 * chain was struck carries the clock of the world it was built in; in a younger one the chain
+	 * would ignore every bump until that tick came round, and then swing by itself.
+	 *
+	 * <p>Server only: a client's clock can trail the server's, so a swing that has just begun may look
+	 * to it like one from the future. It only ever sees what the server has already settled.
+	 */
+	private void settleForeignSwing() {
+		if (this.swinging && this.level != null && !this.level.isClientSide
+				&& this.swingStartTick > this.level.getGameTime()) {
+			this.swinging = false;
+			this.swingAmplitude = 0.0F;
+			this.swingStartTick = 0L;
+		}
+	}
+
+	/** A chunk's block entities are loaded before they have a level, so the clock is first known here. */
+	@Override
+	public void setLevel(Level level) {
+		super.setLevel(level);
+		settleForeignSwing();
+	}
+
 	@Override
 	protected void saveAdditional(CompoundTag tag) {
 		super.saveAdditional(tag);
@@ -320,6 +345,8 @@ public class SwingingChainBlockEntity extends BlockEntity {
 	public void load(CompoundTag tag) {
 		super.load(tag);
 		readSwing(tag);
+		// a structure placed in a live world loads its tag after the level is set
+		settleForeignSwing();
 	}
 
 	@Override

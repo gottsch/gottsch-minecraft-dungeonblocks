@@ -196,6 +196,26 @@ public class ModEntityTypes {
 					.clientTrackingRange(10)
 					.updateInterval(1)
 					.build("cinerary_urn"));
+	// The same urn in terracotta and in black glaze: same model, same ash.
+	public static final RegistryObject<EntityType<PotEntity>> TERRACOTTA_CINERARY_URN = Registration.ENTITY_TYPES.register("terracotta_cinerary_urn",
+			() -> EntityType.Builder.<PotEntity>of((type, level) -> new CineraryUrnEntity(type, level, PotMaterial.TERRACOTTA), MobCategory.MISC)
+					.sized(0.5F, 0.75F)
+					.clientTrackingRange(10)
+					.updateInterval(1)
+					.build("terracotta_cinerary_urn"));
+	public static final RegistryObject<EntityType<PotEntity>> BLACK_CINERARY_URN = Registration.ENTITY_TYPES.register("black_cinerary_urn",
+			() -> EntityType.Builder.<PotEntity>of((type, level) -> new CineraryUrnEntity(type, level, PotMaterial.BLACK), MobCategory.MISC)
+					.sized(0.5F, 0.75F)
+					.clientTrackingRange(10)
+					.updateInterval(1)
+					.build("black_cinerary_urn"));
+	// A Roman amphora, a terracotta pot with a painted band. 8px wide, 13px tall.
+	public static final RegistryObject<EntityType<PotEntity>> AMPHORA = Registration.ENTITY_TYPES.register("amphora",
+			() -> EntityType.Builder.of(potOf(PotMaterial.TERRACOTTA), MobCategory.MISC)
+					.sized(0.5F, 0.8125F)
+					.clientTrackingRange(10)
+					.updateInterval(1)
+					.build("amphora"));
 
 	/**
 	 * Factory that stamps a material onto every pot of a type. Going through the {@code EntityType}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "a": {
+      "item": "minecraft:blue_dye"
+    },
+    "b": {
+      "item": "minecraft:green_dye"
+    },
+    "c": {
+      "item": "minecraft:calcite"
+    }
+  },
+  "pattern": [
+    "ccc",
+    "acb",
+    "ccc"
+  ],
+  "result": {
+    "item": "dungeonblocks:peacock_fresco"
+  },
+  "show_notification": true
+}

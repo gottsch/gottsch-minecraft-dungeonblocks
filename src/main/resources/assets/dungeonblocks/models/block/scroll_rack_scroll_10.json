@@ -1,0 +1,79 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "scroll": "dungeonblocks:block/scroll_rack_scroll",
+    "wood": "minecraft:block/dark_oak_planks",
+    "particle": "minecraft:block/dark_oak_planks"
+  },
+  "elements": [
+    {
+      "name": "scroll_10",
+      "from": [
+        4.5,
+        8.5,
+        0
+      ],
+      "to": [
+        7.5,
+        11.5,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.0,
+            4.0,
+            5.5,
+            5.5
+          ],
+          "texture": "#scroll"
+        },
+        "east": {
+          "uv": [
+            11.5,
+            0.0,
+            4.0,
+            1.5
+          ],
+          "texture": "#scroll"
+        },
+        "west": {
+          "uv": [
+            4.0,
+            1.5,
+            11.5,
+            3.0
+          ],
+          "texture": "#scroll"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            1.5,
+            7.5
+          ],
+          "texture": "#scroll"
+        },
+        "down": {
+          "uv": [
+            1.5,
+            7.5,
+            3.0,
+            0.0
+          ],
+          "texture": "#scroll"
+        }
+      },
+      "rotation": {
+        "angle": 45,
+        "axis": "z",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

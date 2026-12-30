@@ -1403,7 +1403,332 @@ def offering_bowl():
     return p
 
 
+def desk():
+    """A writing desk, authored facing north (the drawers' side), so its left end as seen from in
+    front is at x 16. A group per DeskBlock PART. `wood` is the planks, `front` the drawer fronts and
+    `top` the leather top, all filled per wood by datagen."""
+    p = Project("desk", {"wood": "minecraft:block/dark_oak_planks", "front": "minecraft:block/stripped_dark_oak_log",
+                         "top": "dungeonblocks:block/dark_oak_desk_top"})
+    gilt = {d: [6, 2, 7, 3] for d in DIRS}
+
+    def slab(g, west_end, east_end):
+        """The top in three pieces: an end as drawn, or cut from the middle where the desk runs on."""
+        for name, x0, x1, u0, end in (("west", 0, 4, 0 if west_end else 8, west_end), ("mid", 4, 12, 4, True),
+                                      ("east", 12, 16, 12 if east_end else 4, east_end)):
+            skip = [d for d in ("west", "east") if d != name or not end]
+            p.box(g, f"top_{name}", (x0, 14, 0), (x1, 16, 16),
+                  {"up": "top", **{d: "wood" for d in ("north", "south", "down", "west", "east")}},
+                  uv={"up": [u0, 0, u0 + x1 - x0, 16]}, skip=skip)
+
+    def drawer(g, n, y, x0, x1):
+        """A drawer's front and pull, in a pedestal from x0 to x1."""
+        w = x1 - x0 - 2
+        # the log's grain turned to run along the drawer
+        p.box(g, f"drawer_{n}", (x0 + 1, y, 2), (x1 - 1, y + 3, 3), "front", skip=("south",) if n < 2 else (),
+              uv={"north": [y, 4, y + 3, 4 + w]}, face_rot={"north": 90})
+        pull = 3 if w % 2 else 2
+        left = x0 + 1 + (w - pull) // 2
+        p.box(g, f"pull_{n}", (left, y + 1, 1), (left + pull, y + 2, 2), "top", uv=gilt, skip=("south",))
+
+    def pedestal(g, x0, x1):
+        """Its top drawer is a group of its own, DeskRenderer's to slide out: a box behind the front,
+        buried in the pedestal until then."""
+        p.box(g, "pedestal", (x0, 1, 3), (x1, 14, 15), "wood", skip=("up",))
+        p.box(g, "foot", (x0 + 1, 0, 4), (x1 - 1, 1, 14), "wood", skip=("up",))
+        drawer(g, 0, 2, x0, x1)
+        drawer(g, 1, 6, x0, x1)
+        g += "_drawer"
+        drawer(g, 2, 10, x0, x1)
+        for x in (x0 + 1, x1 - 2):
+            p.box(g, "side", (x, 10, 3), (x + 1, 12, 12), "wood", skip=("north",))
+        p.box(g, "back", (x0 + 2, 10, 11), (x1 - 2, 12, 12), "wood", skip=("west", "east"))
+        p.box(g, "bottom", (x0 + 2, 10, 3), (x1 - 2, 11, 11), "wood", skip=("north", "south", "west", "east"))
+
+    def span(g, x0, x1):
+        """Between the pedestals: a rail under the front edge and a panel at the back."""
+        p.box(g, "rail", (x0, 12, 3), (x1, 14, 4), "wood", skip=("up", "west", "east"))
+        p.box(g, "panel", (x0, 3, 14), (x1, 14, 15), "wood", skip=("up", "west", "east"))
+
+    slab("single", True, True)
+    pedestal("single", 9, 15)
+    span("single", 3, 9)
+    p.box("single", "leg", (1, 0, 3), (3, 14, 15), "wood", skip=("up",))
+    slab("start", False, True)
+    pedestal("start", 6, 15)
+    span("start", 0, 6)
+    slab("middle", False, False)
+    span("middle", 0, 16)
+    slab("end", True, False)
+    pedestal("end", 1, 10)
+    span("end", 10, 16)
+    return p
+
+
+def chair():
+    """A high-backed chair, authored with its sitter looking north, so the back is to the south. `wood`
+    is the planks and `leather` the desk top, whose middle is leather; both filled per wood by datagen.
+    The seat is 9px up, where SeatEntity sits a player. The back rises 4px above the block."""
+    p = Project("chair", {"wood": "minecraft:block/dark_oak_planks", "leather": "dungeonblocks:block/dark_oak_desk_top"})
+    g = "chair"
+    for side, x in (("west", 2), ("east", 12)):
+        p.box(g, f"front_leg_{side}", (x, 0, 2), (x + 2, 7, 4), "wood", skip=("up",))
+        # the back post in two, as one longer than 16px would squeeze its texture
+        p.box(g, f"back_post_{side}", (x, 0, 12), (x + 2, 16, 14), "wood", skip=("up",))
+        p.box(g, f"back_post_{side}_top", (x, 16, 12), (x + 2, 20, 14), "wood", skip=("down",))
+        p.box(g, f"stretcher_{side}", (x, 2, 4), (x + 2, 3, 12), "wood", skip=("north", "south"))
+    p.box(g, "seat", (2, 7, 2), (14, 8, 12), "wood", skip=())
+    p.box(g, "seat_back", (4, 7, 12), (12, 8, 14), "wood", skip=("north", "west", "east"))
+    p.box(g, "cushion", (3, 8, 3), (13, 9, 12), "leather", skip=("down",),
+          uv={"north": [3, 3, 13, 4], "west": [3, 3, 12, 4], "east": [3, 3, 12, 4], "south": [3, 3, 13, 4]})
+    p.box(g, "back_pad", (4, 10, 12), (12, 16, 13), "leather", skip=("west", "east", "up"),
+          uv={"north": [4, 4, 12, 10], "south": [4, 4, 12, 10], "down": [4, 4, 12, 5]})
+    p.box(g, "back_rail", (4, 16, 12), (12, 19, 14), "wood", skip=("west", "east"))
+    return p
+
+
+def armchair():
+    """A leather armchair, authored with its sitter looking north. `seat` is the middle 10px; each side
+    is then an `arm`, or a `join` that carries the seat on where another armchair stands beside it. The
+    seat is 9px up, where SeatEntity sits a player. `wood` is filled per wood by datagen."""
+    p = Project("armchair", {"wood": "minecraft:block/dark_oak_planks", "leather": "dungeonblocks:block/armchair_leather",
+                             "tufted": "dungeonblocks:block/armchair_leather_tufted"})
+    sides = ("west", "east")
+
+    def run(g, x0, x1):
+        """The seat's section between x0 and x1; whatever stands beside it hides its ends."""
+        u = 3 if x1 - x0 == 10 else 5  # clear of the leather's seam, which only the cushions show
+        p.box(g, "base", (x0, 2, 2), (x1, 5, 15), "wood", skip=("up", *sides))
+        p.box(g, "cushion", (x0, 5, 1), (x1, 9, 11), "leather", skip=("south", *sides))
+        p.box(g, "back", (x0, 5, 11), (x1, 16, 15), {"north": "tufted", "south": "leather", "up": "leather"},
+              uv={"south": [u, 0, u + x1 - x0, 11], "up": [u, 11, u + x1 - x0, 15]}, skip=("down", *sides))
+
+    run("seat", 3, 13)
+    for side, x in (("west", 0), ("east", 13)):
+        run(f"{side}_join", x, x + 3)
+        g, inner = f"{side}_arm", "east" if side == "west" else "west"
+        p.box(g, "arm", (x, 2, 2), (x + 3, 12, 15), "leather", skip=("north",),
+              uv={"up": [5, 2, 8, 15], "down": [5, 2, 8, 15], "south": [5, 4, 8, 14]})
+        p.box(g, "arm_front", (x, 2, 1), (x + 3, 12, 2), "wood", skip=("south",))
+        p.box(g, "back_end", (x, 12, 11), (x + 3, 16, 15), "leather", skip=("down", inner),
+              uv={"north": [5, 0, 8, 4], "south": [5, 0, 8, 4], "up": [5, 11, 8, 15]})
+        for name, z in (("front", 2), ("back", 12)):
+            p.box(g, f"foot_{name}", (x + (side == "west"), 0, z), (x + 2 + (side == "west"), 2, z + 2), "wood", skip=("up",))
+    return p
+
+
+PLANKS, BRASS = "minecraft:block/dark_oak_planks", "dungeonblocks:block/brass"
+
+
+def candelabra_lower():
+    """The standing candelabra's foot and stem. It is the same from every side, as the upper half is."""
+    p = Project("standing_candelabra_lower", {"brass": BRASS})
+    g = "frame"
+    for x in (4, 10):
+        for z in (4, 10):
+            p.box(g, "foot", (x, 0, z), (x + 2, 1, z + 2), "brass", skip=("up",))
+    p.box(g, "base", (4, 1, 4), (12, 2, 12), "brass")
+    p.box(g, "step", (6, 2, 6), (10, 3, 10), "brass", skip=("down",))
+    for n, (y0, y1) in enumerate(((3, 7), (9, 16))):
+        p.box(g, f"stem_{n}", (7, y0, 7), (9, y1, 9), "brass", skip=("up", "down"))
+    p.box(g, "knop", (6, 7, 6), (10, 9, 10), "brass")
+    return p
+
+
+def candelabra_upper():
+    """Its four branches and the taller middle candle. StandingCandelabraBlock's FLAMES match the
+    wicks. The `candle` texture is swapped for candle_lit in the lit model."""
+    p = Project("standing_candelabra_upper", {"brass": BRASS, "candle": "minecraft:block/candle"})
+    g = "frame"
+    p.box(g, "stem", (7, 0, 7), (9, 2, 9), "brass", skip=("up", "down"))
+    p.box(g, "hub", (6, 2, 6), (10, 5, 10), "brass")
+    p.box(g, "stem_top", (7, 5, 7), (9, 9, 9), "brass", skip=("up", "down"))
+    p.box(g, "pan", (6, 9, 6), (10, 10, 10), "brass")
+    candle(p, "candles", "candle", 8, 8, 10, 5)
+    # each branch runs out from the hub, turns up at its end and carries a drip pan
+    for side, x, z in (("west", 3, 8), ("east", 13, 8), ("north", 8, 3), ("south", 8, 13)):
+        along = "x" if z == 8 else "z"
+        lo, hi = (2, 6) if min(x, z) == 3 else (10, 14)
+        inner = {"west": "east", "east": "west", "north": "south", "south": "north"}[side]
+        frm, to = ((lo, 3, 7), (hi, 4, 9)) if along == "x" else ((7, 3, lo), (9, 4, hi))
+        p.box(g, f"arm_{side}", frm, to, "brass", skip=(inner,))
+        p.box(g, f"riser_{side}", (x - 1, 4, z - 1), (x + 1, 6, z + 1), "brass", skip=("up", "down"))
+        p.box(g, f"pan_{side}", (x - 2, 6, z - 2), (x + 2, 7, z + 2), "brass")
+        candle(p, "candles", f"candle_{side}", x, z, 7, 5)
+    return p
+
+
+def book_coffer():
+    """A low chest bound in iron, authored facing north (the lock's side). `coffer` is the block's
+    model, hollow; `lid` is BookCofferRenderer's, shut, hinged on its lower back edge (y 7, z 12)."""
+    p = Project("book_coffer", {"wood": PLANKS, "iron": DARK_IRON, "brass": BRASS})
+
+    def ring(g, y0, y1, lip):
+        """Four walls a pixel thick; `lip` is the face the walls show when the lid is up."""
+        hidden = ("down",) if lip == "up" else ("up",)
+        p.box(g, "front", (1, y0, 2), (15, y1, 3), "wood", skip=hidden)
+        p.box(g, "back", (1, y0, 11), (15, y1, 12), "wood", skip=hidden)
+        for x in (1, 14):
+            p.box(g, "side", (x, y0, 3), (x + 1, y1, 11), "wood", skip=(*hidden, "north", "south"))
+
+    p.box("coffer", "floor", (1, 0, 2), (15, 1, 12), "wood")
+    ring("coffer", 1, 7, "up")
+    p.box("lid", "top", (1, 10, 2), (15, 11, 12), "wood")
+    ring("lid", 7, 10, "down")
+    for x in (3, 11):
+        p.box("coffer", "strap", (x, 0, 1), (x + 2, 7, 2), "iron", skip=("south",))
+        p.box("lid", "strap_front", (x, 7, 1), (x + 2, 12, 2), "iron", skip=())
+        p.box("lid", "strap_top", (x, 11, 2), (x + 2, 12, 12), "iron", skip=("down", "north"))
+    p.box("lid", "lock", (7, 5, 1), (9, 9, 2), "brass")
+    return p
+
+
+def display_case():
+    """A cabinet with a glass top, authored facing north. The item lies on the leather at y 10,
+    PedestalRenderer's CASE_FLOOR."""
+    p = Project("display_case", {"wood": PLANKS, "brass": BRASS, "glass": "minecraft:block/glass",
+                                 "leather": "dungeonblocks:block/armchair_leather"})
+    g = "case"
+    p.box(g, "plinth", (2, 0, 2), (14, 1, 14), "wood", skip=("up",))
+    p.box(g, "cabinet", (1, 1, 1), (15, 9, 15), "wood")
+    p.box(g, "plate", (6, 5, 0), (10, 7, 1), "brass", skip=("south",))
+    p.box(g, "leather", (3, 9, 3), (13, 10, 13), "leather", skip=("down",))
+    for x in (1, 14):
+        for z in (1, 14):
+            p.box(g, "post", (x, 9, z), (x + 1, 15, z + 1), "brass", skip=("up", "down"))
+        p.box(g, "rim", (x, 15, 2), (x + 1, 16, 14), "brass", skip=("north", "south"))
+    for z in (1, 14):
+        p.box(g, "rim", (1, 15, z), (15, 16, z + 1), "brass")
+    # panes with no thickness, halfway through the frame; the texture's own border is left out
+    for at in (1.5, 14.5):
+        p.box(g, "pane", (2, 9, at), (14, 15, at), {"north": "glass", "south": "glass"},
+              uv={d: [2, 2, 14, 8] for d in ("north", "south")})
+        p.box(g, "pane", (at, 9, 2), (at, 15, 14), {"west": "glass", "east": "glass"},
+              uv={d: [2, 2, 14, 8] for d in ("west", "east")})
+    p.box(g, "pane_top", (2, 15.5, 2), (14, 15.5, 14), {"up": "glass", "down": "glass"},
+          uv={d: [2, 2, 14, 14] for d in ("up", "down")})
+    return p
+
+
+def side_table():
+    """A small table, authored facing north (the drawer's side). `table` is the block's model; `drawer`
+    is SideTableRenderer's, shut, and slides out to the north: its box is buried in the apron until
+    then. `wood` is the planks and `front` the drawer's front, filled per wood by datagen."""
+    p = Project("side_table", {"wood": PLANKS, "front": "minecraft:block/stripped_dark_oak_log", "brass": BRASS})
+    g = "table"
+    p.box(g, "top", (1, 14, 1), (15, 16, 15), "wood")
+    p.box(g, "apron", (2, 9, 2), (14, 14, 14), "wood", skip=("up",))
+    p.box(g, "shelf", (3, 3, 3), (13, 4, 13), "wood")
+    for x in (2, 12):
+        for z in (2, 12):
+            p.box(g, "leg", (x, 0, z), (x + 2, 9, z + 2), "wood", skip=("up",))
+    g = "drawer"
+    # the log's grain turned to run along the drawer, as on the desk
+    p.box(g, "front", (4, 10, 1), (12, 13, 2), "front", uv={"north": [10, 4, 13, 12]}, face_rot={"north": 90})
+    p.box(g, "pull", (7, 11, 0), (9, 12, 1), "brass", skip=("south",))
+    for x in (5, 10):
+        p.box(g, "side", (x, 10, 2), (x + 1, 12, 9), "wood", skip=("north",))
+    p.box(g, "back", (6, 10, 8), (10, 12, 9), "wood", skip=("west", "east"))
+    p.box(g, "bottom", (6, 10, 2), (10, 11, 8), "wood", skip=("north", "south", "west", "east"))
+    return p
+
+
+def globe():
+    """A globe in a brass ring on a wooden foot, authored facing north. The ball is an 8px cube with a
+    6px boss on each side, and it and the ring tilt together, 22.5 degrees about the ball's middle. The
+    foot's cup is wider than the ring, so no face of one lies in the other's plane."""
+    p = Project("globe", {"wood": PLANKS, "map": "dungeonblocks:block/globe", "brass": BRASS})
+    tilt = dict(rot=("z", 22.5), origin=(8, 9, 8))
+    # each side's 8x8 of the map (tools/gen_library_prop_textures.py)
+    at = {"north": (0, 0), "west": (8, 0), "south": (16, 0), "east": (24, 0), "up": (0, 8), "down": (8, 8)}
+    p.box("globe", "ball", (4, 5, 4), (12, 13, 12), "map", uv={d: [u, v, u + 8, v + 8] for d, (u, v) in at.items()}, **tilt)
+    bosses = {"north": ((5, 6, 3), (11, 12, 4)), "south": ((5, 6, 12), (11, 12, 13)), "west": ((3, 6, 5), (4, 12, 11)),
+              "east": ((12, 6, 5), (13, 12, 11)), "up": ((5, 13, 5), (11, 14, 11)), "down": ((5, 4, 5), (11, 5, 11))}
+    inner = {"north": "south", "south": "north", "west": "east", "east": "west", "up": "down", "down": "up"}
+    for side, (frm, to) in bosses.items():
+        u, v = at[side]
+        size = [to[i] - frm[i] for i in range(3)]
+        uv = {}
+        for d in DIRS:  # the rim takes the map beside it, in from the ball's own corner
+            w, h = (size[0], size[2]) if d in ("up", "down") else (size[0], size[1]) if d in ("north", "south") else (size[2], size[1])
+            uv[d] = [u + 1, v + 1, u + 1 + w, v + 1 + h]
+        p.box("globe", f"boss_{side}", frm, to, "map", uv=uv, skip=(inner[side],), **tilt)
+    for x, side in ((2, "right"), (13, "left")):  # the ring, in steps round the ball
+        p.box("globe", f"ring_{side}", (x, 6, 7), (x + 1, 12, 9), "brass", skip=("up", "down"), **tilt)
+    for y0, y1, a, b in ((12, 13, 2, 4), (13, 14, 3, 5), (5, 6, 2, 4), (4, 5, 3, 5)):
+        p.box("globe", "ring_step", (a, y0, 7), (b, y1, 9), "brass", **tilt)
+        p.box("globe", "ring_step", (16 - b, y0, 7), (16 - a, y1, 9), "brass", **tilt)
+    for y in (3, 14):
+        p.box("globe", "ring_pole", (4, y, 7), (12, y + 1, 9), "brass", **tilt)
+    p.box("globe", "foot", (3, 0, 3), (13, 1, 13), "wood")
+    p.box("globe", "foot_step", (5, 1, 5), (11, 2, 11), "wood", skip=("down",))
+    p.box("globe", "cup", (6, 2, 6), (10, 3, 10), "brass", skip=("down",))
+    return p
+
+
+def scroll_rack():
+    """An open rack facing north, an X of boards across it, and the scrolls it can hold: a group for each,
+    scroll_0 to scroll_11, three to a slot, numbered as ScrollRackBlock's places are - slots round from
+    the top (+x next), and in a slot the lowest first. The X and the scrolls are laid out square and
+    turned 45 degrees together about the middle, so three 3px scrolls fill each corner of the X exactly.
+    The X stands 1px behind the case's front edge and the scrolls stick out by 1 to 3px."""
+    p = Project("scroll_rack", {"wood": PLANKS, "scroll": "dungeonblocks:block/scroll_rack_scroll"})
+    turn = {"rot": ("z", 45), "origin": (8, 8, 8)}
+    g = "frame"
+    p.box(g, "top", (0, 15, 3), (16, 16, 16), "wood")
+    p.box(g, "bottom", (0, 0, 3), (16, 1, 16), "wood")
+    for side, x in (("west", 0), ("east", 15)):
+        p.box(g, f"side_{side}", (x, 1, 3), (x + 1, 15, 16), "wood", skip=("up", "down"))
+    p.box(g, "back", (1, 1, 15), (15, 15, 16), "wood", skip=("up", "down", "west", "east"))
+    # one board in two halves, as it is longer than a sprite; the other is cut where it crosses, so
+    # their fronts do not lie over each other. The ends are buried in the case.
+    along, faces = [0, 1, 10, 2], [0, 4, 10, 15]
+    for half, x in (("lower", -2), ("upper", 8)):
+        p.box(g, f"board_a_{half}", (x, 7.5, 4), (x + 10, 8.5, 15), "wood", skip=("south", "west", "east"),
+              uv={"north": along, "up": faces, "down": faces}, **turn)
+    along, faces = [0, 1, 9.5, 2], [0, 4, 9.5, 15]
+    for half, y in (("lower", -2), ("upper", 8.5)):
+        p.box(g, f"board_b_{half}", (7.5, y, 4), (8.5, y + 9.5, 15), "wood", skip=("south", "up", "down"),
+              uv={"north": along, "west": faces, "east": faces},
+              face_rot={"north": 90, "west": 90, "east": 90}, **turn)
+    # a slot: which way it lies from the middle before the turn, and its cells in the order they fill
+    slots = (((1, 1), ((0, 0), (1, 0), (0, 1))),        # top: the bottom of the V first
+             ((1, -1), ((0, 1), (0, 0), (1, 0))),       # +x: against the case, then up the board
+             ((-1, -1), ((1, 0), (0, 1), (0, 0))),      # bottom: two on the floor, one on them
+             ((-1, 1), ((1, 0), (0, 0), (0, 1))))       # -x
+    fronts = (1, 0, 2, 0, 2, 1, 2, 1, 0, 1, 0, 2)
+    for n, z in enumerate(fronts):
+        (sx, sy), cells = slots[n // 3]
+        near = [8 + s * (0.5 + 3 * c) for s, c in zip((sx, sy), cells[n % 3])]
+        far = [a + 3 * s for a, s in zip(near, (sx, sy))]
+        x0, x1, y0, y1 = min(near[0], far[0]), max(near[0], far[0]), min(near[1], far[1]), max(near[1], far[1])
+        length = 15 - z
+        p.box(f"scroll_{n}", f"scroll_{n}", (x0, y0, z), (x1, y1, 15), "scroll", skip=("south",),
+              uv={"north": [8, 8, 11, 11], "up": [0, 0, 3, length], "down": [3, length, 6, 0],
+                  "east": [8 + length, 0, 8, 3], "west": [8, 3, 8 + length, 6]}, **turn)
+    return p
+
+
+def library_ladder():
+    """A library ladder, authored facing north against a south wall, in vanilla's ladder shape (z 13-16)
+    and with its rung spacing. The top hangs from a brass rail and the foot stands on iron castors;
+    those and the stiles' last 2px are groups, drawn by where in the ladder a block is. Brass stiles and
+    spruce rungs, since a dark oak ladder is lost against dark oak bookcases."""
+    p = Project("library_ladder", {"wood": "minecraft:block/spruce_planks", "brass": BRASS,
+                                   "stile": "dungeonblocks:block/brass_stile", "iron": DARK_IRON})
+    for x in (1, 13):
+        p.box("ladder", "stile", (x, 2, 13), (x + 2, 16, 15), "stile", skip=("down",))
+        p.box("stile_foot", "stile", (x, 0, 13), (x + 2, 2, 15), "stile", skip=("up",))
+        p.box("castors", "castor", (x, 0, 13), (x + 2, 2, 15), "iron", skip=("up",))
+        p.box("rail", "hook", (x, 14, 15), (x + 2, 15, 16), "brass", skip=("down",))
+    for y in (2, 6, 10, 14):
+        p.box("ladder", "rung", (3, y, 13), (13, y + 1, 15), "wood", skip=("east", "west"))
+    p.box("rail", "rail", (0, 13, 15), (16, 14, 16), "brass")
+    return p
+
+
 PROJECTS = {
+    "globe": globe,
+    "library_ladder": library_ladder,
     "offering_bowl": offering_bowl,
     "altar_left": lambda: altar("left"),
     "altar_middle": lambda: altar("middle"),
@@ -1426,6 +1751,15 @@ PROJECTS = {
     "medium_chandelier": medium_chandelier,
     "large_chandelier": large_chandelier,
     "shelf": shelf,
+    "desk": desk,
+    "chair": chair,
+    "side_table": side_table,
+    "armchair": armchair,
+    "book_coffer": book_coffer,
+    "display_case": display_case,
+    "standing_candelabra_lower": candelabra_lower,
+    "standing_candelabra_upper": candelabra_upper,
+    "scroll_rack": scroll_rack,
     "skull_candle": skull_candle,
     "large_candle": large_candle,
     "huge_candle_lower": lambda: huge_candle("lower"),

@@ -1,0 +1,6 @@
+{
+  "parent": "dungeonblocks:block/template_carpet_border_6_x",
+  "textures": {
+    "border": "dungeonblocks:block/threadbare_crimson_carpet_border_1"
+  }
+}

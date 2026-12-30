@@ -1,0 +1,18 @@
+{
+  "textures": {
+    "bark": "dungeonblocks:block/thick_root",
+    "particle": "dungeonblocks:block/thick_root"
+  },
+  "elements": [
+    {
+      "from": [5, 5, 0],
+      "to": [11, 11, 5],
+      "faces": {
+        "east": {"uv": [5, 0, 11, 5], "rotation": 90, "texture": "#bark"},
+        "west": {"uv": [5, 0, 11, 5], "rotation": 90, "texture": "#bark"},
+        "up": {"uv": [5, 0, 11, 5], "texture": "#bark"},
+        "down": {"uv": [5, 0, 11, 5], "texture": "#bark"}
+      }
+    }
+  ]
+}

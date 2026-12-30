@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "m": {
+      "item": "minecraft:map"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    },
+    "s": {
+      "item": "minecraft:spruce_slab"
+    }
+  },
+  "pattern": [
+    " n ",
+    "nmn",
+    " s "
+  ],
+  "result": {
+    "item": "dungeonblocks:spruce_globe"
+  },
+  "show_notification": true
+}

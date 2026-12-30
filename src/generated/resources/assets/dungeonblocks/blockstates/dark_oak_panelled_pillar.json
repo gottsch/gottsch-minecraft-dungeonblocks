@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "down=false,up=false": {
+      "model": "dungeonblocks:block/dark_oak_panelled_pillar_single"
+    },
+    "down=false,up=true": {
+      "model": "dungeonblocks:block/dark_oak_panelled_pillar_bottom"
+    },
+    "down=true,up=false": {
+      "model": "dungeonblocks:block/dark_oak_panelled_pillar_top"
+    },
+    "down=true,up=true": {
+      "model": "dungeonblocks:block/dark_oak_panelled_pillar_middle"
+    }
+  }
+}

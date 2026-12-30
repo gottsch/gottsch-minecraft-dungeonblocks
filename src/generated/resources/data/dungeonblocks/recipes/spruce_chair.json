@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "p": {
+      "item": "minecraft:spruce_planks"
+    },
+    "t": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "p  ",
+    "plp",
+    "t t"
+  ],
+  "result": {
+    "count": 2,
+    "item": "dungeonblocks:spruce_chair"
+  },
+  "show_notification": true
+}
