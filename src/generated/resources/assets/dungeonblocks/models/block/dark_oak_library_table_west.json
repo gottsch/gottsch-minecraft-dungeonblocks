@@ -1,0 +1,89 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            0.0,
+            8.0,
+            8.0
+          ]
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top",
+          "uv": [
+            0.0,
+            4.0,
+            8.0,
+            12.0
+          ]
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#wood"
+        }
+      },
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        8,
+        16,
+        8
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            1.0,
+            12.0
+          ]
+        },
+        "east": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            8.0,
+            7.0
+          ]
+        },
+        "west": {
+          "texture": "#wood",
+          "uv": [
+            0.0,
+            4.0,
+            8.0,
+            7.0
+          ]
+        }
+      },
+      "from": [
+        2,
+        11,
+        0
+      ],
+      "to": [
+        3,
+        14,
+        8
+      ]
+    }
+  ],
+  "textures": {
+    "leg": "minecraft:block/stripped_dark_oak_log",
+    "particle": "minecraft:block/dark_oak_planks",
+    "top": "dungeonblocks:block/dark_oak_desk_top",
+    "wood": "minecraft:block/dark_oak_planks"
+  }
+}

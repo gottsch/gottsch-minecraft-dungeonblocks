@@ -710,6 +710,12 @@ public class Recipes extends RecipeProvider {
 					.define('s', desk.slab()).define('l', Items.LEATHER).define('p', desk.planks())
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(desk.planks()))
 					.save(recipe));
+			// library tables: the desk's top on sticks for legs
+			ModBlocks.LIBRARY_TABLES.forEach(table -> ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, table.block().get(), 2)
+					.pattern("sls").pattern("t t")
+					.define('s', table.slab()).define('l', Items.LEATHER).define('t', Items.STICK)
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(table.planks()))
+					.save(recipe));
 			// gravel wears a carpet threadbare, as it fades a fresco
 			ModBlocks.THREADBARE_CARPETS.forEach((worn, carpet) -> ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, worn.get())
 					.requires(carpet.get())

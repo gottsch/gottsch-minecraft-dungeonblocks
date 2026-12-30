@@ -116,6 +116,7 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
         ModBlocks.SIDE_TABLES.forEach(table -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(table.block().get()));
         ModBlocks.CHAIRS.forEach(chair -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(chair.block().get()));
         ModBlocks.ARMCHAIRS.forEach(chair -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(chair.block().get()));
+        ModBlocks.LIBRARY_TABLES.forEach(table -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(table.block().get()));
         ModBlocks.DESKS.forEach(desk -> this.tag(BlockTags.MINEABLE_WITH_AXE).add(desk.block().get()));
 
         // Same reason again: of the three mossy deepslate full blocks, only "mossy_deepslate_bricks"

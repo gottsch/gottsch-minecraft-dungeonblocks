@@ -155,6 +155,7 @@ public class ItemModelsProvider extends ItemModelProvider {
 			blockItemParent(ModBlocks.MAP.get(set.globe()));
 			basicItem(ModBlocks.MAP.get(set.ladder()), modLoc("item/" + set.ladder().getId().getPath()));
 		});
+		ModBlocks.LIBRARY_TABLES.forEach(table -> withExistingParent(table.block().getId().getPath(), modLoc("block/" + table.block().getId().getPath() + "_inventory")));
 		ModBlocks.DESKS.forEach(desk -> withExistingParent(desk.block().getId().getPath(), modLoc("block/" + desk.block().getId().getPath() + "_inventory")));
 		// taller than a block, so drawn a little smaller and lower to fit its slot
 		ModBlocks.ARMCHAIRS.forEach(chair -> withExistingParent(chair.block().getId().getPath(), modLoc("block/" + chair.block().getId().getPath() + "_inventory")));

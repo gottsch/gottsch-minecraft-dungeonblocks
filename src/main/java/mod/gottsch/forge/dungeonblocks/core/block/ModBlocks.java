@@ -690,6 +690,18 @@ public class ModBlocks {
         return block;
     }
 
+    // Tables with the desks' leather tops, that grow in every direction (LibraryTableBlock).
+    public static final List<WoodFurniture> LIBRARY_TABLES = new ArrayList<>();
+    public static final RegistryObject<Block> DARK_OAK_LIBRARY_TABLE = libraryTable("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);
+    public static final RegistryObject<Block> SPRUCE_LIBRARY_TABLE = libraryTable("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB);
+
+    private static RegistryObject<Block> libraryTable(String wood, Block planks, Block slab) {
+        RegistryObject<Block> block = Registration.BLOCKS.register(wood + "_library_table",
+                () -> new LibraryTableBlock(Properties.copy(planks).noOcclusion()));
+        LIBRARY_TABLES.add(new WoodFurniture(block, wood, planks, slab));
+        return block;
+    }
+
     // Small tables with a drawer that holds things (SideTableBlock). Their planks' properties.
     public static final List<WoodFurniture> SIDE_TABLES = new ArrayList<>();
     public static final RegistryObject<Block> DARK_OAK_SIDE_TABLE = sideTable("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB);

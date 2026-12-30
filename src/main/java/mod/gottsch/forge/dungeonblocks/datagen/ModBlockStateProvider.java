@@ -270,6 +270,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     .modelFile(models().getBuilder(name)).rotationY(yaw(state.getValue(SideTableBlock.FACING))).build(),
                     SideTableBlock.WATERLOGGED);
         });
+        ModBlocks.LIBRARY_TABLES.forEach(this::libraryTable);
         // desks: a child of the Blockbench template for each PART, facing north and turned
         ModBlocks.DESKS.forEach(desk -> {
             String name = desk.block().getId().getPath();
@@ -2141,6 +2142,90 @@ public class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder()
                     .modelFile(models().cubeColumn(part, modLoc("block/" + part), end)).build();
         });
+    }
+
+    /**
+     * A LibraryTableBlock, a quarter at a time: the north-west one, for each of whether the table carries on
+     * past its north and west sides, turned for the other three. Its textures are the desk's.
+     */
+    private void libraryTable(ModBlocks.WoodFurniture table) {
+        String name = table.block().getId().getPath();
+        MultiPartBlockStateBuilder builder = getMultipartBuilder(table.block().get());
+        for (boolean north : new boolean[] {false, true}) {
+            for (boolean west : new boolean[] {false, true}) {
+                String part = north ? west ? "_middle" : "_west" : west ? "_north" : "_corner";
+                BlockModelBuilder model = tableModel(name + part, table.wood());
+                tableTop(model, 0, 0, 8, west ? 4 : 0, north ? 4 : 0, !north, !west, false);
+                if (!north) {
+                    tableRail(model, west ? 0 : 4, 2, 8, 3);
+                }
+                if (!west) {
+                    tableRail(model, 2, north ? 0 : 4, 3, 8);
+                }
+                if (!north && !west) {
+                    tableLeg(model, 1, 1);
+                }
+                for (Rotation turn : Rotation.values()) {
+                    builder.part().modelFile(model).rotationY(turn.ordinal() * 90).addModel()
+                            .condition(LibraryTableBlock.SIDES.get(turn.rotate(Direction.NORTH)), north)
+                            .condition(LibraryTableBlock.SIDES.get(turn.rotate(Direction.WEST)), west).end();
+                }
+            }
+        }
+        // a table for one, whole, for the item
+        BlockModelBuilder item = tableModel(name + "_inventory", table.wood());
+        tableTop(item, 0, 0, 16, 0, 0, true, true, true);
+        for (int near : new int[] {1, 12}) {
+            tableLeg(item, near, 1);
+            tableLeg(item, near, 12);
+        }
+        for (int near : new int[] {2, 13}) {
+            tableRail(item, 4, near, 12, near + 1);
+            tableRail(item, near, 4, near + 1, 12);
+        }
+    }
+
+    private BlockModelBuilder tableModel(String name, String wood) {
+        return models().withExistingParent(name, mcLoc("block/block"))
+                .texture("wood", mcLoc("block/" + wood + "_planks")).texture("particle", mcLoc("block/" + wood + "_planks"))
+                .texture("leg", mcLoc("block/stripped_" + wood + "_log")).texture("top", modLoc("block/" + wood + "_desk_top"));
+    }
+
+    /** A square of a table's top, its leather cut from (u, v), with the edges it needs. */
+    private static void tableTop(BlockModelBuilder model, int x, int z, int size, int u, int v, boolean north, boolean west, boolean rest) {
+        var top = model.element().from(x, 14, z).to(x + size, 16, z + size);
+        top.face(Direction.UP).uvs(u, v, u + size, v + size).texture("#top").cullface(Direction.UP);
+        top.face(Direction.DOWN).uvs(0, 0, size, size).texture("#wood");
+        if (north) {
+            top.face(Direction.NORTH).uvs(16 - size, 0, 16, 2).texture("#wood").cullface(Direction.NORTH);
+        }
+        if (west) {
+            top.face(Direction.WEST).uvs(0, 0, size, 2).texture("#wood").cullface(Direction.WEST);
+        }
+        if (rest) {
+            top.face(Direction.SOUTH).uvs(0, 0, size, 2).texture("#wood").cullface(Direction.SOUTH);
+            top.face(Direction.EAST).uvs(0, 0, size, 2).texture("#wood").cullface(Direction.EAST);
+        }
+        top.end();
+    }
+
+    /** A rail under a table's top, 1px thick; its ends are always against a leg or the next rail. */
+    private static void tableRail(BlockModelBuilder model, int x0, int z0, int x1, int z1) {
+        boolean alongX = x1 - x0 > z1 - z0;
+        int length = alongX ? x1 - x0 : z1 - z0;
+        var rail = model.element().from(x0, 11, z0).to(x1, 14, z1);
+        for (Direction d : alongX ? new Direction[] {Direction.NORTH, Direction.SOUTH} : new Direction[] {Direction.WEST, Direction.EAST}) {
+            rail.face(d).uvs(0, 4, length, 7).texture("#wood");
+        }
+        rail.face(Direction.DOWN).uvs(0, 4, x1 - x0, 4 + z1 - z0).texture("#wood");
+        rail.end();
+    }
+
+    private static void tableLeg(BlockModelBuilder model, int x, int z) {
+        var leg = model.element().from(x, 0, z).to(x + 3, 14, z + 3);
+        Direction.Plane.HORIZONTAL.forEach(d -> leg.face(d).uvs(6, 2, 9, 16).texture("#leg"));
+        leg.face(Direction.DOWN).uvs(6, 6, 9, 9).texture("#leg").cullface(Direction.DOWN);
+        leg.end();
     }
 
     /** A PanelledPillarBlock: a shaft, with the head and foot only where the pillar ends, their flats in `end`. */
