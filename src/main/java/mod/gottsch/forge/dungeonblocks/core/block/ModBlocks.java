@@ -655,6 +655,11 @@ public class ModBlocks {
             () -> new PanellingBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
     public static final RegistryObject<Block> SPRUCE_PANELLING = Registration.BLOCKS.register("spruce_panelling",
             () -> new PanellingBlock(Properties.copy(Blocks.SPRUCE_PLANKS)));
+    // Pillars to go with it, with the same cornice and plinth
+    public static final RegistryObject<Block> DARK_OAK_PANELLED_PILLAR = Registration.BLOCKS.register("dark_oak_panelled_pillar",
+            () -> new PanelledPillarBlock(Properties.copy(Blocks.DARK_OAK_PLANKS)));
+    public static final RegistryObject<Block> SPRUCE_PANELLED_PILLAR = Registration.BLOCKS.register("spruce_panelled_pillar",
+            () -> new PanelledPillarBlock(Properties.copy(Blocks.SPRUCE_PLANKS)));
 
     // A ceiling of sunk panels, one to a block, between beams that run on from block to block
     // (texture: tools/gen_ceiling_textures.py)
@@ -738,18 +743,18 @@ public class ModBlocks {
     /** The library's blocks in one wood, named as vanilla names it. The blocks made first keep ids with no wood in them. */
     public record LibrarySet(String wood, Block planks, Block slab, RegistryObject<Block> bookcase, RegistryObject<Block> cabinet,
                              RegistryObject<Block> coffer, RegistryObject<Block> displayCase, RegistryObject<Block> scrollRack,
-                             RegistryObject<Block> panelling, RegistryObject<Block> ceiling, RegistryObject<Block> parquet,
+                             RegistryObject<Block> panelling, RegistryObject<Block> pillar, RegistryObject<Block> ceiling, RegistryObject<Block> parquet,
                              RegistryObject<Block> globe, RegistryObject<Block> ladder) {
         public List<RegistryObject<Block>> all() {
-            return List.of(bookcase, cabinet, coffer, displayCase, scrollRack, panelling, ceiling, parquet, globe, ladder);
+            return List.of(bookcase, cabinet, coffer, displayCase, scrollRack, panelling, pillar, ceiling, parquet, globe, ladder);
         }
     }
 
     public static final List<LibrarySet> LIBRARY_SETS = List.of(
             new LibrarySet("dark_oak", Blocks.DARK_OAK_PLANKS, Blocks.DARK_OAK_SLAB, GRAND_BOOKCASE, LIBRARY_CABINET, BOOK_COFFER,
-                    DISPLAY_CASE, SCROLL_RACK, DARK_OAK_PANELLING, DARK_OAK_COFFERED_CEILING, DARK_OAK_PARQUET, GLOBE, DARK_OAK_LIBRARY_LADDER),
+                    DISPLAY_CASE, SCROLL_RACK, DARK_OAK_PANELLING, DARK_OAK_PANELLED_PILLAR, DARK_OAK_COFFERED_CEILING, DARK_OAK_PARQUET, GLOBE, DARK_OAK_LIBRARY_LADDER),
             new LibrarySet("spruce", Blocks.SPRUCE_PLANKS, Blocks.SPRUCE_SLAB, SPRUCE_GRAND_BOOKCASE, SPRUCE_LIBRARY_CABINET, SPRUCE_BOOK_COFFER,
-                    SPRUCE_DISPLAY_CASE, SPRUCE_SCROLL_RACK, SPRUCE_PANELLING, SPRUCE_COFFERED_CEILING, SPRUCE_PARQUET, SPRUCE_GLOBE, LIBRARY_LADDER));
+                    SPRUCE_DISPLAY_CASE, SPRUCE_SCROLL_RACK, SPRUCE_PANELLING, SPRUCE_PANELLED_PILLAR, SPRUCE_COFFERED_CEILING, SPRUCE_PARQUET, SPRUCE_GLOBE, LIBRARY_LADDER));
 
     // Epitaph plaques: small marble tablets on a wall over a grave, carved and painted red - a wide
     // epitaph and two square signs (textures: tools/gen_epitaph_plaque_textures.py). Calcite's properties.

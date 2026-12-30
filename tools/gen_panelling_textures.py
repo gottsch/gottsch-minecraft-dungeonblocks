@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate the wood panelling's sides: dark_oak_panelling_<part>.png and the same in spruce, a part
-per PanellingBlock UP and DOWN. Its top and underside are the Grand Bookcase's.
+per PanellingBlock UP and DOWN, and the panelled pillar's (dark_oak_panelled_pillar_<part>.png). Its top and underside are the Grand Bookcase's.
 
 Run from the repo root. Every PNG is overwritten on every run, so change this script rather
 than the images. The dark oak, the cornice and the plinth come from gen_bookcase_textures.py,
@@ -15,6 +15,9 @@ Each panel is sunk between 2px stiles, so two blocks make a 4px one, with a rais
 it. The field is a block's own, so a wall stacks them: only the sinking round them runs on.
 The rail the frame stands on is the top of the bottom block: a middle block then
 needs no foot, and need not know what lies two below it.
+
+The pillar's cornice and plinth are the panelling's; its shaft shows columns 2 to 13 only. One
+narrow panel runs the whole height of it, its grain upright.
 """
 import random
 from pathlib import Path
@@ -64,6 +67,42 @@ def side(up, down):
     return img
 
 
+def pillar(up, down):
+    trim = frame(random.Random("frame"))
+    rnd = random.Random("pillar")
+    head = -99 if up else 4  # the sunk panel's first and last rows, as in side()
+    foot = 99 if down else 11
+    # upright grain: a run of a neighbouring shade in each column, alike in every part
+    base = {2: W3, 3: W3, 6: W3, 7: W2, 8: W2, 9: W1, 12: W3, 13: W3}
+    other = {2: W2, 3: W4, 6: W2, 7: W1, 8: W3, 9: W2, 12: W2, 13: W2}
+    runs = {x: (rnd.randrange(16), rnd.randrange(4, 8)) for x in base}
+
+    def wood(x, y):
+        start, length = runs[x]
+        return other[x] if (y - start) % 16 < length else base[x]
+
+    img = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            if not up and y < 3 or not down and y > 12:
+                img.putpixel((x, y), trim.getpixel((x, y)))
+                continue
+            if x < 4 or x > 11:  # stiles
+                c = wood(min(max(x, 2), 13), y)
+            elif y < head or y > foot:  # the rails under the head and over the foot
+                c = W3
+            elif x == 4 or y == head:  # the sinking, lit as the panelling's is
+                c = W0
+            elif x == 11 or y == foot:
+                c = W4
+            elif x in (5, 10) or y == head + 1 or y == foot - 1:
+                c = W1
+            else:
+                c = wood(x, y)
+            img.putpixel((x, y), c + (255,))
+    return img
+
+
 def main():
     keys = {W0: " ", W1: ".", W2: "-", W3: "o", W4: "#"}
     images = {}
@@ -71,6 +110,9 @@ def main():
         images[part] = img = side(up, down)
         img.save(OUT / f"dark_oak_panelling_{part}.png")
         in_spruce(img).save(OUT / f"spruce_panelling_{part}.png")
+        shaft = pillar(up, down)
+        shaft.save(OUT / f"dark_oak_panelled_pillar_{part}.png")
+        in_spruce(shaft).save(OUT / f"spruce_panelled_pillar_{part}.png")
         data = [img.getpixel((x, y)) for x in range(16) for y in range(16)]
         print(f"{part}: mean luma {sum(0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2] for p in data) / 256:.1f}")
     for part in ("top", "middle", "bottom"):  # a wall three high and two wide, to read in a terminal

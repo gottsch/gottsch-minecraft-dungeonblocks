@@ -2037,6 +2037,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         String ceiling = set.ceiling().getId().getPath();
         simpleBlock(set.ceiling().get(), models().cubeBottomTop(ceiling, planks, modLoc("block/" + ceiling), planks));
         panelling(set.panelling(), modLoc("block/" + bookcase + "_top"));
+        panelledPillar(set.pillar(), modLoc("block/" + bookcase + "_top"));
         stackedPatternTiles(set.parquet());
 
         ModelFile coffer = inWood(set.coffer(), "book_coffer", "", planks);
@@ -2140,6 +2141,44 @@ public class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder()
                     .modelFile(models().cubeColumn(part, modLoc("block/" + part), end)).build();
         });
+    }
+
+    /** A PanelledPillarBlock: a shaft, with the head and foot only where the pillar ends, their flats in `end`. */
+    private void panelledPillar(RegistryObject<Block> block, ResourceLocation end) {
+        String name = block.getId().getPath();
+        getVariantBuilder(block.get()).forAllStatesExcept(state -> {
+            boolean up = state.getValue(PanellingBlock.UP), down = state.getValue(PanellingBlock.DOWN);
+            String part = name + (up ? down ? "_middle" : "_bottom" : down ? "_top" : "_single");
+            ResourceLocation side = modLoc("block/" + part);
+            BlockModelBuilder model = models().withExistingParent(part, mcLoc("block/block"))
+                    .texture("side", side).texture("end", end).texture("particle", side);
+            int foot = down ? 0 : 3, head = up ? 16 : 13;
+            // the shaft's own ends are always hidden, by the head, the foot or the next block
+            var shaft = model.element().from(2, foot, 2).to(14, head, 14);
+            Direction.Plane.HORIZONTAL.forEach(d -> shaft.face(d).uvs(2, 16 - head, 14, 16 - foot).texture("#side"));
+            shaft.end();
+            if (!up) {
+                pillarEnd(model, 13);
+            }
+            if (!down) {
+                pillarEnd(model, 0);
+            }
+            return ConfiguredModel.builder().modelFile(model).build();
+        }, PanelledPillarBlock.WATERLOGGED);
+    }
+
+    /** A pillar's head or foot: 3px deep and as wide as the block. */
+    private static void pillarEnd(BlockModelBuilder model, int y) {
+        var slab = model.element().from(0, y, 0).to(16, y + 3, 16);
+        Direction.Plane.HORIZONTAL.forEach(d -> slab.face(d).uvs(0, 13 - y, 16, 16 - y).texture("#side").cullface(d));
+        var top = slab.face(Direction.UP).uvs(0, 0, 16, 16).texture("#end");
+        var bottom = slab.face(Direction.DOWN).uvs(0, 0, 16, 16).texture("#end");
+        if (y == 0) {
+            bottom.cullface(Direction.DOWN);
+        } else {
+            top.cullface(Direction.UP);
+        }
+        slab.end();
     }
 
     /** The frame of a JoinedCaseBlock, and its ends and back: `bookcase`'s models, for every kind of case in its wood. */

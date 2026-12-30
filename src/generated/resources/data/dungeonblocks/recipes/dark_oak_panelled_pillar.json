@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "p": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "s": {
+      "item": "minecraft:dark_oak_slab"
+    }
+  },
+  "pattern": [
+    "s",
+    "p",
+    "s"
+  ],
+  "result": {
+    "count": 2,
+    "item": "dungeonblocks:dark_oak_panelled_pillar"
+  },
+  "show_notification": true
+}

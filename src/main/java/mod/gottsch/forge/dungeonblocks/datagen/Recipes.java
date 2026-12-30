@@ -787,6 +787,12 @@ public class Recipes extends RecipeProvider {
 					.define('p', set.planks()).define('s', set.slab())
 					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
 					.save(recipe));
+			// a pillar's foot, shaft and head: two planks' worth of wood, so two of it
+			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.pillar().get(), 2)
+					.pattern("s").pattern("p").pattern("s")
+					.define('p', set.planks()).define('s', set.slab())
+					.unlockedBy(CRITERIA, InventoryChangeTrigger.TriggerInstance.hasItems(set.planks()))
+					.save(recipe));
 			// parquet: two planks and two slabs' worth of wood, so three blocks of it
 			ModBlocks.LIBRARY_SETS.forEach(set -> ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, set.parquet().get(), 3)
 					.pattern("ps").pattern("sp")

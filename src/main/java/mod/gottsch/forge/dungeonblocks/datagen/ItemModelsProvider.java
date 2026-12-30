@@ -148,6 +148,7 @@ public class ItemModelsProvider extends ItemModelProvider {
 			}
 			withExistingParent(set.scrollRack().getId().getPath(), modLoc("block/" + set.scrollRack().getId().getPath() + "_item"));
 			withExistingParent(set.panelling().getId().getPath(), modLoc("block/" + set.panelling().getId().getPath() + "_single"));
+			withExistingParent(set.pillar().getId().getPath(), modLoc("block/" + set.pillar().getId().getPath() + "_single"));
 			withExistingParent(set.parquet().getId().getPath(), modLoc("block/" + set.parquet().getId().getPath() + "_4_1"));
 			blockItemParent(ModBlocks.MAP.get(set.displayCase()));
 			blockItemParent(ModBlocks.MAP.get(set.ceiling()));
